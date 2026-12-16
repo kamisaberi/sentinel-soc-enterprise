@@ -1,0 +1,12 @@
+[Unit]
+Description=Blackbox Sentinel VM-2 Protected IT Target Workload (:8080)
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/sentinel-soc/bin/sentinel-vm2-it-target 8080
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

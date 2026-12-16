@@ -1,0 +1,12 @@
+[Unit]
+Description=Blackbox Sentinel VM-3 Protected OT/CPS Plant Workload (Modbus :5020, IEC-104 :2404)
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/sentinel-soc/bin/sentinel-vm3-ot-plant
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
