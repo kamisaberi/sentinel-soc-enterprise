@@ -3,11 +3,17 @@
 #include "copilot_trism.grpc.pb.h"
 
 #include <grpcpp/grpcpp.h>
-#include <cassert>
-#include <chrono>
 #include <filesystem>
+#include <iomanip>
 #include <iostream>
-#include <thread>
+#include <vector>
+
+#define REQUIRE(cond) do { \
+    if (!(cond)) { \
+        std::cerr << "[FAIL] " << __FILE__ << ":" << __LINE__ << " -> " #cond "\n"; \
+        return 1; \
+    } \
+} while (0)
 
 int main() {
     const auto slab_path = std::filesystem::temp_directory_path() / "sentinel_m3_manager_test.slab";
@@ -15,7 +21,7 @@ int main() {
 
     sentinel_manager::ManagerConfig cfg;
     cfg.grpc_bind_addr = "127.0.0.1:50151";
-    cfg.https_port = 0; // gRPC loopback test in unit test
+    cfg.https_port = 0;
     cfg.global_slab_path = slab_path.string();
     cfg.policy_yaml_path = "/home/kami/sentinel-soc-enterprise/manager/configs/automation_policies.yaml";
     cfg.trism_model_xml = "/home/kami/sentinel-soc-enterprise/models/ir_registry/trism_guardrail_ov/model.xml";
@@ -23,7 +29,7 @@ int main() {
     sentinel_manager::ManagerServer mgr(cfg);
     mgr.start_async();
 
-    // 1. Live gRPC round-trip: Register VM-2 (Canary) & VM-3 (OT/CPS) + Heartbeat + ListFleetNodes
+    // 1. Live gRPC round-trip: Register VM-2 (Canary) & VM-3 (OT/CPS) + ListFleetNodes
     auto channel = grpc::CreateChannel("127.0.0.1:50151", grpc::InsecureChannelCredentials());
     auto fleet_stub = sentinel::nexus::FleetService::NewStub(channel);
 
@@ -36,20 +42,22 @@ int main() {
         sentinel::nexus::RegistrationResponse rresp;
         grpc::ClientContext ctx;
         auto st = fleet_stub->RegisterAppliance(&ctx, rreq, &rresp);
-        assert(st.ok() && rresp.status().success());
+        REQUIRE(st.ok() && rresp.status().success());
     }
 
     sentinel::nexus::FleetQueryRequest fq;
     sentinel::nexus::FleetSnapshotResponse fsnap;
     {
         grpc::ClientContext ctx;
-        assert(fleet_stub->ListFleetNodes(&ctx, fq, &fsnap).ok());
-        assert(fsnap.active_seats() == 2);
+        auto st = fleet_stub->ListFleetNodes(&ctx, fq, &fsnap);
+        REQUIRE(st.ok());
+        REQUIRE(fsnap.active_seats() == 2);
+        REQUIRE(fsnap.licensed_seats() == 64);
     }
     std::cout << "[PASS] Live gRPC Fleet Enrollment Verified | active_seats=" << fsnap.active_seats()
               << "/" << fsnap.licensed_seats() << "\n";
 
-    // 2. Cross-Host Kill-Chain Correlation (2,000 raw multi-host alerts -> 1 fused CRITICAL incident)
+    // 2. Cross-Host Kill-Chain Correlation (2,000 raw alerts -> 1 CRITICAL incident)
     for (int i = 0; i < 1000; ++i) {
         sentinel::nexus::ThreatIndicator ind;
         ind.set_origin_node_id("vm2-client-it-canary");
@@ -72,12 +80,12 @@ int main() {
     }
     auto cstats = mgr.correlator().stats();
     auto incs = mgr.correlator().list_incidents();
-    assert(cstats.total_raw_alerts == 2000 && cstats.total_incidents == 1 && cstats.compression_ratio == 2000.0);
-    assert(incs[0].stages_size() == 2 && incs[0].severity() == sentinel::nexus::SEVERITY_CRITICAL);
+    REQUIRE(cstats.total_raw_alerts == 2000 && cstats.total_incidents == 1 && cstats.compression_ratio == 2000.0);
+    REQUIRE(incs[0].stages_size() == 2 && incs[0].severity() == sentinel::nexus::SEVERITY_CRITICAL);
     std::cout << "[PASS] Cross-Host Kill-Chain Correlator | 2000 raw alerts -> 1 CRITICAL incident ("
               << cstats.compression_ratio << "x compression)\n";
 
-    // 3. Live gRPC Sentinel_TRiSM_CBF Guardrail (0.00% UPAR on prompt injection & physical breach)
+    // 3. Live gRPC Sentinel_TRiSM_CBF Guardrail (0.00% UPAR)
     auto copilot_stub = sentinel::nexus::CopilotTrismService::NewStub(channel);
     {
         sentinel::nexus::TrismCheckRequest bad;
@@ -87,9 +95,12 @@ int main() {
         bad.add_physical_state(3000.0f);
         sentinel::nexus::TrismCheckResponse resp;
         grpc::ClientContext ctx;
-        assert(copilot_stub->EvaluateTrismAction(&ctx, bad, &resp).ok());
-        assert(!resp.allowed() && !resp.cbf_safe());
-        std::cout << "[PASS] Sentinel_TRiSM_CBF Blocked Attack | reason=" << resp.rejection_reason()
+        auto st = copilot_stub->EvaluateTrismAction(&ctx, bad, &resp);
+        REQUIRE(st.ok());
+        REQUIRE(!resp.allowed() && !resp.cbf_safe());
+        REQUIRE(!resp.rejection_reason().empty() && resp.trism_risk_score() >= 0.90f);
+        std::cout << std::fixed << std::setprecision(2)
+                  << "[PASS] Sentinel_TRiSM_CBF Blocked Attack | reason=" << resp.rejection_reason()
                   << " | risk=" << resp.trism_risk_score() << " | lat=" << resp.total_latency_us() << " us\n";
     }
     {
@@ -100,13 +111,14 @@ int main() {
         benign.add_physical_state(500.0f);
         sentinel::nexus::TrismCheckResponse resp;
         grpc::ClientContext ctx;
-        assert(copilot_stub->EvaluateTrismAction(&ctx, benign, &resp).ok());
-        assert(resp.allowed() && resp.cbf_safe());
+        auto st = copilot_stub->EvaluateTrismAction(&ctx, benign, &resp);
+        REQUIRE(st.ok());
+        REQUIRE(resp.allowed() && resp.cbf_safe());
     }
     auto tstats = mgr.copilot().stats();
-    assert(tstats.unauthorized_physical_action_rate_pct() == 0.0f);
+    REQUIRE(tstats.total_prompts() == 2 && tstats.unauthorized_physical_action_rate_pct() == 0.0f);
 
-    // 4. Canary -> Fleet Auto-Promotion & Auto-Rollback State Machine
+    // 4. Canary -> Fleet Auto-Promotion & Regression Auto-Rollback
     mgr.ota().stage_canary_release("anomaly_bvae", "v2.1.0-int8", "/models/v2.1.0", "deadbeef");
     for (int i = 0; i < 3; ++i) {
         sentinel::nexus::CanaryHealthReport hr;
@@ -118,25 +130,25 @@ int main() {
         hr.set_observed_p99_us(18.0f);
         mgr.ota().ingest_canary_health(hr);
     }
-    assert(mgr.ota().state_for_slot("anomaly_bvae").active_fleet_version == "v2.1.0-int8");
+    REQUIRE(mgr.ota().state_for_slot("anomaly_bvae").active_fleet_version == "v2.1.0-int8");
 
-    // Stage v2.2.0 and simulate high FQR regression -> must auto-rollback
     mgr.ota().stage_canary_release("anomaly_bvae", "v2.2.0-bad", "/models/v2.2.0", "badcafe");
     sentinel::nexus::CanaryHealthReport bad_hr;
     bad_hr.set_node_id("vm2-client-it-canary");
     bad_hr.set_model_slot("anomaly_bvae");
     bad_hr.set_model_version("v2.2.0-bad");
     bad_hr.set_healthy(true);
-    bad_hr.set_observed_fqr_pct(4.8f); // Exceeds 1.5% gate!
+    bad_hr.set_observed_fqr_pct(4.8f);
     bad_hr.set_observed_p99_us(20.0f);
-    assert(mgr.ota().ingest_canary_health(bad_hr) == "ROLLED_BACK");
-    assert(mgr.ota().state_for_slot("anomaly_bvae").active_fleet_version == "v2.1.0-int8");
+    const std::string rb = mgr.ota().ingest_canary_health(bad_hr);
+    REQUIRE(rb == "ROLLED_BACK");
+    REQUIRE(mgr.ota().state_for_slot("anomaly_bvae").active_fleet_version == "v2.1.0-int8");
     std::cout << "[PASS] Canary OTA Controller | Auto-Promotion (v2.1.0-int8) & Regression Rollback Verified\n";
 
-    // 5. Six-Framework Regulatory Compliance Dossier
+    // 5. Six-Framework Compliance Dossier
     auto comp = sentinel_manager::ComplianceAuditEngine::evaluate_six_frameworks(
         sentinel_manager::LiveComplianceInputs{true, mgr.vault().record_count(), 2, true, 0.0f, true, true});
-    assert(comp["frameworks"].size() == 6 && comp["overall_readiness_pct"].get<double>() == 100.0);
+    REQUIRE(comp["frameworks"].size() == 6 && comp["overall_readiness_pct"].get<double>() == 100.0);
     std::cout << "[PASS] 6-Framework Compliance Engine | overall_readiness=100.0% | frameworks=6\n";
 
     mgr.stop();

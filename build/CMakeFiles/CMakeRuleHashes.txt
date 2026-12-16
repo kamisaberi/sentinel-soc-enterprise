@@ -37,3 +37,6 @@ c8de624082928c1cb7a63deb37d17041 client/sentinel_xdp_guard.bpf.o
 edb23aad539899db5198b88ce64e27ae generated_proto/intelligence.pb.cc
 fbec67aec5fa2dc1ab3c81c0526f13cb generated_proto/model_ota.pb.cc
 bae504f76074d1f5c2fef8a6780f60f0 generated_proto/telemetry.pb.cc
+373e977d0161af93940866aa752e2ce3 ui/qt6_command_center/CMakeFiles/sentinel-studio-qt_autogen
+5b93811f308761ebb1f71fa69d99cfb3 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp
+235b54717e5b4ea278ee9b650ed97614 ui/qt6_command_center/sentinel-studio-qt_autogen/timestamp

@@ -7,4 +7,5 @@
 subdirs("shared")
 subdirs("client")
 subdirs("manager")
+subdirs("ui/qt6_command_center")
 subdirs("tests")

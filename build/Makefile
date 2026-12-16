@@ -654,6 +654,45 @@ sentinel-manager-ctl/fast:
 .PHONY : sentinel-manager-ctl/fast
 
 #=============================================================================
+# Target rules for targets named sentinel-studio-qt
+
+# Build rule for target.
+sentinel-studio-qt: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sentinel-studio-qt
+.PHONY : sentinel-studio-qt
+
+# fast build rule for target.
+sentinel-studio-qt/fast:
+	$(MAKE) $(MAKESILENT) -f ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/build.make ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/build
+.PHONY : sentinel-studio-qt/fast
+
+#=============================================================================
+# Target rules for targets named sentinel-studio-qt_autogen_timestamp_deps
+
+# Build rule for target.
+sentinel-studio-qt_autogen_timestamp_deps: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sentinel-studio-qt_autogen_timestamp_deps
+.PHONY : sentinel-studio-qt_autogen_timestamp_deps
+
+# fast build rule for target.
+sentinel-studio-qt_autogen_timestamp_deps/fast:
+	$(MAKE) $(MAKESILENT) -f ui/qt6_command_center/CMakeFiles/sentinel-studio-qt_autogen_timestamp_deps.dir/build.make ui/qt6_command_center/CMakeFiles/sentinel-studio-qt_autogen_timestamp_deps.dir/build
+.PHONY : sentinel-studio-qt_autogen_timestamp_deps/fast
+
+#=============================================================================
+# Target rules for targets named sentinel-studio-qt_autogen
+
+# Build rule for target.
+sentinel-studio-qt_autogen: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sentinel-studio-qt_autogen
+.PHONY : sentinel-studio-qt_autogen
+
+# fast build rule for target.
+sentinel-studio-qt_autogen/fast:
+	$(MAKE) $(MAKESILENT) -f ui/qt6_command_center/CMakeFiles/sentinel-studio-qt_autogen.dir/build.make ui/qt6_command_center/CMakeFiles/sentinel-studio-qt_autogen.dir/build
+.PHONY : sentinel-studio-qt_autogen/fast
+
+#=============================================================================
 # Target rules for targets named test_crypto_mtls
 
 # Build rule for target.
@@ -1154,11 +1193,14 @@ help:
 	@echo "... NightlySubmit"
 	@echo "... NightlyTest"
 	@echo "... NightlyUpdate"
+	@echo "... sentinel-studio-qt_autogen"
+	@echo "... sentinel-studio-qt_autogen_timestamp_deps"
 	@echo "... sentinel_xdp_bpf"
 	@echo "... sentinel-agent-ctl"
 	@echo "... sentinel-agentd"
 	@echo "... sentinel-manager-ctl"
 	@echo "... sentinel-managerd"
+	@echo "... sentinel-studio-qt"
 	@echo "... sentinel-vm2-it-target"
 	@echo "... sentinel-vm3-ot-plant"
 	@echo "... sentinel_agent_core"

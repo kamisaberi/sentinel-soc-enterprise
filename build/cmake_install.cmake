@@ -59,6 +59,11 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
+  include("/home/kami/sentinel-soc-enterprise/build/ui/qt6_command_center/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
   include("/home/kami/sentinel-soc-enterprise/build/tests/cmake_install.cmake")
 endif()
 

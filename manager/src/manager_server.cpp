@@ -384,6 +384,34 @@ std::string ManagerServer::handle_http_request(const std::string& method,
             {"avg_latency_us", ts.avg_guardrail_latency_us()}
         }).dump();
     }
+    if (path == "/api/v1/forge/telemetry") {
+        nlohmann::json epochs = nlohmann::json::array();
+        const std::string tlog = "/home/kami/sentinel-soc-enterprise/models/ir_registry/adapted/live_forge_telemetry.jsonl";
+        std::ifstream ifs(tlog);
+        std::string line;
+        while (std::getline(ifs, line)) {
+            if (!line.empty()) {
+                try { epochs.push_back(nlohmann::json::parse(line)); } catch (...) {}
+            }
+        }
+        return nlohmann::json({{"epochs", epochs}, {"count", epochs.size()}}).dump();
+    }
+    if (method == "POST" && path == "/api/v1/forge/start") {
+        std::string profile = "accelerated_demo";
+        int epochs = 30;
+        try {
+            auto j = nlohmann::json::parse(body);
+            if (j.contains("profile")) profile = j["profile"].get<std::string>();
+            if (j.contains("epochs")) epochs = j["epochs"].get<int>();
+        } catch (...) {}
+        if (profile != "accelerated_demo" && profile != "endurance_long") profile = "accelerated_demo";
+        if (epochs < 5 || epochs > 5000) epochs = 30;
+        std::string cmd = cfg_.forge_python_bin + " " + cfg_.forge_script_path +
+                          " --profile " + profile + " --epochs " + std::to_string(epochs) +
+                          " >/tmp/sentinel_forge_run.log 2>&1 &";
+        int rc = std::system(cmd.c_str());
+        return nlohmann::json({{"launched", rc == 0}, {"profile", profile}, {"epochs", epochs}}).dump();
+    }
     if (method == "POST" && path == "/api/v1/copilot/query") {
         std::string prompt = body;
         try {

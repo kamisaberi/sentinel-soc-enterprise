@@ -24,3 +24,8 @@ add_test(NAME test_agent_guards_pipeline COMMAND test_agent_guards_pipeline)
 add_executable(test_manager_soc_core unit/test_manager_soc_core.cpp)
 target_link_libraries(test_manager_soc_core PRIVATE sentinel_manager_core)
 add_test(NAME test_manager_soc_core COMMAND test_manager_soc_core)
+
+add_test(NAME test_qt6_studio_boot
+    COMMAND ${CMAKE_COMMAND} -E env QT_QPA_PLATFORM=offscreen
+            $<TARGET_FILE:sentinel-studio-qt> --self-test
+)

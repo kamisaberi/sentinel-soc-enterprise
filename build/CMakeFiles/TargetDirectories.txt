@@ -57,6 +57,14 @@
 /home/kami/sentinel-soc-enterprise/build/manager/CMakeFiles/test.dir
 /home/kami/sentinel-soc-enterprise/build/manager/CMakeFiles/edit_cache.dir
 /home/kami/sentinel-soc-enterprise/build/manager/CMakeFiles/rebuild_cache.dir
+/home/kami/sentinel-soc-enterprise/build/ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir
+/home/kami/sentinel-soc-enterprise/build/ui/qt6_command_center/CMakeFiles/package.dir
+/home/kami/sentinel-soc-enterprise/build/ui/qt6_command_center/CMakeFiles/package_source.dir
+/home/kami/sentinel-soc-enterprise/build/ui/qt6_command_center/CMakeFiles/test.dir
+/home/kami/sentinel-soc-enterprise/build/ui/qt6_command_center/CMakeFiles/edit_cache.dir
+/home/kami/sentinel-soc-enterprise/build/ui/qt6_command_center/CMakeFiles/rebuild_cache.dir
+/home/kami/sentinel-soc-enterprise/build/ui/qt6_command_center/CMakeFiles/sentinel-studio-qt_autogen_timestamp_deps.dir
+/home/kami/sentinel-soc-enterprise/build/ui/qt6_command_center/CMakeFiles/sentinel-studio-qt_autogen.dir
 /home/kami/sentinel-soc-enterprise/build/tests/CMakeFiles/test_crypto_mtls.dir
 /home/kami/sentinel-soc-enterprise/build/tests/CMakeFiles/test_slab_vault_tamper.dir
 /home/kami/sentinel-soc-enterprise/build/tests/CMakeFiles/test_criteria_ast.dir

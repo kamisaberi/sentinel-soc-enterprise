@@ -55,6 +55,7 @@ target_compile_features(sentinel_soc_proto PUBLIC cxx_std_20)
 add_subdirectory(shared)
 add_subdirectory(client)
 add_subdirectory(manager)
+add_subdirectory(ui/qt6_command_center)
 add_subdirectory(tests)
 
 include(PackagingDeb)
