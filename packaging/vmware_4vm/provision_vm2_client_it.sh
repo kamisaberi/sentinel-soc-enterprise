@@ -2,7 +2,7 @@
 set -euo pipefail
 # Run on VM-2 (Ubuntu 26.04 LTS, 10.50.0.20/24)
 sudo apt-get update && sudo apt-get install -y \
-  libyaml-cpp0.8 libssl3 libtbb12 libsqlite3-0 libbpf1 libxdp1 libgrpc++1.51t64 libprotobuf32t64
+  libyaml-cpp0.8 libssl3 libtbb12 libsqlite3-0 libsqlite3-0 libbpf1 libxdp1 libgrpc++1.51t64 libprotobuf32t64
 sudo dpkg -i sentinel-soc-client_1.0.0_amd64.deb || sudo apt-get install -f -y
 sudo cp /etc/sentinel-soc/agent_vm2_it_canary.yaml /etc/sentinel-soc/agent_active.yaml
 
