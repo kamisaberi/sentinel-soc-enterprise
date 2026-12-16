@@ -1,0 +1,38 @@
+rules:
+  - id: "RULE-MGR-COLLECTIVE-BAN-001"
+    name: "Fleet-Wide XDP Collective Immunity Ban on Multi-Stage Attack"
+    enabled: true
+    priority: 100
+    cooldown_ms: 1000
+    mitre_technique: "T1021"
+    condition:
+      any:
+        - metric: "killchain_stages"
+          op: ">="
+          value: 2.0
+        - metric: "cbf_margin"
+          op: "<="
+          value: 0.0
+    actions:
+      - type: "XDP_GLOBAL_BAN"
+        ttl_sec: "7200"
+      - type: "CBF_SAFE_CLAMP"
+
+  - id: "RULE-MGR-AUTO-FORGE-002"
+    name: "Autonomous Long-Horizon xinfer-forge Fine-Tuning Trigger"
+    enabled: true
+    priority: 80
+    cooldown_ms: 300000
+    mitre_technique: "AML.T0043"
+    condition:
+      any:
+        - metric: "rolling_fqr_pct"
+          op: ">"
+          value: 1.5
+        - metric: "drift_kl_divergence"
+          op: ">="
+          value: 0.35
+    actions:
+      - type: "TRIGGER_XINFER_FORGE"
+        profile: "endurance_long"
+        quantize_nncf_int8: "true"

@@ -14,3 +14,5 @@ add_test([=[test_openvino_session]=] "/home/kami/sentinel-soc-enterprise/build/t
 set_tests_properties([=[test_openvino_session]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;15;add_test;/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;0;")
 add_test([=[test_agent_guards_pipeline]=] "/home/kami/sentinel-soc-enterprise/build/tests/test_agent_guards_pipeline")
 set_tests_properties([=[test_agent_guards_pipeline]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;22;add_test;/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;0;")
+add_test([=[test_manager_soc_core]=] "/home/kami/sentinel-soc-enterprise/build/tests/test_manager_soc_core")
+set_tests_properties([=[test_manager_soc_core]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;26;add_test;/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;0;")

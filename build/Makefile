@@ -615,6 +615,45 @@ sentinel-vm3-ot-plant/fast:
 .PHONY : sentinel-vm3-ot-plant/fast
 
 #=============================================================================
+# Target rules for targets named sentinel_manager_core
+
+# Build rule for target.
+sentinel_manager_core: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sentinel_manager_core
+.PHONY : sentinel_manager_core
+
+# fast build rule for target.
+sentinel_manager_core/fast:
+	$(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/build
+.PHONY : sentinel_manager_core/fast
+
+#=============================================================================
+# Target rules for targets named sentinel-managerd
+
+# Build rule for target.
+sentinel-managerd: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sentinel-managerd
+.PHONY : sentinel-managerd
+
+# fast build rule for target.
+sentinel-managerd/fast:
+	$(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel-managerd.dir/build.make manager/CMakeFiles/sentinel-managerd.dir/build
+.PHONY : sentinel-managerd/fast
+
+#=============================================================================
+# Target rules for targets named sentinel-manager-ctl
+
+# Build rule for target.
+sentinel-manager-ctl: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sentinel-manager-ctl
+.PHONY : sentinel-manager-ctl
+
+# fast build rule for target.
+sentinel-manager-ctl/fast:
+	$(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel-manager-ctl.dir/build.make manager/CMakeFiles/sentinel-manager-ctl.dir/build
+.PHONY : sentinel-manager-ctl/fast
+
+#=============================================================================
 # Target rules for targets named test_crypto_mtls
 
 # Build rule for target.
@@ -678,6 +717,19 @@ test_agent_guards_pipeline: cmake_check_build_system
 test_agent_guards_pipeline/fast:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_agent_guards_pipeline.dir/build.make tests/CMakeFiles/test_agent_guards_pipeline.dir/build
 .PHONY : test_agent_guards_pipeline/fast
+
+#=============================================================================
+# Target rules for targets named test_manager_soc_core
+
+# Build rule for target.
+test_manager_soc_core: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_manager_soc_core
+.PHONY : test_manager_soc_core
+
+# fast build rule for target.
+test_manager_soc_core/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_manager_soc_core.dir/build.make tests/CMakeFiles/test_manager_soc_core.dir/build
+.PHONY : test_manager_soc_core/fast
 
 generated_proto/automation.grpc.pb.o: generated_proto/automation.grpc.pb.cc.o
 .PHONY : generated_proto/automation.grpc.pb.o
@@ -1105,14 +1157,18 @@ help:
 	@echo "... sentinel_xdp_bpf"
 	@echo "... sentinel-agent-ctl"
 	@echo "... sentinel-agentd"
+	@echo "... sentinel-manager-ctl"
+	@echo "... sentinel-managerd"
 	@echo "... sentinel-vm2-it-target"
 	@echo "... sentinel-vm3-ot-plant"
 	@echo "... sentinel_agent_core"
+	@echo "... sentinel_manager_core"
 	@echo "... sentinel_soc_common"
 	@echo "... sentinel_soc_proto"
 	@echo "... test_agent_guards_pipeline"
 	@echo "... test_criteria_ast"
 	@echo "... test_crypto_mtls"
+	@echo "... test_manager_soc_core"
 	@echo "... test_openvino_session"
 	@echo "... test_slab_vault_tamper"
 	@echo "... generated_proto/automation.grpc.pb.o"

@@ -66,6 +66,7 @@ CMAKE_BINARY_DIR = /home/kami/sentinel-soc-enterprise/build
 all: CMakeFiles/sentinel_soc_proto.dir/all
 all: shared/all
 all: client/all
+all: manager/all
 all: tests/all
 .PHONY : all
 
@@ -73,12 +74,14 @@ all: tests/all
 codegen: CMakeFiles/sentinel_soc_proto.dir/codegen
 codegen: shared/codegen
 codegen: client/codegen
+codegen: manager/codegen
 codegen: tests/codegen
 .PHONY : codegen
 
 # The main recursive "preinstall" target.
 preinstall: shared/preinstall
 preinstall: client/preinstall
+preinstall: manager/preinstall
 preinstall: tests/preinstall
 .PHONY : preinstall
 
@@ -114,6 +117,7 @@ clean: CMakeFiles/ContinuousSubmit.dir/clean
 clean: CMakeFiles/sentinel_soc_proto.dir/clean
 clean: shared/clean
 clean: client/clean
+clean: manager/clean
 clean: tests/clean
 .PHONY : clean
 
@@ -152,6 +156,31 @@ client/clean: client/CMakeFiles/sentinel-vm3-ot-plant.dir/clean
 .PHONY : client/clean
 
 #=============================================================================
+# Directory level rules for directory manager
+
+# Recursive "all" directory target.
+manager/all: manager/CMakeFiles/sentinel_manager_core.dir/all
+manager/all: manager/CMakeFiles/sentinel-managerd.dir/all
+manager/all: manager/CMakeFiles/sentinel-manager-ctl.dir/all
+.PHONY : manager/all
+
+# Recursive "codegen" directory target.
+manager/codegen: manager/CMakeFiles/sentinel_manager_core.dir/codegen
+manager/codegen: manager/CMakeFiles/sentinel-managerd.dir/codegen
+manager/codegen: manager/CMakeFiles/sentinel-manager-ctl.dir/codegen
+.PHONY : manager/codegen
+
+# Recursive "preinstall" directory target.
+manager/preinstall:
+.PHONY : manager/preinstall
+
+# Recursive "clean" directory target.
+manager/clean: manager/CMakeFiles/sentinel_manager_core.dir/clean
+manager/clean: manager/CMakeFiles/sentinel-managerd.dir/clean
+manager/clean: manager/CMakeFiles/sentinel-manager-ctl.dir/clean
+.PHONY : manager/clean
+
+#=============================================================================
 # Directory level rules for directory shared
 
 # Recursive "all" directory target.
@@ -179,6 +208,7 @@ tests/all: tests/CMakeFiles/test_slab_vault_tamper.dir/all
 tests/all: tests/CMakeFiles/test_criteria_ast.dir/all
 tests/all: tests/CMakeFiles/test_openvino_session.dir/all
 tests/all: tests/CMakeFiles/test_agent_guards_pipeline.dir/all
+tests/all: tests/CMakeFiles/test_manager_soc_core.dir/all
 .PHONY : tests/all
 
 # Recursive "codegen" directory target.
@@ -187,6 +217,7 @@ tests/codegen: tests/CMakeFiles/test_slab_vault_tamper.dir/codegen
 tests/codegen: tests/CMakeFiles/test_criteria_ast.dir/codegen
 tests/codegen: tests/CMakeFiles/test_openvino_session.dir/codegen
 tests/codegen: tests/CMakeFiles/test_agent_guards_pipeline.dir/codegen
+tests/codegen: tests/CMakeFiles/test_manager_soc_core.dir/codegen
 .PHONY : tests/codegen
 
 # Recursive "preinstall" directory target.
@@ -199,6 +230,7 @@ tests/clean: tests/CMakeFiles/test_slab_vault_tamper.dir/clean
 tests/clean: tests/CMakeFiles/test_criteria_ast.dir/clean
 tests/clean: tests/CMakeFiles/test_openvino_session.dir/clean
 tests/clean: tests/CMakeFiles/test_agent_guards_pipeline.dir/clean
+tests/clean: tests/CMakeFiles/test_manager_soc_core.dir/clean
 .PHONY : tests/clean
 
 #=============================================================================
@@ -1104,7 +1136,7 @@ CMakeFiles/ContinuousSubmit.dir/clean:
 CMakeFiles/sentinel_soc_proto.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_soc_proto.dir/build.make CMakeFiles/sentinel_soc_proto.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_soc_proto.dir/build.make CMakeFiles/sentinel_soc_proto.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47 "Built target sentinel_soc_proto"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58 "Built target sentinel_soc_proto"
 .PHONY : CMakeFiles/sentinel_soc_proto.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1121,7 +1153,7 @@ sentinel_soc_proto: CMakeFiles/sentinel_soc_proto.dir/rule
 # codegen rule for target.
 CMakeFiles/sentinel_soc_proto.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sentinel_soc_proto.dir/build.make CMakeFiles/sentinel_soc_proto.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47 "Finished codegen for target sentinel_soc_proto"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58 "Finished codegen for target sentinel_soc_proto"
 .PHONY : CMakeFiles/sentinel_soc_proto.dir/codegen
 
 # clean rule for target.
@@ -1136,7 +1168,7 @@ CMakeFiles/sentinel_soc_proto.dir/clean:
 shared/CMakeFiles/sentinel_soc_common.dir/all: CMakeFiles/sentinel_soc_proto.dir/all
 	$(MAKE) $(MAKESILENT) -f shared/CMakeFiles/sentinel_soc_common.dir/build.make shared/CMakeFiles/sentinel_soc_common.dir/depend
 	$(MAKE) $(MAKESILENT) -f shared/CMakeFiles/sentinel_soc_common.dir/build.make shared/CMakeFiles/sentinel_soc_common.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=17,18,19,20,21,22 "Built target sentinel_soc_common"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=28,29,30,31,32,33 "Built target sentinel_soc_common"
 .PHONY : shared/CMakeFiles/sentinel_soc_common.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1153,7 +1185,7 @@ sentinel_soc_common: shared/CMakeFiles/sentinel_soc_common.dir/rule
 # codegen rule for target.
 shared/CMakeFiles/sentinel_soc_common.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f shared/CMakeFiles/sentinel_soc_common.dir/build.make shared/CMakeFiles/sentinel_soc_common.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=17,18,19,20,21,22 "Finished codegen for target sentinel_soc_common"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=28,29,30,31,32,33 "Finished codegen for target sentinel_soc_common"
 .PHONY : shared/CMakeFiles/sentinel_soc_common.dir/codegen
 
 # clean rule for target.
@@ -1168,7 +1200,7 @@ shared/CMakeFiles/sentinel_soc_common.dir/clean:
 client/CMakeFiles/sentinel_xdp_bpf.dir/all:
 	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_xdp_bpf.dir/build.make client/CMakeFiles/sentinel_xdp_bpf.dir/depend
 	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_xdp_bpf.dir/build.make client/CMakeFiles/sentinel_xdp_bpf.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=48 "Built target sentinel_xdp_bpf"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=59 "Built target sentinel_xdp_bpf"
 .PHONY : client/CMakeFiles/sentinel_xdp_bpf.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1185,7 +1217,7 @@ sentinel_xdp_bpf: client/CMakeFiles/sentinel_xdp_bpf.dir/rule
 # codegen rule for target.
 client/CMakeFiles/sentinel_xdp_bpf.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_xdp_bpf.dir/build.make client/CMakeFiles/sentinel_xdp_bpf.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=48 "Finished codegen for target sentinel_xdp_bpf"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=59 "Finished codegen for target sentinel_xdp_bpf"
 .PHONY : client/CMakeFiles/sentinel_xdp_bpf.dir/codegen
 
 # clean rule for target.
@@ -1201,7 +1233,7 @@ client/CMakeFiles/sentinel_agent_core.dir/all: CMakeFiles/sentinel_soc_proto.dir
 client/CMakeFiles/sentinel_agent_core.dir/all: shared/CMakeFiles/sentinel_soc_common.dir/all
 	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_agent_core.dir/build.make client/CMakeFiles/sentinel_agent_core.dir/depend
 	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_agent_core.dir/build.make client/CMakeFiles/sentinel_agent_core.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=9,10,11,12,13,14,15,16 "Built target sentinel_agent_core"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=13,14,15,16,17,18,19,20 "Built target sentinel_agent_core"
 .PHONY : client/CMakeFiles/sentinel_agent_core.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1218,7 +1250,7 @@ sentinel_agent_core: client/CMakeFiles/sentinel_agent_core.dir/rule
 # codegen rule for target.
 client/CMakeFiles/sentinel_agent_core.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_agent_core.dir/build.make client/CMakeFiles/sentinel_agent_core.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=9,10,11,12,13,14,15,16 "Finished codegen for target sentinel_agent_core"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=13,14,15,16,17,18,19,20 "Finished codegen for target sentinel_agent_core"
 .PHONY : client/CMakeFiles/sentinel_agent_core.dir/codegen
 
 # clean rule for target.
@@ -1302,7 +1334,7 @@ client/CMakeFiles/sentinel-agent-ctl.dir/clean:
 client/CMakeFiles/sentinel-vm2-it-target.dir/all:
 	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel-vm2-it-target.dir/build.make client/CMakeFiles/sentinel-vm2-it-target.dir/depend
 	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel-vm2-it-target.dir/build.make client/CMakeFiles/sentinel-vm2-it-target.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=5,6 "Built target sentinel-vm2-it-target"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=9,10 "Built target sentinel-vm2-it-target"
 .PHONY : client/CMakeFiles/sentinel-vm2-it-target.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1319,7 +1351,7 @@ sentinel-vm2-it-target: client/CMakeFiles/sentinel-vm2-it-target.dir/rule
 # codegen rule for target.
 client/CMakeFiles/sentinel-vm2-it-target.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel-vm2-it-target.dir/build.make client/CMakeFiles/sentinel-vm2-it-target.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=5,6 "Finished codegen for target sentinel-vm2-it-target"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=9,10 "Finished codegen for target sentinel-vm2-it-target"
 .PHONY : client/CMakeFiles/sentinel-vm2-it-target.dir/codegen
 
 # clean rule for target.
@@ -1336,7 +1368,7 @@ client/CMakeFiles/sentinel-vm3-ot-plant.dir/all: shared/CMakeFiles/sentinel_soc_
 client/CMakeFiles/sentinel-vm3-ot-plant.dir/all: client/CMakeFiles/sentinel_agent_core.dir/all
 	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel-vm3-ot-plant.dir/build.make client/CMakeFiles/sentinel-vm3-ot-plant.dir/depend
 	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel-vm3-ot-plant.dir/build.make client/CMakeFiles/sentinel-vm3-ot-plant.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=7,8 "Built target sentinel-vm3-ot-plant"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=11,12 "Built target sentinel-vm3-ot-plant"
 .PHONY : client/CMakeFiles/sentinel-vm3-ot-plant.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1353,13 +1385,114 @@ sentinel-vm3-ot-plant: client/CMakeFiles/sentinel-vm3-ot-plant.dir/rule
 # codegen rule for target.
 client/CMakeFiles/sentinel-vm3-ot-plant.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel-vm3-ot-plant.dir/build.make client/CMakeFiles/sentinel-vm3-ot-plant.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=7,8 "Finished codegen for target sentinel-vm3-ot-plant"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=11,12 "Finished codegen for target sentinel-vm3-ot-plant"
 .PHONY : client/CMakeFiles/sentinel-vm3-ot-plant.dir/codegen
 
 # clean rule for target.
 client/CMakeFiles/sentinel-vm3-ot-plant.dir/clean:
 	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel-vm3-ot-plant.dir/build.make client/CMakeFiles/sentinel-vm3-ot-plant.dir/clean
 .PHONY : client/CMakeFiles/sentinel-vm3-ot-plant.dir/clean
+
+#=============================================================================
+# Target rules for target manager/CMakeFiles/sentinel_manager_core.dir
+
+# All Build rule for target.
+manager/CMakeFiles/sentinel_manager_core.dir/all: CMakeFiles/sentinel_soc_proto.dir/all
+manager/CMakeFiles/sentinel_manager_core.dir/all: shared/CMakeFiles/sentinel_soc_common.dir/all
+	$(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/depend
+	$(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=21,22,23,24,25,26,27 "Built target sentinel_manager_core"
+.PHONY : manager/CMakeFiles/sentinel_manager_core.dir/all
+
+# Build rule for subdir invocation for target.
+manager/CMakeFiles/sentinel_manager_core.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/kami/sentinel-soc-enterprise/build/CMakeFiles 38
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 manager/CMakeFiles/sentinel_manager_core.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/kami/sentinel-soc-enterprise/build/CMakeFiles 0
+.PHONY : manager/CMakeFiles/sentinel_manager_core.dir/rule
+
+# Convenience name for target.
+sentinel_manager_core: manager/CMakeFiles/sentinel_manager_core.dir/rule
+.PHONY : sentinel_manager_core
+
+# codegen rule for target.
+manager/CMakeFiles/sentinel_manager_core.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=21,22,23,24,25,26,27 "Finished codegen for target sentinel_manager_core"
+.PHONY : manager/CMakeFiles/sentinel_manager_core.dir/codegen
+
+# clean rule for target.
+manager/CMakeFiles/sentinel_manager_core.dir/clean:
+	$(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/clean
+.PHONY : manager/CMakeFiles/sentinel_manager_core.dir/clean
+
+#=============================================================================
+# Target rules for target manager/CMakeFiles/sentinel-managerd.dir
+
+# All Build rule for target.
+manager/CMakeFiles/sentinel-managerd.dir/all: CMakeFiles/sentinel_soc_proto.dir/all
+manager/CMakeFiles/sentinel-managerd.dir/all: shared/CMakeFiles/sentinel_soc_common.dir/all
+manager/CMakeFiles/sentinel-managerd.dir/all: manager/CMakeFiles/sentinel_manager_core.dir/all
+	$(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel-managerd.dir/build.make manager/CMakeFiles/sentinel-managerd.dir/depend
+	$(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel-managerd.dir/build.make manager/CMakeFiles/sentinel-managerd.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=7,8 "Built target sentinel-managerd"
+.PHONY : manager/CMakeFiles/sentinel-managerd.dir/all
+
+# Build rule for subdir invocation for target.
+manager/CMakeFiles/sentinel-managerd.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/kami/sentinel-soc-enterprise/build/CMakeFiles 40
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 manager/CMakeFiles/sentinel-managerd.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/kami/sentinel-soc-enterprise/build/CMakeFiles 0
+.PHONY : manager/CMakeFiles/sentinel-managerd.dir/rule
+
+# Convenience name for target.
+sentinel-managerd: manager/CMakeFiles/sentinel-managerd.dir/rule
+.PHONY : sentinel-managerd
+
+# codegen rule for target.
+manager/CMakeFiles/sentinel-managerd.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel-managerd.dir/build.make manager/CMakeFiles/sentinel-managerd.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=7,8 "Finished codegen for target sentinel-managerd"
+.PHONY : manager/CMakeFiles/sentinel-managerd.dir/codegen
+
+# clean rule for target.
+manager/CMakeFiles/sentinel-managerd.dir/clean:
+	$(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel-managerd.dir/build.make manager/CMakeFiles/sentinel-managerd.dir/clean
+.PHONY : manager/CMakeFiles/sentinel-managerd.dir/clean
+
+#=============================================================================
+# Target rules for target manager/CMakeFiles/sentinel-manager-ctl.dir
+
+# All Build rule for target.
+manager/CMakeFiles/sentinel-manager-ctl.dir/all: CMakeFiles/sentinel_soc_proto.dir/all
+manager/CMakeFiles/sentinel-manager-ctl.dir/all: shared/CMakeFiles/sentinel_soc_common.dir/all
+manager/CMakeFiles/sentinel-manager-ctl.dir/all: manager/CMakeFiles/sentinel_manager_core.dir/all
+	$(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel-manager-ctl.dir/build.make manager/CMakeFiles/sentinel-manager-ctl.dir/depend
+	$(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel-manager-ctl.dir/build.make manager/CMakeFiles/sentinel-manager-ctl.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=5,6 "Built target sentinel-manager-ctl"
+.PHONY : manager/CMakeFiles/sentinel-manager-ctl.dir/all
+
+# Build rule for subdir invocation for target.
+manager/CMakeFiles/sentinel-manager-ctl.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/kami/sentinel-soc-enterprise/build/CMakeFiles 40
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 manager/CMakeFiles/sentinel-manager-ctl.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/kami/sentinel-soc-enterprise/build/CMakeFiles 0
+.PHONY : manager/CMakeFiles/sentinel-manager-ctl.dir/rule
+
+# Convenience name for target.
+sentinel-manager-ctl: manager/CMakeFiles/sentinel-manager-ctl.dir/rule
+.PHONY : sentinel-manager-ctl
+
+# codegen rule for target.
+manager/CMakeFiles/sentinel-manager-ctl.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel-manager-ctl.dir/build.make manager/CMakeFiles/sentinel-manager-ctl.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=5,6 "Finished codegen for target sentinel-manager-ctl"
+.PHONY : manager/CMakeFiles/sentinel-manager-ctl.dir/codegen
+
+# clean rule for target.
+manager/CMakeFiles/sentinel-manager-ctl.dir/clean:
+	$(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel-manager-ctl.dir/build.make manager/CMakeFiles/sentinel-manager-ctl.dir/clean
+.PHONY : manager/CMakeFiles/sentinel-manager-ctl.dir/clean
 
 #=============================================================================
 # Target rules for target tests/CMakeFiles/test_crypto_mtls.dir
@@ -1369,7 +1502,7 @@ tests/CMakeFiles/test_crypto_mtls.dir/all: CMakeFiles/sentinel_soc_proto.dir/all
 tests/CMakeFiles/test_crypto_mtls.dir/all: shared/CMakeFiles/sentinel_soc_common.dir/all
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_crypto_mtls.dir/build.make tests/CMakeFiles/test_crypto_mtls.dir/depend
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_crypto_mtls.dir/build.make tests/CMakeFiles/test_crypto_mtls.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=53,54 "Built target test_crypto_mtls"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=64,65 "Built target test_crypto_mtls"
 .PHONY : tests/CMakeFiles/test_crypto_mtls.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1386,7 +1519,7 @@ test_crypto_mtls: tests/CMakeFiles/test_crypto_mtls.dir/rule
 # codegen rule for target.
 tests/CMakeFiles/test_crypto_mtls.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_crypto_mtls.dir/build.make tests/CMakeFiles/test_crypto_mtls.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=53,54 "Finished codegen for target test_crypto_mtls"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=64,65 "Finished codegen for target test_crypto_mtls"
 .PHONY : tests/CMakeFiles/test_crypto_mtls.dir/codegen
 
 # clean rule for target.
@@ -1402,7 +1535,7 @@ tests/CMakeFiles/test_slab_vault_tamper.dir/all: CMakeFiles/sentinel_soc_proto.d
 tests/CMakeFiles/test_slab_vault_tamper.dir/all: shared/CMakeFiles/sentinel_soc_common.dir/all
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_slab_vault_tamper.dir/build.make tests/CMakeFiles/test_slab_vault_tamper.dir/depend
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_slab_vault_tamper.dir/build.make tests/CMakeFiles/test_slab_vault_tamper.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=57,58 "Built target test_slab_vault_tamper"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=70,71 "Built target test_slab_vault_tamper"
 .PHONY : tests/CMakeFiles/test_slab_vault_tamper.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1419,7 +1552,7 @@ test_slab_vault_tamper: tests/CMakeFiles/test_slab_vault_tamper.dir/rule
 # codegen rule for target.
 tests/CMakeFiles/test_slab_vault_tamper.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_slab_vault_tamper.dir/build.make tests/CMakeFiles/test_slab_vault_tamper.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=57,58 "Finished codegen for target test_slab_vault_tamper"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=70,71 "Finished codegen for target test_slab_vault_tamper"
 .PHONY : tests/CMakeFiles/test_slab_vault_tamper.dir/codegen
 
 # clean rule for target.
@@ -1435,7 +1568,7 @@ tests/CMakeFiles/test_criteria_ast.dir/all: CMakeFiles/sentinel_soc_proto.dir/al
 tests/CMakeFiles/test_criteria_ast.dir/all: shared/CMakeFiles/sentinel_soc_common.dir/all
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_criteria_ast.dir/build.make tests/CMakeFiles/test_criteria_ast.dir/depend
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_criteria_ast.dir/build.make tests/CMakeFiles/test_criteria_ast.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=51,52 "Built target test_criteria_ast"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=62,63 "Built target test_criteria_ast"
 .PHONY : tests/CMakeFiles/test_criteria_ast.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1452,7 +1585,7 @@ test_criteria_ast: tests/CMakeFiles/test_criteria_ast.dir/rule
 # codegen rule for target.
 tests/CMakeFiles/test_criteria_ast.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_criteria_ast.dir/build.make tests/CMakeFiles/test_criteria_ast.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=51,52 "Finished codegen for target test_criteria_ast"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=62,63 "Finished codegen for target test_criteria_ast"
 .PHONY : tests/CMakeFiles/test_criteria_ast.dir/codegen
 
 # clean rule for target.
@@ -1468,7 +1601,7 @@ tests/CMakeFiles/test_openvino_session.dir/all: CMakeFiles/sentinel_soc_proto.di
 tests/CMakeFiles/test_openvino_session.dir/all: shared/CMakeFiles/sentinel_soc_common.dir/all
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_openvino_session.dir/build.make tests/CMakeFiles/test_openvino_session.dir/depend
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_openvino_session.dir/build.make tests/CMakeFiles/test_openvino_session.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=55,56 "Built target test_openvino_session"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=68,69 "Built target test_openvino_session"
 .PHONY : tests/CMakeFiles/test_openvino_session.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1485,7 +1618,7 @@ test_openvino_session: tests/CMakeFiles/test_openvino_session.dir/rule
 # codegen rule for target.
 tests/CMakeFiles/test_openvino_session.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_openvino_session.dir/build.make tests/CMakeFiles/test_openvino_session.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=55,56 "Finished codegen for target test_openvino_session"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=68,69 "Finished codegen for target test_openvino_session"
 .PHONY : tests/CMakeFiles/test_openvino_session.dir/codegen
 
 # clean rule for target.
@@ -1502,7 +1635,7 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/all: shared/CMakeFiles/sentinel_
 tests/CMakeFiles/test_agent_guards_pipeline.dir/all: client/CMakeFiles/sentinel_agent_core.dir/all
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_agent_guards_pipeline.dir/build.make tests/CMakeFiles/test_agent_guards_pipeline.dir/depend
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_agent_guards_pipeline.dir/build.make tests/CMakeFiles/test_agent_guards_pipeline.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=49,50 "Built target test_agent_guards_pipeline"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=60,61 "Built target test_agent_guards_pipeline"
 .PHONY : tests/CMakeFiles/test_agent_guards_pipeline.dir/all
 
 # Build rule for subdir invocation for target.
@@ -1519,13 +1652,47 @@ test_agent_guards_pipeline: tests/CMakeFiles/test_agent_guards_pipeline.dir/rule
 # codegen rule for target.
 tests/CMakeFiles/test_agent_guards_pipeline.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_agent_guards_pipeline.dir/build.make tests/CMakeFiles/test_agent_guards_pipeline.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=49,50 "Finished codegen for target test_agent_guards_pipeline"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=60,61 "Finished codegen for target test_agent_guards_pipeline"
 .PHONY : tests/CMakeFiles/test_agent_guards_pipeline.dir/codegen
 
 # clean rule for target.
 tests/CMakeFiles/test_agent_guards_pipeline.dir/clean:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_agent_guards_pipeline.dir/build.make tests/CMakeFiles/test_agent_guards_pipeline.dir/clean
 .PHONY : tests/CMakeFiles/test_agent_guards_pipeline.dir/clean
+
+#=============================================================================
+# Target rules for target tests/CMakeFiles/test_manager_soc_core.dir
+
+# All Build rule for target.
+tests/CMakeFiles/test_manager_soc_core.dir/all: CMakeFiles/sentinel_soc_proto.dir/all
+tests/CMakeFiles/test_manager_soc_core.dir/all: shared/CMakeFiles/sentinel_soc_common.dir/all
+tests/CMakeFiles/test_manager_soc_core.dir/all: manager/CMakeFiles/sentinel_manager_core.dir/all
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_manager_soc_core.dir/build.make tests/CMakeFiles/test_manager_soc_core.dir/depend
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_manager_soc_core.dir/build.make tests/CMakeFiles/test_manager_soc_core.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=66,67 "Built target test_manager_soc_core"
+.PHONY : tests/CMakeFiles/test_manager_soc_core.dir/all
+
+# Build rule for subdir invocation for target.
+tests/CMakeFiles/test_manager_soc_core.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/kami/sentinel-soc-enterprise/build/CMakeFiles 40
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/CMakeFiles/test_manager_soc_core.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/kami/sentinel-soc-enterprise/build/CMakeFiles 0
+.PHONY : tests/CMakeFiles/test_manager_soc_core.dir/rule
+
+# Convenience name for target.
+test_manager_soc_core: tests/CMakeFiles/test_manager_soc_core.dir/rule
+.PHONY : test_manager_soc_core
+
+# codegen rule for target.
+tests/CMakeFiles/test_manager_soc_core.dir/codegen:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_manager_soc_core.dir/build.make tests/CMakeFiles/test_manager_soc_core.dir/codegen
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=66,67 "Finished codegen for target test_manager_soc_core"
+.PHONY : tests/CMakeFiles/test_manager_soc_core.dir/codegen
+
+# clean rule for target.
+tests/CMakeFiles/test_manager_soc_core.dir/clean:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_manager_soc_core.dir/build.make tests/CMakeFiles/test_manager_soc_core.dir/clean
+.PHONY : tests/CMakeFiles/test_manager_soc_core.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

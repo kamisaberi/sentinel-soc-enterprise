@@ -6,4 +6,5 @@
 # testing this directory and lists subdirectories to be tested as well.
 subdirs("shared")
 subdirs("client")
+subdirs("manager")
 subdirs("tests")

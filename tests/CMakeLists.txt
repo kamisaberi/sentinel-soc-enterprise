@@ -20,3 +20,7 @@ set_target_properties(test_agent_guards_pipeline PROPERTIES
     BUILD_RPATH "${CMAKE_BINARY_DIR}/guard_libs"
 )
 add_test(NAME test_agent_guards_pipeline COMMAND test_agent_guards_pipeline)
+
+add_executable(test_manager_soc_core unit/test_manager_soc_core.cpp)
+target_link_libraries(test_manager_soc_core PRIVATE sentinel_manager_core)
+add_test(NAME test_manager_soc_core COMMAND test_manager_soc_core)

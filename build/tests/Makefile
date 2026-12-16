@@ -216,6 +216,20 @@ test_agent_guards_pipeline/fast:
 	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_agent_guards_pipeline.dir/build.make tests/CMakeFiles/test_agent_guards_pipeline.dir/build
 .PHONY : test_agent_guards_pipeline/fast
 
+# Convenience name for target.
+tests/CMakeFiles/test_manager_soc_core.dir/rule:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/CMakeFiles/test_manager_soc_core.dir/rule
+.PHONY : tests/CMakeFiles/test_manager_soc_core.dir/rule
+
+# Convenience name for target.
+test_manager_soc_core: tests/CMakeFiles/test_manager_soc_core.dir/rule
+.PHONY : test_manager_soc_core
+
+# fast build rule for target.
+test_manager_soc_core/fast:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_manager_soc_core.dir/build.make tests/CMakeFiles/test_manager_soc_core.dir/build
+.PHONY : test_manager_soc_core/fast
+
 unit/test_agent_guards_pipeline.o: unit/test_agent_guards_pipeline.cpp.o
 .PHONY : unit/test_agent_guards_pipeline.o
 
@@ -288,6 +302,30 @@ unit/test_crypto_mtls.cpp.s:
 	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_crypto_mtls.dir/build.make tests/CMakeFiles/test_crypto_mtls.dir/unit/test_crypto_mtls.cpp.s
 .PHONY : unit/test_crypto_mtls.cpp.s
 
+unit/test_manager_soc_core.o: unit/test_manager_soc_core.cpp.o
+.PHONY : unit/test_manager_soc_core.o
+
+# target to build an object file
+unit/test_manager_soc_core.cpp.o:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_manager_soc_core.dir/build.make tests/CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.o
+.PHONY : unit/test_manager_soc_core.cpp.o
+
+unit/test_manager_soc_core.i: unit/test_manager_soc_core.cpp.i
+.PHONY : unit/test_manager_soc_core.i
+
+# target to preprocess a source file
+unit/test_manager_soc_core.cpp.i:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_manager_soc_core.dir/build.make tests/CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.i
+.PHONY : unit/test_manager_soc_core.cpp.i
+
+unit/test_manager_soc_core.s: unit/test_manager_soc_core.cpp.s
+.PHONY : unit/test_manager_soc_core.s
+
+# target to generate assembly for a file
+unit/test_manager_soc_core.cpp.s:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_manager_soc_core.dir/build.make tests/CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.s
+.PHONY : unit/test_manager_soc_core.cpp.s
+
 unit/test_openvino_session.o: unit/test_openvino_session.cpp.o
 .PHONY : unit/test_openvino_session.o
 
@@ -350,6 +388,7 @@ help:
 	@echo "... test_agent_guards_pipeline"
 	@echo "... test_criteria_ast"
 	@echo "... test_crypto_mtls"
+	@echo "... test_manager_soc_core"
 	@echo "... test_openvino_session"
 	@echo "... test_slab_vault_tamper"
 	@echo "... unit/test_agent_guards_pipeline.o"
@@ -361,6 +400,9 @@ help:
 	@echo "... unit/test_crypto_mtls.o"
 	@echo "... unit/test_crypto_mtls.i"
 	@echo "... unit/test_crypto_mtls.s"
+	@echo "... unit/test_manager_soc_core.o"
+	@echo "... unit/test_manager_soc_core.i"
+	@echo "... unit/test_manager_soc_core.s"
 	@echo "... unit/test_openvino_session.o"
 	@echo "... unit/test_openvino_session.i"
 	@echo "... unit/test_openvino_session.s"
