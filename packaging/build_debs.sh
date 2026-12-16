@@ -13,7 +13,7 @@ build_pkg() {
     local name="$1"
     local stage="$DIST/pkg_stage/${name}_${VER}_amd64"
     mkdir -p "$stage/DEBIAN"
-    dpkg-deb --build "$stage" "$DIST/${name}_${VER}_amd64.deb"
+    dpkg-deb --root-owner-group --build "$stage" "$DIST/${name}_${VER}_amd64.deb"
 }
 
 # ------------------------------------------------------------------------------
@@ -42,7 +42,7 @@ Architecture: amd64
 Maintainer: Kamran Saberifard <kamran.saberifard@aryorithm.com>
 Description: Blackbox Sentinel Sovereign Cyber-Physical SOC Manager (OpenVINO Server)
 CTRL
-dpkg-deb --build "$M" "$DIST/sentinel-soc-manager_${VER}_amd64.deb"
+dpkg-deb --root-owner-group --build "$M" "$DIST/sentinel-soc-manager_${VER}_amd64.deb"
 
 # ------------------------------------------------------------------------------
 # 2. sentinel-soc-client_1.0.0_amd64.deb
@@ -72,7 +72,7 @@ Architecture: amd64
 Maintainer: Kamran Saberifard <kamran.saberifard@aryorithm.com>
 Description: Blackbox Sentinel Sovereign Agent (eBPF/XDP + 5 C++20 Guards + OpenVINO)
 CTRL
-dpkg-deb --build "$C" "$DIST/sentinel-soc-client_${VER}_amd64.deb"
+dpkg-deb --root-owner-group --build "$C" "$DIST/sentinel-soc-client_${VER}_amd64.deb"
 
 # ------------------------------------------------------------------------------
 # 3. sentinel-studio-qt_1.0.0_amd64.deb
@@ -98,7 +98,7 @@ Architecture: amd64
 Maintainer: Kamran Saberifard <kamran.saberifard@aryorithm.com>
 Description: Blackbox Sentinel 60 FPS Native Qt6 Command Center
 CTRL
-dpkg-deb --build "$Q" "$DIST/sentinel-studio-qt_${VER}_amd64.deb"
+dpkg-deb --root-owner-group --build "$Q" "$DIST/sentinel-studio-qt_${VER}_amd64.deb"
 
 rm -rf "$DIST/pkg_stage"
 ls -lh "$DIST/"*.deb

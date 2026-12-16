@@ -469,15 +469,48 @@ void ManagerServer::https_server_loop() {
         SSL* ssl = SSL_new(ssl_ctx);
         SSL_set_fd(ssl, cfd);
         if (SSL_accept(ssl) == 1) {
+            timeval stv{};
+            stv.tv_sec = 2;
+            ::setsockopt(cfd, SOL_SOCKET, SO_RCVTIMEO, &stv, sizeof(stv));
+
+            std::string raw;
             char buf[8192]{};
-            int n = SSL_read(ssl, buf, sizeof(buf) - 1);
-            if (n > 0) {
-                std::string raw(buf, static_cast<std::size_t>(n));
+            std::size_t sep = std::string::npos;
+            while (raw.size() < 65536) {
+                const int n = SSL_read(ssl, buf, sizeof(buf));
+                if (n <= 0) break;
+                raw.append(buf, static_cast<std::size_t>(n));
+                sep = raw.find("\r\n\r\n");
+                if (sep != std::string::npos) break;
+            }
+            if (!raw.empty()) {
                 std::istringstream iss(raw);
                 std::string method, path;
                 iss >> method >> path;
-                const auto sep = raw.find("\r\n\r\n");
-                const std::string body = (sep != std::string::npos) ? raw.substr(sep + 4) : "";
+
+                std::size_t content_len = 0;
+                if (sep != std::string::npos) {
+                    std::string hdrs = raw.substr(0, sep);
+                    std::string low_hdrs = hdrs;
+                    for (char& c : low_hdrs) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+                    const auto cl_pos = low_hdrs.find("content-length:");
+                    if (cl_pos != std::string::npos) {
+                        const auto eol = low_hdrs.find("\r\n", cl_pos);
+                        try {
+                            content_len = std::min<std::size_t>(
+                                1048576,
+                                std::stoull(low_hdrs.substr(cl_pos + 15, eol - (cl_pos + 15))));
+                        } catch (...) {}
+                    }
+                    while (raw.size() < sep + 4 + content_len) {
+                        const int n = SSL_read(ssl, buf, sizeof(buf));
+                        if (n <= 0) break;
+                        raw.append(buf, static_cast<std::size_t>(n));
+                    }
+                }
+                const std::string body = (sep != std::string::npos)
+                    ? raw.substr(sep + 4, content_len > 0 ? content_len : std::string::npos)
+                    : "";
 
                 std::string content_type = "application/json";
                 std::string payload;
