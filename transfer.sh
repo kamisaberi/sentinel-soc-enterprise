@@ -19,4 +19,4 @@ scp "${DIST}/sentinel-soc-client_1.0.0_amd64.deb" \
 
 # 4. Transfer to VM-4 (Kali Linux Red-Team — 10.50.0.40)
 scp -r "${KALI}" "${PROV}/provision_vm4_kali_redteam.sh" \
-    kali@10.50.0.40:~/
+    kami@10.50.0.40:~/
