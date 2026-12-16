@@ -1,0 +1,25 @@
+{
+	"BUILD_DIR" : "/home/kami/sentinel-soc-enterprise/build/ui/qt6_command_center/sentinel-studio-qt_autogen",
+	"CMAKE_BINARY_DIR" : "/home/kami/sentinel-soc-enterprise/build",
+	"CMAKE_CURRENT_BINARY_DIR" : "/home/kami/sentinel-soc-enterprise/build/ui/qt6_command_center",
+	"CMAKE_CURRENT_SOURCE_DIR" : "/home/kami/sentinel-soc-enterprise/ui/qt6_command_center",
+	"CMAKE_SOURCE_DIR" : "/home/kami/sentinel-soc-enterprise",
+	"CROSS_CONFIG" : false,
+	"GENERATOR" : "Unix Makefiles",
+	"INCLUDE_DIR" : "/home/kami/sentinel-soc-enterprise/build/ui/qt6_command_center/sentinel-studio-qt_autogen/include",
+	"INPUTS" : 
+	[
+		"/home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/Main.qml"
+	],
+	"LOCK_FILE" : "/home/kami/sentinel-soc-enterprise/build/ui/qt6_command_center/CMakeFiles/sentinel-studio-qt_autogen.dir/AutoRcc_resources_EWIEGA46WW_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "-name", "resources" ],
+	"OUTPUT_CHECKSUM" : "EWIEGA46WW",
+	"OUTPUT_NAME" : "qrc_resources.cpp",
+	"RCC_EXECUTABLE" : "/usr/lib/qt6/libexec/rcc",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "/home/kami/sentinel-soc-enterprise/build/ui/qt6_command_center/CMakeFiles/sentinel-studio-qt_autogen.dir/AutoRcc_resources_EWIEGA46WW_Used.txt",
+	"SOURCE" : "/home/kami/sentinel-soc-enterprise/ui/qt6_command_center/resources.qrc",
+	"USE_BETTER_GRAPH" : true,
+	"VERBOSITY" : 0
+}

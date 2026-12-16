@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,-z,relro,-z,now -Wl,--dependency-file=CMakeFiles/sentinel-vm2-it-target.dir/link.d "CMakeFiles/sentinel-vm2-it-target.dir/services_sim/vm2_it_target_service.cpp.o" -o sentinel-vm2-it-target
