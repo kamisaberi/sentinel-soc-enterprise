@@ -72,6 +72,16 @@ include ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/flags.make
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/resources.qrc
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: ui/qt6_command_center/CMakeFiles/sentinel-studio-qt_autogen.dir/AutoRcc_resources_EWIEGA46WW_Info.json
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/Main.qml
+ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/Theme.qml
+ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/views/MissionOverviewView.qml
+ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/views/SlabVaultView.qml
+ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/views/ComplianceView.qml
+ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/views/ForgeOtaView.qml
+ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/views/KillChainXaiView.qml
+ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/views/CopilotTrismView.qml
+ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/components/ActionButton.qml
+ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/components/GlassCard.qml
+ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/components/NavButton.qml
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /usr/lib/qt6/libexec/rcc
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /usr/lib/qt6/libexec/rcc
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Automatic RCC for resources.qrc"

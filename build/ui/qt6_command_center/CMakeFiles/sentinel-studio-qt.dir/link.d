@@ -113,6 +113,8 @@ sentinel-studio-qt: \
   /usr/lib/gcc/x86_64-linux-gnu/15/libgcc.a \
   /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o \
+  /usr/lib/x86_64-linux-gnu/libQt6QuickTemplates2.so.6 \
+  /usr/lib/x86_64-linux-gnu/libQt6Quick.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libabsl_raw_hash_set.so \
   /usr/lib/x86_64-linux-gnu/libabsl_hash.so \
   /usr/lib/x86_64-linux-gnu/libabsl_strings.so \
@@ -156,13 +158,21 @@ sentinel-studio-qt: \
   /usr/lib/x86_64-linux-gnu/libharfbuzz.so.0 \
   /usr/lib/x86_64-linux-gnu/libmd4c.so.0 \
   /usr/lib/x86_64-linux-gnu/libfreetype.so.6 \
-  /usr/lib/x86_64-linux-gnu/libQt6Network.so.6.10.2 \
+  /usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2 \
+  /usr/lib/x86_64-linux-gnu/libbrotlidec.so.1 \
+  /usr/lib/x86_64-linux-gnu/libzstd.so.1 \
+  /usr/lib/x86_64-linux-gnu/libproxy.so.1 \
+  /lib/x86_64-linux-gnu/libproxy.so.1 \
+  /usr/lib/x86_64-linux-gnu/libproxy.so.1 \
+  /usr/lib/x86_64-linux-gnu/libproxy.so.1 \
   /usr/lib/x86_64-linux-gnu/libicui18n.so.78 \
   /usr/lib/x86_64-linux-gnu/libicuuc.so.78 \
   /usr/lib/x86_64-linux-gnu/libdouble-conversion.so.3 \
   /usr/lib/x86_64-linux-gnu/libb2.so.1 \
   /usr/lib/x86_64-linux-gnu/libpcre2-16.so.0 \
-  /usr/lib/x86_64-linux-gnu/libzstd.so.1 \
+  /usr/lib/x86_64-linux-gnu/libQt6QmlModels.so.6 \
+  /usr/lib/x86_64-linux-gnu/libQt6QmlMeta.so.6 \
+  /usr/lib/x86_64-linux-gnu/libQt6OpenGL.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libabsl_hashtablez_sampler.so \
   /usr/lib/x86_64-linux-gnu/libabsl_strings_internal.so \
   /usr/lib/x86_64-linux-gnu/libabsl_throw_delegate.so \
@@ -189,14 +199,16 @@ sentinel-studio-qt: \
   /usr/lib/x86_64-linux-gnu/libdbus-1.so.3 \
   /usr/lib/x86_64-linux-gnu/libgraphite2.so.3 \
   /usr/lib/x86_64-linux-gnu/libbz2.so.1.0 \
-  /usr/lib/x86_64-linux-gnu/libbrotlidec.so.1 \
-  /usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2 \
-  /usr/lib/x86_64-linux-gnu/libproxy.so.1 \
-  /lib/x86_64-linux-gnu/libproxy.so.1 \
-  /usr/lib/x86_64-linux-gnu/libproxy.so.1 \
-  /usr/lib/x86_64-linux-gnu/libproxy.so.1 \
+  /usr/lib/x86_64-linux-gnu/libkrb5.so.3 \
+  /usr/lib/x86_64-linux-gnu/libk5crypto.so.3 \
+  /usr/lib/x86_64-linux-gnu/libcom_err.so.2 \
+  /usr/lib/x86_64-linux-gnu/libkrb5support.so.0 \
+  /usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1 \
+  /usr/lib/x86_64-linux-gnu/libproxy/libpxbackend-1.0.so \
+  /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0 \
   /usr/lib/x86_64-linux-gnu/libicudata.so.78 \
   /usr/lib/x86_64-linux-gnu/libgomp.so.1 \
+  /usr/lib/x86_64-linux-gnu/libQt6QmlWorkerScript.so.6 \
   /usr/lib/x86_64-linux-gnu/libabsl_examine_stack.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_internal_format.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_internal_nullguard.so.20260107 \
@@ -215,13 +227,12 @@ sentinel-studio-qt: \
   /usr/lib/x86_64-linux-gnu/libXau.so.6 \
   /usr/lib/x86_64-linux-gnu/libXdmcp.so.6 \
   /usr/lib/x86_64-linux-gnu/libsystemd.so.0 \
-  /usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1 \
-  /usr/lib/x86_64-linux-gnu/libkrb5.so.3 \
-  /usr/lib/x86_64-linux-gnu/libk5crypto.so.3 \
-  /usr/lib/x86_64-linux-gnu/libcom_err.so.2 \
-  /usr/lib/x86_64-linux-gnu/libkrb5support.so.0 \
-  /usr/lib/x86_64-linux-gnu/libproxy/libpxbackend-1.0.so \
-  /usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0 \
+  /usr/lib/x86_64-linux-gnu/libkeyutils.so.1 \
+  /usr/lib/x86_64-linux-gnu/libresolv.so.2 \
+  /usr/lib/x86_64-linux-gnu/libcurl-gnutls.so.4 \
+  /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0 \
+  /usr/lib/x86_64-linux-gnu/libduktape.so.207 \
+  /usr/lib/x86_64-linux-gnu/libffi.so.8 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107 \
   /lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107 \
@@ -229,13 +240,6 @@ sentinel-studio-qt: \
   /usr/lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_crc_internal.so \
   /usr/lib/x86_64-linux-gnu/libabsl_decode_rust_punycode.so \
-  /usr/lib/x86_64-linux-gnu/libkeyutils.so.1 \
-  /usr/lib/x86_64-linux-gnu/libresolv.so.2 \
-  /usr/lib/x86_64-linux-gnu/libcurl-gnutls.so.4 \
-  /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0 \
-  /usr/lib/x86_64-linux-gnu/libduktape.so.207 \
-  /usr/lib/x86_64-linux-gnu/libffi.so.8 \
-  /usr/lib/x86_64-linux-gnu/libabsl_utf8_for_code_point.so \
   /usr/lib/x86_64-linux-gnu/libnghttp2.so.14 \
   /usr/lib/x86_64-linux-gnu/libidn2.so.0 \
   /usr/lib/x86_64-linux-gnu/librtmp.so.1 \
@@ -248,6 +252,7 @@ sentinel-studio-qt: \
   /usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0 \
   /usr/lib/x86_64-linux-gnu/libmount.so.1 \
   /usr/lib/x86_64-linux-gnu/libselinux.so.1 \
+  /usr/lib/x86_64-linux-gnu/libabsl_utf8_for_code_point.so \
   /usr/lib/x86_64-linux-gnu/libunistring.so.5 \
   /usr/lib/x86_64-linux-gnu/libhogweed.so.6 \
   /usr/lib/x86_64-linux-gnu/libgmp.so.10 \
@@ -484,6 +489,10 @@ CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_reso
 
 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o:
 
+/usr/lib/x86_64-linux-gnu/libQt6QuickTemplates2.so.6:
+
+/usr/lib/x86_64-linux-gnu/libQt6Quick.so.6.10.2:
+
 /usr/lib/x86_64-linux-gnu/libabsl_raw_hash_set.so:
 
 /usr/lib/x86_64-linux-gnu/libabsl_hash.so:
@@ -570,7 +579,19 @@ CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_reso
 
 /usr/lib/x86_64-linux-gnu/libfreetype.so.6:
 
-/usr/lib/x86_64-linux-gnu/libQt6Network.so.6.10.2:
+/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2:
+
+/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1:
+
+/usr/lib/x86_64-linux-gnu/libzstd.so.1:
+
+/usr/lib/x86_64-linux-gnu/libproxy.so.1:
+
+/lib/x86_64-linux-gnu/libproxy.so.1:
+
+/usr/lib/x86_64-linux-gnu/libproxy.so.1:
+
+/usr/lib/x86_64-linux-gnu/libproxy.so.1:
 
 /usr/lib/x86_64-linux-gnu/libicui18n.so.78:
 
@@ -582,7 +603,11 @@ CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_reso
 
 /usr/lib/x86_64-linux-gnu/libpcre2-16.so.0:
 
-/usr/lib/x86_64-linux-gnu/libzstd.so.1:
+/usr/lib/x86_64-linux-gnu/libQt6QmlModels.so.6:
+
+/usr/lib/x86_64-linux-gnu/libQt6QmlMeta.so.6:
+
+/usr/lib/x86_64-linux-gnu/libQt6OpenGL.so.6.10.2:
 
 /usr/lib/x86_64-linux-gnu/libabsl_hashtablez_sampler.so:
 
@@ -636,21 +661,25 @@ CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_reso
 
 /usr/lib/x86_64-linux-gnu/libbz2.so.1.0:
 
-/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1:
+/usr/lib/x86_64-linux-gnu/libkrb5.so.3:
 
-/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2:
+/usr/lib/x86_64-linux-gnu/libk5crypto.so.3:
 
-/usr/lib/x86_64-linux-gnu/libproxy.so.1:
+/usr/lib/x86_64-linux-gnu/libcom_err.so.2:
 
-/lib/x86_64-linux-gnu/libproxy.so.1:
+/usr/lib/x86_64-linux-gnu/libkrb5support.so.0:
 
-/usr/lib/x86_64-linux-gnu/libproxy.so.1:
+/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1:
 
-/usr/lib/x86_64-linux-gnu/libproxy.so.1:
+/usr/lib/x86_64-linux-gnu/libproxy/libpxbackend-1.0.so:
+
+/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0:
 
 /usr/lib/x86_64-linux-gnu/libicudata.so.78:
 
 /usr/lib/x86_64-linux-gnu/libgomp.so.1:
+
+/usr/lib/x86_64-linux-gnu/libQt6QmlWorkerScript.so.6:
 
 /usr/lib/x86_64-linux-gnu/libabsl_examine_stack.so.20260107:
 
@@ -688,19 +717,17 @@ CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_reso
 
 /usr/lib/x86_64-linux-gnu/libsystemd.so.0:
 
-/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1:
+/usr/lib/x86_64-linux-gnu/libkeyutils.so.1:
 
-/usr/lib/x86_64-linux-gnu/libkrb5.so.3:
+/usr/lib/x86_64-linux-gnu/libresolv.so.2:
 
-/usr/lib/x86_64-linux-gnu/libk5crypto.so.3:
+/usr/lib/x86_64-linux-gnu/libcurl-gnutls.so.4:
 
-/usr/lib/x86_64-linux-gnu/libcom_err.so.2:
+/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0:
 
-/usr/lib/x86_64-linux-gnu/libkrb5support.so.0:
+/usr/lib/x86_64-linux-gnu/libduktape.so.207:
 
-/usr/lib/x86_64-linux-gnu/libproxy/libpxbackend-1.0.so:
-
-/usr/lib/x86_64-linux-gnu/libgobject-2.0.so.0:
+/usr/lib/x86_64-linux-gnu/libffi.so.8:
 
 /usr/lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107:
 
@@ -715,20 +742,6 @@ CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_reso
 /usr/lib/x86_64-linux-gnu/libabsl_crc_internal.so:
 
 /usr/lib/x86_64-linux-gnu/libabsl_decode_rust_punycode.so:
-
-/usr/lib/x86_64-linux-gnu/libkeyutils.so.1:
-
-/usr/lib/x86_64-linux-gnu/libresolv.so.2:
-
-/usr/lib/x86_64-linux-gnu/libcurl-gnutls.so.4:
-
-/usr/lib/x86_64-linux-gnu/libgio-2.0.so.0:
-
-/usr/lib/x86_64-linux-gnu/libduktape.so.207:
-
-/usr/lib/x86_64-linux-gnu/libffi.so.8:
-
-/usr/lib/x86_64-linux-gnu/libabsl_utf8_for_code_point.so:
 
 /usr/lib/x86_64-linux-gnu/libnghttp2.so.14:
 
@@ -753,6 +766,8 @@ CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_reso
 /usr/lib/x86_64-linux-gnu/libmount.so.1:
 
 /usr/lib/x86_64-linux-gnu/libselinux.so.1:
+
+/usr/lib/x86_64-linux-gnu/libabsl_utf8_for_code_point.so:
 
 /usr/lib/x86_64-linux-gnu/libunistring.so.5:
 

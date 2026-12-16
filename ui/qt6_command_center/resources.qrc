@@ -1,5 +1,15 @@
 <RCC>
     <qresource prefix="/sentinel">
+        <file>qml/Theme.qml</file>
         <file>qml/Main.qml</file>
+        <file>qml/components/GlassCard.qml</file>
+        <file>qml/components/ActionButton.qml</file>
+        <file>qml/components/NavButton.qml</file>
+        <file>qml/views/MissionOverviewView.qml</file>
+        <file>qml/views/KillChainXaiView.qml</file>
+        <file>qml/views/ForgeOtaView.qml</file>
+        <file>qml/views/CopilotTrismView.qml</file>
+        <file>qml/views/SlabVaultView.qml</file>
+        <file>qml/views/ComplianceView.qml</file>
     </qresource>
 </RCC>

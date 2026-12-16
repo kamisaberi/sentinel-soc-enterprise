@@ -3,17 +3,19 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QQuickStyle>
 #include <QTimer>
 
 #include <iostream>
 #include <string>
 
 int main(int argc, char* argv[]) {
+    QQuickStyle::setStyle("Basic");
     QGuiApplication app(argc, argv);
-    app.setApplicationName("Blackbox Sentinel Studio Qt6");
-    app.setApplicationVersion("1.0.0");
+    app.setApplicationName("Blackbox Sentinel Sovereign SOC");
+    app.setApplicationVersion("2.0.0");
 
-    QString manager_addr = "127.0.0.1:50051";
+    QString manager_addr = "10.50.0.10:50051";
     bool self_test = false;
     for (int i = 1; i < argc; ++i) {
         std::string a = argv[i];
@@ -33,7 +35,7 @@ int main(int argc, char* argv[]) {
     }
 
     if (self_test) {
-        std::cout << "[PASS] sentinel-studio-qt: Qt 6.10.2 QML engine + StudioBackend gRPC initialized cleanly.\n";
+        std::cout << "[PASS] sentinel-studio-qt: Qt 6.10.2 QML engine + StudioBackend v2.0 initialized cleanly.\n";
         QTimer::singleShot(150, &app, &QCoreApplication::quit);
     }
 
