@@ -118,10 +118,13 @@ def main() -> None:
     parser.add_argument("--version", type=str, default=f"v2.{int(time.time()) % 10000}-int8")
     parser.add_argument("--max-fqr-pct", type=float, default=1.5)
     parser.add_argument("--min-recall", type=float, default=0.98)
+    parser.add_argument("--output-dir", type=str, default=str(ADAPTED_DIR))
     args = parser.parse_args()
 
-    ADAPTED_DIR.mkdir(parents=True, exist_ok=True)
-    release_dir = ADAPTED_DIR / args.version
+    out_base = Path(args.output_dir)
+    out_base.mkdir(parents=True, exist_ok=True)
+    tlog_path = out_base / "live_forge_telemetry.jsonl"
+    release_dir = out_base / args.version
     release_dir.mkdir(parents=True, exist_ok=True)
 
     n_samples = 12000 if args.profile == "endurance_long" else 4096
@@ -143,7 +146,7 @@ def main() -> None:
     t_start = time.perf_counter()
     print(f"=== xinfer-forge Endurance Fine-Tuner | profile={args.profile} | epochs={args.epochs} | version={args.version} ===")
 
-    with open(TELEMETRY_LOG, "w", encoding="utf-8") as tel_f:
+    with open(tlog_path, "w", encoding="utf-8") as tel_f:
         for epoch in range(1, args.epochs + 1):
             model.train()
             perm = torch.randperm(len(x_tr_t))

@@ -1,0 +1,12 @@
+node_id: "vm2-client-it-canary"
+role: "it-kernel-server"
+cohort: "canary"
+manager_grpc_addr: "10.50.0.10:50051"
+nic_interface: "ens33"
+bpf_object_path: "/opt/sentinel-soc/ebpf/sentinel_xdp_guard.bpf.o"
+ir_registry_dir: "/opt/sentinel-soc/models/ir_registry"
+slab_vault_path: "/var/lib/sentinel-soc/vm2_canary.slab"
+criteria_yaml_path: "/etc/sentinel-soc/local_criteria_defaults.yaml"
+ota_cache_dir: "/var/lib/sentinel-soc/ota_cache"
+decoy_ssh_port: 2222
+decoy_modbus_port: 5029

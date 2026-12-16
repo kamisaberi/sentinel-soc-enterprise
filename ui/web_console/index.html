@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Blackbox Sentinel — Sovereign CPS-SOC Web Console</title>
 <style>
-  :root { --bg:#090d16; --panel:#111827; --border:#1f2937; --text:#f8fafc; --muted:#94a3b8; --cyan:#38bdf8; --green:#10b981; --red:#f43f5e; --violet:#a78bfa; }
+  :root { --bg:#090d16; --panel:#111827; --border:#1f2937; --text:#f8fafc; --muted:#94a3b8; --cyan:#38bdf8; --green:#10b981; --red:#f43f5e; --violet:#a78bfa; --amber:#f59e0b; }
   * { box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
   body { margin:0; background:var(--bg); color:var(--text); }
   header { background:#0f172a; border-bottom:1px solid var(--border); padding:14px 24px; display:flex; align-items:center; justify-content:space-between; }
@@ -16,15 +16,15 @@
   .kpi-title { font-size:11px; color:var(--muted); letter-spacing:.06em; font-weight:700; }
   .kpi-val { font-size:26px; font-weight:800; margin-top:6px; }
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
-  th, td { text-align:left; padding:8px; border-bottom:1px solid var(--border); }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:8px; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--border); }
   th { color:var(--muted); font-size:11px; text-transform:uppercase; }
   input, button { background:#1e293b; color:var(--text); border:1px solid #334155; border-radius:6px; padding:8px 12px; font-size:13px; }
   button { cursor:pointer; font-weight:600; }
   button.primary { background:#0284c7; border-color:#0284c7; }
   button.danger { background:#9f1239; border-color:#9f1239; }
-  pre { background:#0b1120; padding:12px; border-radius:8px; overflow:auto; max-height:220px; font-size:12px; color:#cbd5e1; }
-  canvas { width:100%; height:150px; background:#0b1120; border-radius:8px; border:1px solid var(--border); }
+  pre { background:#0b1120; padding:12px; border-radius:8px; overflow:auto; max-height:200px; font-size:12px; color:#cbd5e1; }
+  canvas { width:100%; height:140px; background:#0b1120; border-radius:8px; border:1px solid var(--border); }
 </style>
 </head>
 <body>
@@ -43,11 +43,11 @@
   <div class="grid2">
     <div class="card">
       <div class="kpi-title">FLEET ENROLLMENT & LIVE KERNEL / CBF TELEMETRY</div>
-      <table><thead><tr><th>Node ID</th><th>Cohort</th><th>Model</th><th>XDP Drops</th><th>W^X Kills</th><th>RAM</th></tr></thead><tbody id="fleetBody"></tbody></table>
+      <table><thead><tr><th>Node ID</th><th>Cohort</th><th>Model</th><th>XDP Drops</th><th>W^X Kills</th><th>CBF Blocks</th><th>RAM</th></tr></thead><tbody id="fleetBody"></tbody></table>
     </div>
     <div class="card">
-      <div class="kpi-title">CORRELATED MULTI-HOST KILL-CHAIN INCIDENTS</div>
-      <table><thead><tr><th>Incident</th><th>Attacker IP</th><th>Raw Alerts</th><th>Stages</th><th>Status</th></tr></thead><tbody id="incBody"></tbody></table>
+      <div class="kpi-title">CORRELATED KILL-CHAIN INCIDENTS, SHAPLEY XAI & CF-CBF</div>
+      <table><thead><tr><th>Incident</th><th>Attacker</th><th>Raw</th><th>Stages</th><th>Top XAI Driver & Safe Recovery</th></tr></thead><tbody id="incBody"></tbody></table>
     </div>
   </div>
 
@@ -63,31 +63,41 @@
     </div>
 
     <div class="card">
-      <div class="kpi-title">XINFER-FORGE OPENVINO + NNCF 3.5.0 INT8 STUDIO</div>
-      <div style="display:flex;gap:8px;margin:10px 0;">
+      <div class="kpi-title">XINFER-FORGE NNCF INT8 STUDIO & CANARY OTA PIPELINE</div>
+      <div style="display:flex;gap:8px;margin:10px 0;align-items:center;">
         <button class="primary" onclick="launchForge('accelerated_demo', 25)">Launch Demo (25 ep)</button>
-        <button onclick="launchForge('endurance_long', 500)">Launch Endurance (500 ep)</button>
+        <button onclick="launchForge('endurance_long', 500)">Endurance (500 ep)</button>
+        <span id="otaBadge" style="font-size:12px;color:var(--amber);">OTA: Baseline</span>
       </div>
-      <canvas id="forgeChart" width="600" height="150"></canvas>
+      <canvas id="forgeChart" width="600" height="140"></canvas>
       <div style="font-size:12px;color:var(--muted);margin-top:6px;" id="forgeSummary">Waiting for xinfer-forge telemetry...</div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="kpi-title">SIX-FRAMEWORK REGULATORY COMPLIANCE POSTURE (LIVE AUDIT)</div>
-    <table><thead><tr><th>Standard</th><th>Readiness</th><th>Status</th><th>Verified Evidence</th></tr></thead><tbody id="compBody"></tbody></table>
+  <div class="grid2">
+    <div class="card">
+      <div class="kpi-title">SIX-FRAMEWORK REGULATORY COMPLIANCE POSTURE</div>
+      <table><thead><tr><th>Standard</th><th>Readiness</th><th>Status</th><th>Evidence</th></tr></thead><tbody id="compBody"></tbody></table>
+    </div>
+    <div class="card">
+      <div class="kpi-title">IMMUTABLE .SLAB CRYPTOGRAPHIC AUDIT TRAIL</div>
+      <div id="slabHead" style="font-size:11px;color:var(--green);margin:6px 0;"></div>
+      <table><thead><tr><th>Seq</th><th>Node</th><th>Event</th><th>SHA-256</th></tr></thead><tbody id="slabBody"></tbody></table>
+    </div>
   </div>
 </main>
 <script>
 async function refreshAll() {
   try {
-    const [h, f, inc, comp, tr, fg] = await Promise.all([
+    const [h, f, inc, comp, tr, fg, ota, sl] = await Promise.all([
       fetch('/api/v1/health').then(r=>r.json()),
       fetch('/api/v1/fleet').then(r=>r.json()),
       fetch('/api/v1/incidents').then(r=>r.json()),
       fetch('/api/v1/compliance').then(r=>r.json()),
       fetch('/api/v1/trism/stats').then(r=>r.json()),
-      fetch('/api/v1/forge/telemetry').then(r=>r.json())
+      fetch('/api/v1/forge/telemetry').then(r=>r.json()),
+      fetch('/api/v1/ota/status').then(r=>r.json()),
+      fetch('/api/v1/slab/recent').then(r=>r.json())
     ]);
     document.getElementById('kNodes').textContent = `${h.active_nodes} / ${h.licensed_seats}`;
     document.getElementById('kInc').textContent = `${inc.incidents.length} (${Math.round(inc.compression_ratio)}x)`;
@@ -95,15 +105,23 @@ async function refreshAll() {
     document.getElementById('kTrism').textContent = `${tr.blocked_injections + tr.blocked_physical_violations} (${tr.upar_pct.toFixed(2)}% UPAR)`;
 
     document.getElementById('fleetBody').innerHTML = f.nodes.map(n =>
-      `<tr><td>${n.node_id}</td><td>${n.cohort}</td><td>${n.model_version}</td><td>${n.ebpf_drops}</td><td>${n.wx_sigkills}</td><td>${n.ram_mb.toFixed(1)} MB</td></tr>`
-    ).join('') || '<tr><td colspan="6" style="color:#64748b">No enrolled Client VMs yet</td></tr>';
+      `<tr><td>${n.node_id}</td><td>${n.cohort}</td><td>${n.model_version}</td><td>${n.ebpf_drops}</td><td>${n.wx_sigkills}</td><td>${n.cbf_interventions}</td><td>${n.ram_mb.toFixed(1)} MB</td></tr>`
+    ).join('') || '<tr><td colspan="7" style="color:#64748b">No enrolled Client VMs yet</td></tr>';
 
-    document.getElementById('incBody').innerHTML = inc.incidents.map(i =>
-      `<tr><td>${i.incident_id}</td><td>${i.attacker_ip}</td><td>${i.raw_alerts}</td><td>${i.stages}</td><td style="color:#10b981">${i.status}</td></tr>`
-    ).join('') || '<tr><td colspan="5" style="color:#64748b">No active kill-chain incidents</td></tr>';
+    document.getElementById('incBody').innerHTML = inc.incidents.map(i => {
+      const top = (i.xai_drivers && i.xai_drivers.length) ? `${i.xai_drivers[0].feature} (${i.xai_drivers[0].pct.toFixed(1)}%)` : 'N/A';
+      const cf = i.counterfactual ? ` | CF-CBF h: ${i.counterfactual.pre_margin.toFixed(2)} -> +${i.counterfactual.post_margin.toFixed(2)}` : '';
+      return `<tr><td>${i.incident_id}</td><td>${i.attacker_ip}</td><td>${i.raw_alerts}</td><td>${i.stages}</td><td style="color:#38bdf8">${top}${cf}</td></tr>`;
+    }).join('') || '<tr><td colspan="5" style="color:#64748b">No active kill-chain incidents</td></tr>';
 
+    document.getElementById('otaBadge').textContent = `OTA: ${ota.active_fleet_version} | ${ota.last_event}`;
     document.getElementById('compBody').innerHTML = comp.frameworks.map(c =>
       `<tr><td>${c.framework}</td><td style="color:#10b981">${c.readiness_pct.toFixed(1)}%</td><td>${c.status}</td><td style="color:#94a3b8">${c.evidence}</td></tr>`
+    ).join('');
+
+    document.getElementById('slabHead').textContent = `Head SHA-256: ${sl.head}`;
+    document.getElementById('slabBody').innerHTML = sl.records.slice(-8).reverse().map(r =>
+      `<tr><td>${r.seq}</td><td>${r.node_id}</td><td>${r.event_type}</td><td style="font-family:monospace">${r.sha256}</td></tr>`
     ).join('');
 
     drawForge(fg.epochs || []);
@@ -149,7 +167,7 @@ async function launchForge(profile, epochs) {
 }
 
 refreshAll();
-setInterval(refreshAll, 1500);
+setInterval(refreshAll, 1200);
 </script>
 </body>
 </html>

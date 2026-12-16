@@ -4,6 +4,7 @@
 #include <netinet/in.h>
 #include <sys/socket.h>
 #include <unistd.h>
+#include <nlohmann/json.hpp>
 
 #include <atomic>
 #include <cstring>
@@ -16,6 +17,22 @@ int main() {
     sentinel_agent::CpsGuardHub hub;
     std::mutex mu;
     sentinel_agent::PlantCbfState plant{};
+
+    auto emit_agent_ipc = [](const std::string& peer_ip, uint16_t port, const std::string& domain,
+                             const std::string& mitre, double lat_us, double cbf_h) {
+        int ufd = ::socket(AF_INET, SOCK_DGRAM, 0);
+        if (ufd < 0) return;
+        sockaddr_in dst{};
+        dst.sin_family = AF_INET;
+        dst.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+        dst.sin_port = htons(9105);
+        std::string msg = nlohmann::json({
+            {"attacker_ip", peer_ip}, {"port", port}, {"domain", domain},
+            {"mitre", mitre}, {"latency_us", lat_us}, {"cbf_h", cbf_h}
+        }).dump();
+        (void)::sendto(ufd, msg.data(), msg.size(), 0, reinterpret_cast<sockaddr*>(&dst), sizeof(dst));
+        ::close(ufd);
+    };
 
     auto run_tcp_guard = [&](uint16_t port, const char* proto_name, bool is_modbus) {
         int fd = ::socket(AF_INET, SOCK_STREAM, 0);
@@ -31,20 +48,28 @@ int main() {
         }
         std::cout << "[vm3-ot-plant] Active " << proto_name << " guarded plant socket on TCP :" << port << "\n";
         while (true) {
-            int cfd = ::accept(fd, nullptr, nullptr);
+            sockaddr_in peer{};
+            socklen_t plen = sizeof(peer);
+            int cfd = ::accept(fd, reinterpret_cast<sockaddr*>(&peer), &plen);
             if (cfd < 0) continue;
+            char ip_buf[INET_ADDRSTRLEN]{};
+            ::inet_ntop(AF_INET, &peer.sin_addr, ip_buf, sizeof(ip_buf));
+
             uint8_t buf[512]{};
             const ssize_t n = ::recv(cfd, buf, sizeof(buf), 0);
             if (n > 0) {
                 std::lock_guard<std::mutex> lock(mu);
                 auto span = std::span<const uint8_t>(buf, static_cast<std::size_t>(n));
                 auto v = is_modbus ? hub.inspect_modbus(span) : hub.inspect_iec104(span);
-                // Check RFC-valid physics violation if payload encodes high thermal/pressure setpoint
                 auto cbf = hub.evaluate_plant_cbf(plant);
-                std::string reply = (v.allowed && cbf.safe)
+                const bool ok = v.allowed && cbf.safe;
+                std::string reply = ok
                     ? ("ALLOW|" + v.guard_domain + "|lat_us=" + std::to_string(v.latency_us) + "\n")
                     : ("BLOCK|" + v.guard_domain + "|" + v.detail + "|cbf_h=" + std::to_string(cbf.h_margin) + "\n");
                 (void)::send(cfd, reply.data(), reply.size(), MSG_NOSIGNAL);
+                if (!ok) {
+                    emit_agent_ipc(ip_buf, port, v.guard_domain, is_modbus ? "T0855" : "T0836", v.latency_us, cbf.h_margin);
+                }
                 if (v.airgap_tripped) hub.reset_all_airgaps();
             }
             ::close(cfd);

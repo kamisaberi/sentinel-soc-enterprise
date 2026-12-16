@@ -1,4 +1,5 @@
 #include "manager/manager_server.hpp"
+#include "soc_common/crypto_mtls.hpp"
 
 #include "automation.grpc.pb.h"
 #include "copilot_trism.grpc.pb.h"
@@ -22,6 +23,8 @@
 #include <nlohmann/json.hpp>
 #include <yaml-cpp/yaml.h>
 
+#include <algorithm>
+#include <cctype>
 #include <chrono>
 #include <cstdlib>
 #include <filesystem>
@@ -59,6 +62,40 @@ SSL_CTX* create_self_signed_tls_ctx() {
     EVP_PKEY_free(pkey);
     return ctx;
 }
+
+void append_u32_le(std::string& out, uint32_t v) {
+    for (int i = 0; i < 4; ++i) out.push_back(static_cast<char>((v >> (8 * i)) & 0xFF));
+}
+void append_u64_le(std::string& out, uint64_t v) {
+    for (int i = 0; i < 8; ++i) out.push_back(static_cast<char>((v >> (8 * i)) & 0xFF));
+}
+
+// Packs model.xml, model.bin, and fallback model.onnx into a deterministic self-contained binary envelope
+std::string pack_openvino_bundle(const std::filesystem::path& dir) {
+    std::string blob = "OVB1";
+    const std::vector<std::pair<std::string, std::string>> files = {
+        {"model.xml", "model.xml"},
+        {"model.bin", "model.bin"},
+        {"model_fp32.onnx", "model.onnx"}
+    };
+    std::vector<std::pair<std::string, std::string>> entries;
+    for (const auto& [src_name, dst_name] : files) {
+        const auto p = dir / src_name;
+        if (!std::filesystem::exists(p)) continue;
+        std::ifstream ifs(p, std::ios::binary);
+        std::ostringstream ss;
+        ss << ifs.rdbuf();
+        entries.emplace_back(dst_name, ss.str());
+    }
+    append_u32_le(blob, static_cast<uint32_t>(entries.size()));
+    for (const auto& [name, data] : entries) {
+        append_u32_le(blob, static_cast<uint32_t>(name.size()));
+        blob.append(name);
+        append_u64_le(blob, static_cast<uint64_t>(data.size()));
+        blob.append(data);
+    }
+    return blob;
+}
 } // namespace
 
 struct ManagerServer::GrpcServicesBundle {
@@ -85,8 +122,10 @@ struct ManagerServer::GrpcServicesBundle {
                                    sentinel::nexus::HeartbeatResponse* resp) override {
             s_.fleet().record_heartbeat(*req);
             resp->set_acknowledged(true);
-            resp->set_config_drift_detected(false);
-            resp->set_model_update_available(false);
+            resp->set_config_drift_detected(req->metrics().drift_kl_divergence() >= 0.35f);
+            auto st = s_.ota().state_for_slot("anomaly_bvae");
+            resp->set_model_update_available(
+                !st.candidate_version.empty() || st.active_fleet_version != req->active_model_version());
             return grpc::Status::OK;
         }
         grpc::Status DeregisterAppliance(grpc::ServerContext*, const sentinel::nexus::DeregistrationRequest* req,
@@ -126,12 +165,21 @@ struct ManagerServer::GrpcServicesBundle {
             sentinel::nexus::ThreatIndicator ind;
             while (stream->Read(&ind)) {
                 auto inc = s_.correlator().ingest_indicator(ind);
+                nlohmann::json xai_arr = nlohmann::json::array();
+                for (const auto& a : ind.attributions()) {
+                    xai_arr.push_back({{"feature", a.feature_name()}, {"pct", a.contribution_percentage()}});
+                }
                 s_.vault().append(ind.origin_node_id(), "THREAT_INDICATOR",
                                   nlohmann::json({{"incident_id", inc.incident_id()},
                                                   {"attacker_ip", ind.attacker_ip()},
                                                   {"confidence", ind.confidence()},
-                                                  {"mitre", ind.mitre_technique_id()}}).dump());
-                if (ind.confidence() >= 0.80f && !ind.attacker_ip().empty()) {
+                                                  {"mitre", ind.mitre_technique_id()},
+                                                  {"xai_top", xai_arr}}).dump());
+                if (ind.confidence() >= 0.70f && !ind.attacker_ip().empty()) {
+                    {
+                        std::lock_guard<std::mutex> lock(ban_mu_);
+                        active_banned_ips_.insert(ind.attacker_ip());
+                    }
                     sentinel::nexus::FleetDefenseRule rule;
                     rule.set_rule_id("XDP-BAN-" + inc.incident_id());
                     rule.set_target_ip(ind.attacker_ip());
@@ -139,6 +187,23 @@ struct ManagerServer::GrpcServicesBundle {
                     rule.set_expires_at_ns(now_ns_sys() + 3600ULL * 1000000000ULL);
                     rule.set_reason("Collective Immunity automated ban");
                     stream->Write(rule);
+                }
+                // Fan out all active collective bans to connecting nodes
+                std::vector<std::string> bans;
+                {
+                    std::lock_guard<std::mutex> lock(ban_mu_);
+                    bans.assign(active_banned_ips_.begin(), active_banned_ips_.end());
+                }
+                for (const auto& bip : bans) {
+                    if (bip != ind.attacker_ip()) {
+                        sentinel::nexus::FleetDefenseRule rule;
+                        rule.set_rule_id("XDP-GLOBAL-SYNC");
+                        rule.set_target_ip(bip);
+                        rule.set_target_subnet_mask(32);
+                        rule.set_expires_at_ns(now_ns_sys() + 3600ULL * 1000000000ULL);
+                        rule.set_reason("Cross-host collective immunity sync");
+                        stream->Write(rule);
+                    }
                 }
             }
             return grpc::Status::OK;
@@ -154,6 +219,8 @@ struct ManagerServer::GrpcServicesBundle {
         }
     private:
         ManagerServer& s_;
+        std::mutex ban_mu_;
+        std::unordered_set<std::string> active_banned_ips_;
     };
 
     class OtaImpl final : public sentinel::nexus::ModelOtaService::Service {
@@ -166,9 +233,39 @@ struct ManagerServer::GrpcServicesBundle {
             *resp = s_.ota().poll_for_node(cohort, *req);
             return grpc::Status::OK;
         }
+        grpc::Status DownloadOpenVinoBundle(grpc::ServerContext*,
+                                            const sentinel::nexus::BundleDownloadRequest* req,
+                                            grpc::ServerWriter<sentinel::nexus::BundleChunk>* writer) override {
+            const auto dir = std::filesystem::path(s_.config().adapted_models_dir) / req->target_version();
+            if (!std::filesystem::exists(dir)) {
+                return grpc::Status(grpc::StatusCode::NOT_FOUND, "Requested model bundle directory not found");
+            }
+            const std::string blob = pack_openvino_bundle(dir);
+            const std::string sha = soc_common::CryptoUtils::sha256_hex(blob.data(), blob.size());
+            const auto sig = soc_common::CryptoUtils::ed25519_sign(
+                sha.data(), sha.size(), s_.fleet().signing_keypair().private_key_pem);
+
+            constexpr std::size_t kChunk = 65536;
+            for (std::size_t off = 0; off < blob.size(); off += kChunk) {
+                const std::size_t len = std::min(kChunk, blob.size() - off);
+                sentinel::nexus::BundleChunk chunk;
+                chunk.set_offset(off);
+                chunk.set_total_size(blob.size());
+                chunk.set_data(blob.data() + off, len);
+                chunk.set_sha256(sha);
+                chunk.set_ed25519_signature(sig.data(), sig.size());
+                if (!writer->Write(chunk)) break;
+            }
+            return grpc::Status::OK;
+        }
         grpc::Status ReportCanaryHealth(grpc::ServerContext*, const sentinel::nexus::CanaryHealthReport* req,
                                         sentinel::nexus::ResponseStatus* resp) override {
             const std::string verdict = s_.ota().ingest_canary_health(*req);
+            s_.vault().append(req->node_id(), "CANARY_OTA_HEALTH",
+                              nlohmann::json({{"version", req->model_version()},
+                                              {"healthy", req->healthy()},
+                                              {"p99_us", req->observed_p99_us()},
+                                              {"verdict", verdict}}).dump());
             resp->set_success(true);
             resp->set_message(verdict);
             resp->set_code(200);
@@ -258,6 +355,9 @@ ManagerConfig ManagerServer::load_config(const std::string& yaml_path) {
     if (y["policy_yaml_path"]) c.policy_yaml_path = y["policy_yaml_path"].as<std::string>();
     if (y["trism_model_xml"]) c.trism_model_xml = y["trism_model_xml"].as<std::string>();
     if (y["web_root_dir"]) c.web_root_dir = y["web_root_dir"].as<std::string>();
+    if (y["forge_python_bin"]) c.forge_python_bin = y["forge_python_bin"].as<std::string>();
+    if (y["forge_script_path"]) c.forge_script_path = y["forge_script_path"].as<std::string>();
+    if (y["adapted_models_dir"]) c.adapted_models_dir = y["adapted_models_dir"].as<std::string>();
     return c;
 }
 
@@ -278,6 +378,45 @@ ManagerServer::~ManagerServer() {
     stop();
 }
 
+void ManagerServer::scan_and_stage_passed_models() {
+    namespace fs = std::filesystem;
+    std::error_code ec;
+    if (!fs::exists(cfg_.adapted_models_dir, ec)) return;
+
+    for (const auto& entry : fs::directory_iterator(cfg_.adapted_models_dir, ec)) {
+        if (!entry.is_directory()) continue;
+        const auto verdict_file = entry.path() / "promotion_verdict.json";
+        if (!fs::exists(verdict_file, ec)) continue;
+
+        try {
+            std::ifstream ifs(verdict_file);
+            auto j = nlohmann::json::parse(ifs);
+            const bool passed = j.value("promotion_gate_passed", false);
+            const std::string ver = j.value("version", std::string(""));
+            if (!passed || ver.empty()) continue;
+
+            std::lock_guard<std::mutex> lock(watcher_mu_);
+            if (staged_versions_.count(ver)) continue;
+            staged_versions_.insert(ver);
+
+            const std::string xml_path = j.value("int8_xml_path", (entry.path() / "model.xml").string());
+            const std::string sha = j.value("int8_xml_sha256", std::string("verified"));
+            ota_->stage_canary_release("anomaly_bvae", ver, xml_path, sha);
+            vault_->append("sentinel-manager", "OTA_CANARY_STAGED",
+                           nlohmann::json({{"slot", "anomaly_bvae"}, {"version", ver}, {"sha256", sha}}).dump());
+            std::cout << "[OTA-AUTO-STAGE] Passed Promotion Gate detected -> Staged " << ver
+                      << " to Canary Cohort (VM-2)\n";
+        } catch (...) {}
+    }
+}
+
+void ManagerServer::automation_watcher_loop() {
+    while (running_.load(std::memory_order_acquire)) {
+        scan_and_stage_passed_models();
+        std::this_thread::sleep_for(std::chrono::milliseconds(500));
+    }
+}
+
 void ManagerServer::start_async() {
     running_.store(true, std::memory_order_release);
 
@@ -293,6 +432,7 @@ void ManagerServer::start_async() {
     vault_->append("sentinel-manager", "MANAGER_BOOT",
                    nlohmann::json({{"grpc", cfg_.grpc_bind_addr}, {"https_port", cfg_.https_port}}).dump());
 
+    watcher_thread_ = std::thread(&ManagerServer::automation_watcher_loop, this);
     if (cfg_.https_port > 0) {
         https_thread_ = std::thread(&ManagerServer::https_server_loop, this);
     }
@@ -315,6 +455,9 @@ void ManagerServer::stop() {
         ::shutdown(https_listen_fd_, SHUT_RDWR);
         ::close(https_listen_fd_);
         https_listen_fd_ = -1;
+    }
+    if (watcher_thread_.joinable()) {
+        watcher_thread_.join();
     }
     if (https_thread_.joinable()) {
         https_thread_.join();
@@ -356,10 +499,24 @@ std::string ManagerServer::handle_http_request(const std::string& method,
         auto st = correlator_->stats();
         nlohmann::json arr = nlohmann::json::array();
         for (const auto& i : incs) {
+            nlohmann::json xai = nlohmann::json::array();
+            for (const auto& d : i.top_xai_drivers()) {
+                xai.push_back({{"feature", d.feature_name()}, {"pct", d.contribution_percentage()}, {"observed", d.observed_value()}});
+            }
+            nlohmann::json cf = nullptr;
+            if (i.has_latest_recovery()) {
+                cf = {
+                    {"feasible", i.latest_recovery().cbf_feasible()},
+                    {"pre_margin", i.latest_recovery().pre_cbf_margin()},
+                    {"post_margin", i.latest_recovery().post_cbf_margin()},
+                    {"setpoints", std::vector<float>(i.latest_recovery().recommended_setpoints().begin(),
+                                                     i.latest_recovery().recommended_setpoints().end())}
+                };
+            }
             arr.push_back({
                 {"incident_id", i.incident_id()}, {"attacker_ip", i.attacker_ip()},
                 {"raw_alerts", i.total_raw_alerts()}, {"stages", i.stages_size()},
-                {"status", i.case_status()}
+                {"status", i.case_status()}, {"xai_drivers", xai}, {"counterfactual", cf}
             });
         }
         return nlohmann::json({
@@ -367,6 +524,33 @@ std::string ManagerServer::handle_http_request(const std::string& method,
             {"compression_ratio", st.compression_ratio},
             {"incidents", arr}
         }).dump();
+    }
+    if (path == "/api/v1/ota/status") {
+        auto st = ota_->state_for_slot("anomaly_bvae");
+        return nlohmann::json({
+            {"slot", st.model_slot},
+            {"active_fleet_version", st.active_fleet_version},
+            {"candidate_version", st.candidate_version},
+            {"stage", static_cast<int>(st.stage)},
+            {"healthy_canary_reports", st.healthy_canary_reports},
+            {"rolled_back", st.rolled_back},
+            {"last_event", st.last_event}
+        }).dump();
+    }
+    if (path == "/api/v1/slab/recent") {
+        auto recs = vault_->read_all();
+        nlohmann::json arr = nlohmann::json::array();
+        const std::size_t start = recs.size() > 15 ? (recs.size() - 15) : 0;
+        for (std::size_t i = start; i < recs.size(); ++i) {
+            arr.push_back({
+                {"seq", recs[i].sequence},
+                {"node_id", recs[i].node_id},
+                {"event_type", recs[i].event_type},
+                {"sha256", soc_common::CryptoUtils::to_hex(recs[i].record_sha256.data(), 32).substr(0, 16) + "..."},
+                {"payload", recs[i].json_payload}
+            });
+        }
+        return nlohmann::json({{"head", vault_->head_hash_hex()}, {"records", arr}}).dump();
     }
     if (path == "/api/v1/compliance") {
         auto audit = vault_->verify_chain();
@@ -386,7 +570,7 @@ std::string ManagerServer::handle_http_request(const std::string& method,
     }
     if (path == "/api/v1/forge/telemetry") {
         nlohmann::json epochs = nlohmann::json::array();
-        const std::string tlog = "/home/kami/sentinel-soc-enterprise/models/ir_registry/adapted/live_forge_telemetry.jsonl";
+        const std::string tlog = (std::filesystem::path(cfg_.adapted_models_dir) / "live_forge_telemetry.jsonl").string();
         std::ifstream ifs(tlog);
         std::string line;
         while (std::getline(ifs, line)) {
@@ -408,6 +592,7 @@ std::string ManagerServer::handle_http_request(const std::string& method,
         if (epochs < 5 || epochs > 5000) epochs = 30;
         std::string cmd = cfg_.forge_python_bin + " " + cfg_.forge_script_path +
                           " --profile " + profile + " --epochs " + std::to_string(epochs) +
+                          " --output-dir " + cfg_.adapted_models_dir +
                           " >/tmp/sentinel_forge_run.log 2>&1 &";
         int rc = std::system(cmd.c_str());
         return nlohmann::json({{"launched", rc == 0}, {"profile", profile}, {"epochs", epochs}}).dump();
@@ -447,7 +632,7 @@ void ManagerServer::https_server_loop() {
     int opt = 1;
     ::setsockopt(https_listen_fd_, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
     timeval tv{};
-    tv.tv_usec = 250000;
+    tv.tv_usec = 100000;
     ::setsockopt(https_listen_fd_, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
 
     sockaddr_in addr{};
@@ -490,8 +675,7 @@ void ManagerServer::https_server_loop() {
 
                 std::size_t content_len = 0;
                 if (sep != std::string::npos) {
-                    std::string hdrs = raw.substr(0, sep);
-                    std::string low_hdrs = hdrs;
+                    std::string low_hdrs = raw.substr(0, sep);
                     for (char& c : low_hdrs) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
                     const auto cl_pos = low_hdrs.find("content-length:");
                     if (cl_pos != std::string::npos) {

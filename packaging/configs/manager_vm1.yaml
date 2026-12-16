@@ -1,0 +1,11 @@
+grpc_bind_addr: "0.0.0.0:50051"
+https_bind_addr: "0.0.0.0"
+https_port: 8443
+licensed_seats: 64
+global_slab_path: "/var/lib/sentinel-soc/manager_global.slab"
+policy_yaml_path: "/etc/sentinel-soc/automation_policies.yaml"
+trism_model_xml: "/opt/sentinel-soc/models/ir_registry/trism_guardrail_ov/model.xml"
+web_root_dir: "/opt/sentinel-soc/web_console"
+forge_python_bin: "/opt/sentinel-soc/venv/bin/python3"
+forge_script_path: "/opt/sentinel-soc/forge_worker/sentinel_forge_worker/endurance_finetuner.py"
+adapted_models_dir: "/opt/sentinel-soc/models/ir_registry/adapted"

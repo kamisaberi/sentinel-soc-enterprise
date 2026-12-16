@@ -11,8 +11,10 @@
 #include <grpcpp/grpcpp.h>
 #include <atomic>
 #include <memory>
+#include <mutex>
 #include <string>
 #include <thread>
+#include <unordered_set>
 
 namespace sentinel_manager {
 
@@ -27,6 +29,7 @@ struct ManagerConfig {
     std::string web_root_dir = "/home/kami/sentinel-soc-enterprise/ui/web_console";
     std::string forge_python_bin = "/home/kami/sentinel-soc-enterprise/.venv/bin/python3";
     std::string forge_script_path = "/home/kami/sentinel-soc-enterprise/forge_worker/sentinel_forge_worker/endurance_finetuner.py";
+    std::string adapted_models_dir = "/home/kami/sentinel-soc-enterprise/models/ir_registry/adapted";
 };
 
 class ManagerServer {
@@ -36,7 +39,6 @@ public:
 
     static ManagerConfig load_config(const std::string& yaml_path);
 
-    // Starts gRPC (:50051) + OpenSSL 3 HTTPS REST API (:8443) non-blocking
     void start_async();
     void wait();
     void stop();
@@ -46,9 +48,14 @@ public:
     [[nodiscard]] TrismCopilotService& copilot() { return *copilot_; }
     [[nodiscard]] CanaryOtaController& ota() { return *ota_; }
     [[nodiscard]] soc_common::SlabVault& vault() { return *vault_; }
+    [[nodiscard]] const ManagerConfig& config() const { return cfg_; }
+
+    // Scans adapted_models_dir for new passing promotion_verdict.json and stages Canary OTA automatically
+    void scan_and_stage_passed_models();
 
 private:
     void https_server_loop();
+    void automation_watcher_loop();
     std::string handle_http_request(const std::string& method, const std::string& path, const std::string& body);
 
     ManagerConfig cfg_;
@@ -59,6 +66,10 @@ private:
     std::unique_ptr<KillChainCorrelator> correlator_;
     std::unique_ptr<TrismCopilotService> copilot_;
     std::unique_ptr<CanaryOtaController> ota_;
+
+    std::mutex watcher_mu_;
+    std::unordered_set<std::string> staged_versions_;
+    std::thread watcher_thread_;
 
     struct GrpcServicesBundle;
     std::unique_ptr<GrpcServicesBundle> grpc_services_;
