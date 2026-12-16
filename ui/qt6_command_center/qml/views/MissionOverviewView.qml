@@ -201,7 +201,7 @@ ColumnLayout {
                 color: "#2238bdf8"
                 borderColor: "#38bdf8"
                 borderWidth: 2.2
-                upperSeries: SplineSeries { id: ovLatencySeries }
+                upperSeries: LineSeries { id: ovLatencySeries }
             }
 
             SplineSeries {

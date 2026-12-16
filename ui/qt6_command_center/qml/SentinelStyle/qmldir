@@ -9,3 +9,4 @@ SpinBox 2.0 SpinBox.qml
 ScrollBar 2.0 ScrollBar.qml
 ToolTip 2.0 ToolTip.qml
 Dialog 2.0 Dialog.qml
+MenuSeparator 2.0 MenuSeparator.qml

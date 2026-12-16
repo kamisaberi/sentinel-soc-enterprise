@@ -18,6 +18,7 @@
 		"/home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/MenuBarItem.qml",
 		"/home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/Menu.qml",
 		"/home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/ToolTip.qml",
+		"/home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/MenuSeparator.qml",
 		"/home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/qmldir",
 		"/home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/MenuItem.qml",
 		"/home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/Button.qml",
