@@ -1,0 +1,16 @@
+[Unit]
+Description=Blackbox Sentinel Sovereign Agent (eBPF/XDP + 5 Guards + OpenVINO)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/sentinel-soc/bin/sentinel-agentd --config /etc/sentinel-soc/agent_active.yaml
+AmbientCapabilities=CAP_BPF CAP_NET_ADMIN CAP_SYS_ADMIN CAP_KILL CAP_SYS_PTRACE
+CapabilityBoundingSet=CAP_BPF CAP_NET_ADMIN CAP_SYS_ADMIN CAP_KILL CAP_SYS_PTRACE
+Restart=on-failure
+RestartSec=2
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

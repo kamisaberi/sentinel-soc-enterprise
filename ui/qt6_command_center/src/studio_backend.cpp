@@ -194,7 +194,7 @@ void StudioBackend::launchForgeFinetune(const QString& profile, int epochs) {
         "/home/kami/sentinel-soc-enterprise/forge_worker/sentinel_forge_worker/endurance_finetuner.py "
         "--profile " + prof + " --epochs " + std::to_string(ep) +
         " >/tmp/sentinel_forge_run.log 2>&1 &";
-    (void)std::system(cmd.c_str());
+    if (std::system(cmd.c_str()) != 0) {}
     status_banner_ = QString("Launched xinfer-forge %1 (%2 epochs, OpenVINO NNCF INT8)...").arg(profile).arg(ep);
     emit stateUpdated();
 }

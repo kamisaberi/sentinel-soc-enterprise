@@ -1,0 +1,14 @@
+[Unit]
+Description=Blackbox Sentinel Sovereign SOC Manager (OpenVINO gRPC + HTTPS)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/opt/sentinel-soc/bin/sentinel-managerd --config /etc/sentinel-soc/manager_vm1.yaml
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
