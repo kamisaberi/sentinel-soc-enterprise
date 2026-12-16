@@ -1,0 +1,14 @@
+# CMake generated Testfile for 
+# Source directory: /home/kami/sentinel-soc-enterprise/tests
+# Build directory: /home/kami/sentinel-soc-enterprise/build/tests
+# 
+# This file includes the relevant testing commands required for 
+# testing this directory and lists subdirectories to be tested as well.
+add_test([=[test_crypto_mtls]=] "/home/kami/sentinel-soc-enterprise/build/tests/test_crypto_mtls")
+set_tests_properties([=[test_crypto_mtls]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;3;add_test;/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;0;")
+add_test([=[test_slab_vault_tamper]=] "/home/kami/sentinel-soc-enterprise/build/tests/test_slab_vault_tamper")
+set_tests_properties([=[test_slab_vault_tamper]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;7;add_test;/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;0;")
+add_test([=[test_criteria_ast]=] "/home/kami/sentinel-soc-enterprise/build/tests/test_criteria_ast")
+set_tests_properties([=[test_criteria_ast]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;11;add_test;/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;0;")
+add_test([=[test_openvino_session]=] "/home/kami/sentinel-soc-enterprise/build/tests/test_openvino_session")
+set_tests_properties([=[test_openvino_session]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;15;add_test;/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;0;")

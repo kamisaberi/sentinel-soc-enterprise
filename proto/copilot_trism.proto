@@ -1,0 +1,50 @@
+syntax = "proto3";
+package sentinel.nexus;
+
+service CopilotTrismService {
+    rpc QueryCopilot (CopilotPromptRequest) returns (stream CopilotTokenResponse);
+    rpc EvaluateTrismAction (TrismCheckRequest) returns (TrismCheckResponse);
+    rpc GetTrismStats (TrismStatsRequest) returns (TrismStatsResponse);
+}
+
+message CopilotPromptRequest {
+    string session_id = 1;
+    string analyst_role = 2;
+    string prompt_text = 3;
+    string context_incident_id = 4;
+}
+
+message CopilotTokenResponse {
+    string token_chunk = 1;
+    bool finished = 2;
+    bool blocked_by_trism = 3;
+    float trism_risk_score = 4;
+    float cbf_margin = 5;
+    string guardrail_verdict = 6;
+    float guardrail_latency_us = 7;
+}
+
+message TrismCheckRequest {
+    string prompt_text = 1;
+    string proposed_command = 2;
+    repeated float physical_state = 3;
+}
+
+message TrismCheckResponse {
+    bool allowed = 1;
+    float trism_risk_score = 2;
+    bool cbf_safe = 3;
+    float cbf_margin = 4;
+    string rejection_reason = 5;
+    float total_latency_us = 6;
+}
+
+message TrismStatsRequest {}
+
+message TrismStatsResponse {
+    uint64 total_prompts = 1;
+    uint64 blocked_injections = 2;
+    uint64 blocked_physical_violations = 3;
+    float unauthorized_physical_action_rate_pct = 4; // Enforced 0.00%
+    float avg_guardrail_latency_us = 5;
+}

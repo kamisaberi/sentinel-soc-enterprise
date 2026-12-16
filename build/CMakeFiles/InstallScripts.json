@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/kami/sentinel-soc-enterprise/build/cmake_install.cmake",
+		"/home/kami/sentinel-soc-enterprise/build/shared/cmake_install.cmake",
+		"/home/kami/sentinel-soc-enterprise/build/tests/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

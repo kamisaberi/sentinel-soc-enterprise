@@ -1,0 +1,15 @@
+add_executable(test_crypto_mtls unit/test_crypto_mtls.cpp)
+target_link_libraries(test_crypto_mtls PRIVATE sentinel_soc_common)
+add_test(NAME test_crypto_mtls COMMAND test_crypto_mtls)
+
+add_executable(test_slab_vault_tamper unit/test_slab_vault_tamper.cpp)
+target_link_libraries(test_slab_vault_tamper PRIVATE sentinel_soc_common)
+add_test(NAME test_slab_vault_tamper COMMAND test_slab_vault_tamper)
+
+add_executable(test_criteria_ast unit/test_criteria_ast.cpp)
+target_link_libraries(test_criteria_ast PRIVATE sentinel_soc_common)
+add_test(NAME test_criteria_ast COMMAND test_criteria_ast)
+
+add_executable(test_openvino_session unit/test_openvino_session.cpp)
+target_link_libraries(test_openvino_session PRIVATE sentinel_soc_common)
+add_test(NAME test_openvino_session COMMAND test_openvino_session)

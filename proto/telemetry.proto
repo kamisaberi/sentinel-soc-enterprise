@@ -1,0 +1,62 @@
+syntax = "proto3";
+package sentinel.nexus;
+
+service TelemetryService {
+    rpc StreamCandidateVectors (stream FeatureVectorStream) returns (IngestSummary);
+    // Commercial v2 RPCs for 60 FPS Qt6 Command Center & .slab forensic replication
+    rpc StreamSlabBlocks (stream SlabBlockUpload) returns (IngestSummary);
+    rpc SubscribeRealtimeWaveforms (WaveformSubscription) returns (stream WaveformFrame);
+}
+
+message CandidateVector {
+    uint64 event_id = 1;
+    uint64 timestamp_ns = 2;
+    repeated float features = 3;
+    float inference_uncertainty = 4;
+    float autoencoder_recon_loss = 5;
+    bool triggered_kernel_drop = 6;
+    string detected_signature = 7;
+    // Commercial v2 extensions
+    float cbf_margin = 10;
+    int32 ground_truth_label = 11; // -1 unknown, 0 benign, 1 confirmed attack
+    string domain = 12;            // "it_network", "ot_ics", "aerospace", "robotics", "csi_health"
+}
+
+message FeatureVectorStream {
+    string node_id = 1;
+    repeated CandidateVector vectors = 2;
+}
+
+message IngestSummary {
+    uint64 total_received = 1;
+    uint64 routed_to_forge = 2;
+    bool throttled = 3;
+    // Commercial v2 extensions
+    string vault_head_sha256 = 10;
+}
+
+message SlabBlockUpload {
+    string node_id = 1;
+    uint64 sequence_number = 2;
+    bytes raw_slab_record = 3;
+    string record_sha256 = 4;
+    string prev_sha256 = 5;
+}
+
+message WaveformSubscription {
+    string node_id_filter = 1; // empty = all fleet nodes
+    uint32 target_fps = 2;     // default 60
+}
+
+message WaveformFrame {
+    string node_id = 1;
+    uint64 timestamp_ns = 2;
+    float rx_pps = 3;
+    float xdp_drop_pps = 4;
+    float anomaly_score = 5;
+    float cbf_margin = 6;
+    float openvino_latency_us = 7;
+    float drift_kl = 8;
+    float cpu_pct = 9;
+    float ram_mb = 10;
+}

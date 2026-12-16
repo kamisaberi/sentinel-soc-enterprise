@@ -1,0 +1,63 @@
+syntax = "proto3";
+package sentinel.nexus;
+
+import "common.proto";
+
+service ModelOtaService {
+    rpc PollTargetModel (ModelPollRequest) returns (ModelPollResponse);
+    // Commercial v2 RPCs
+    rpc DownloadOpenVinoBundle (BundleDownloadRequest) returns (stream BundleChunk);
+    rpc ReportCanaryHealth (CanaryHealthReport) returns (ResponseStatus);
+}
+
+enum RolloutStage {
+    STAGE_DISABLED = 0;
+    STAGE_SHADOW_MODE = 1;
+    STAGE_CANARY_5_PCT = 2;
+    STAGE_FLEET_WIDE = 3;
+}
+
+message ModelPollRequest {
+    string node_id = 1;
+    string active_model_version = 2;
+    HardwareBackend backend = 3;
+    // Commercial v2 extensions
+    string model_slot = 10; // "anomaly_bvae", "neural_shapley_xai", "counterfactual_cbf", "trism_guardrail"
+}
+
+message ModelPollResponse {
+    bool update_required = 1;
+    string target_version = 2;
+    string model_sha256 = 3;
+    string download_url = 4;
+    RolloutStage stage = 5;
+    // Commercial v2 extensions
+    string model_slot = 10;
+    bytes ed25519_signature = 11;
+    string precision = 12; // "FP32", "FP16", "INT8"
+}
+
+message BundleDownloadRequest {
+    string node_id = 1;
+    string model_slot = 2;
+    string target_version = 3;
+}
+
+message BundleChunk {
+    uint64 offset = 1;
+    uint64 total_size = 2;
+    bytes data = 3;
+    string sha256 = 4;
+    bytes ed25519_signature = 5;
+}
+
+message CanaryHealthReport {
+    string node_id = 1;
+    string model_slot = 2;
+    string model_version = 3;
+    bool healthy = 4;
+    float observed_p99_us = 5;
+    float observed_fqr_pct = 6;
+    uint64 inferences_completed = 7;
+    string diagnostic_message = 8;
+}

@@ -1,0 +1,104 @@
+syntax = "proto3";
+package sentinel.nexus;
+
+import "common.proto";
+
+service FleetService {
+    rpc RegisterAppliance (RegistrationRequest) returns (RegistrationResponse);
+    rpc SendHeartbeat (HeartbeatRequest) returns (HeartbeatResponse);
+    rpc DeregisterAppliance (DeregistrationRequest) returns (ResponseStatus);
+    // Commercial v2 RPCs
+    rpc ListFleetNodes (FleetQueryRequest) returns (FleetSnapshotResponse);
+}
+
+message SensorInfo {
+    string sensor_id = 1;
+    string name = 2;
+    string type = 3;
+    string protocol = 4;
+    string ip_address = 5;
+    string status = 6;
+    float last_packet_seen_sec_ago = 7;
+}
+
+message RegistrationRequest {
+    HardwareIdentity identity = 1;
+    string site_identifier = 2;
+    string software_version = 3;
+    bytes tpm_quote_signature = 4;
+    // Commercial v2 extensions
+    string enrollment_token = 10;
+    string canary_cohort = 11; // "canary" or "production"
+}
+
+message RegistrationResponse {
+    ResponseStatus status = 1;
+    string node_id = 2;
+    uint32 heartbeat_interval_seconds = 3;
+    // Commercial v2 extensions
+    bytes issued_client_cert_pem = 10;
+    bytes ca_cert_pem = 11;
+    string assigned_cohort = 12;
+}
+
+message DeregistrationRequest {
+    string node_id = 1;
+    string reason = 2;
+}
+
+message DeviceMetrics {
+    float cpu_usage_pct = 1;
+    float ram_usage_mb = 2;
+    float npu_gpu_usage_pct = 3;
+    float npu_gpu_temp_celsius = 4;
+    uint64 packets_inspected = 5;
+    uint64 ebpf_packets_dropped = 6;
+    uint32 ring_buffer_fill_pct = 7;
+    float avg_mitigation_latency_us = 8;
+    // Commercial v2 extensions
+    uint64 wx_sigkills_total = 10;
+    uint64 cbf_interventions_total = 11;
+    uint64 honeynet_lures_total = 12;
+    float openvino_infer_p99_us = 13;
+    float rolling_fqr_pct = 14;
+    float drift_kl_divergence = 15;
+}
+
+message HeartbeatRequest {
+    string node_id = 1;
+    uint64 timestamp_ns = 2;
+    DeviceMetrics metrics = 3;
+    repeated SensorInfo sensors = 4;
+    // Commercial v2 extensions
+    string active_model_version = 10;
+    string slab_head_sha256 = 11;
+}
+
+message HeartbeatResponse {
+    bool acknowledged = 1;
+    bool config_drift_detected = 2;
+    bool model_update_available = 3;
+    // Commercial v2 extensions
+    bool policy_update_available = 10;
+}
+
+message FleetQueryRequest {
+    string cohort_filter = 1;
+}
+
+message FleetNodeSummary {
+    string node_id = 1;
+    HardwareIdentity identity = 2;
+    string cohort = 3;
+    bool online = 4;
+    uint64 last_seen_ns = 5;
+    string active_model_version = 6;
+    DeviceMetrics latest_metrics = 7;
+    repeated SensorInfo sensors = 8;
+}
+
+message FleetSnapshotResponse {
+    repeated FleetNodeSummary nodes = 1;
+    uint32 licensed_seats = 2;
+    uint32 active_seats = 3;
+}

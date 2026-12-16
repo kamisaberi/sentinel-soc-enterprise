@@ -1,0 +1,38 @@
+syntax = "proto3";
+package sentinel.nexus;
+
+import "common.proto";
+
+service AutomationService {
+    rpc GetPolicyBundle (PolicyRequest) returns (PolicyBundle);
+    rpc UpsertPolicyBundle (PolicyBundle) returns (ResponseStatus);
+    rpc StreamSoarReceipts (SoarStreamRequest) returns (stream SoarExecutionReceipt);
+}
+
+message PolicyRequest {
+    string profile_name = 1;
+}
+
+message PolicyBundle {
+    string version_id = 1;
+    string yaml_content = 2;
+    string sha256 = 3;
+    uint64 updated_ns = 4;
+    string author = 5;
+}
+
+message SoarStreamRequest {
+    bool include_recent = 1;
+}
+
+message SoarExecutionReceipt {
+    string receipt_id = 1;
+    string rule_id = 2;
+    string node_id = 3;
+    string action_type = 4;
+    string target = 5;
+    bool succeeded = 6;
+    float execution_latency_us = 7;
+    uint64 timestamp_ns = 8;
+    string details = 9;
+}

@@ -1,0 +1,73 @@
+syntax = "proto3";
+package sentinel.nexus;
+
+import "common.proto";
+
+service ForgeStudioService {
+    rpc StartFinetuneJob (FinetuneJobRequest) returns (FinetuneJobStatus);
+    rpc StopFinetuneJob (JobIdRequest) returns (ResponseStatus);
+    rpc StreamTrainingTelemetry (JobIdRequest) returns (stream TrainingEpochMetric);
+    rpc GetPromotionVerdict (JobIdRequest) returns (PromotionGateVerdict);
+    rpc TriggerCanaryPromotion (PromotionActionRequest) returns (ResponseStatus);
+}
+
+enum FinetuneProfile {
+    PROFILE_ACCELERATED_DEMO = 0;
+    PROFILE_ENDURANCE_LONG = 1;
+    PROFILE_AUTONOMOUS_DRIFT = 2;
+}
+
+message FinetuneJobRequest {
+    string model_slot = 1;          // "anomaly_bvae", "neural_shapley_xai", "counterfactual_cbf"
+    FinetuneProfile profile = 2;
+    uint32 target_epochs = 3;
+    float learning_rate = 4;
+    float ewc_lambda = 5;
+    bool quantize_nncf_int8 = 6;
+    string triggered_by_rule = 7;   // e.g. "RULE-DRIFT-AUTO-01" or "manual:admin"
+}
+
+message JobIdRequest {
+    string job_id = 1;
+}
+
+message FinetuneJobStatus {
+    string job_id = 1;
+    string state = 2; // "QUEUED", "CURATING_SLAB", "TRAINING", "QUANTIZING_OV", "GATING", "CANARY", "PROMOTED", "REJECTED", "FAILED"
+    string model_slot = 3;
+    uint32 current_epoch = 4;
+    uint32 total_epochs = 5;
+    string message = 6;
+}
+
+message TrainingEpochMetric {
+    string job_id = 1;
+    uint32 epoch = 2;
+    uint32 total_epochs = 3;
+    float train_loss = 4;
+    float val_f1 = 5;
+    float val_recall = 6;
+    float val_fqr_pct = 7;
+    float kl_divergence = 8;
+    float cbf_feasibility_pct = 9;
+    float elapsed_sec = 10;
+    string phase = 11;
+}
+
+message PromotionGateVerdict {
+    string job_id = 1;
+    bool passed = 2;
+    float candidate_f1 = 3;
+    float baseline_f1 = 4;
+    float candidate_fqr_pct = 5;
+    float cbf_feasibility_pct = 6;
+    float openvino_int8_p99_us = 7;
+    string bundle_version = 8;
+    string bundle_sha256 = 9;
+    string summary = 10;
+}
+
+message PromotionActionRequest {
+    string job_id = 1;
+    bool force_rollback = 2;
+}
