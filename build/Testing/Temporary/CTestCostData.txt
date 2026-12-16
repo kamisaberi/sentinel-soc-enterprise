@@ -1,6 +1,5 @@
-test_crypto_mtls 1 0.00449418
-test_slab_vault_tamper 1 0.00331215
-test_criteria_ast 1 0.00160942
-test_openvino_session 0 0
+test_crypto_mtls 2 0.00172841
+test_slab_vault_tamper 2 0.00132141
+test_criteria_ast 2 0.00074626
+test_openvino_session 1 0.170835
 ---
-test_openvino_session
