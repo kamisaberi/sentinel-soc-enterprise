@@ -1,8 +1,9 @@
-test_crypto_mtls 13 0.000314029
-test_slab_vault_tamper 13 0.000245441
-test_criteria_ast 13 0.000120492
-test_openvino_session 12 0.0106769
-test_agent_guards_pipeline 9 0.00976567
-test_manager_soc_core 8 0.0677279
-test_qt6_studio_boot 7 0.0380246
+test_crypto_mtls 15 0.000296704
+test_slab_vault_tamper 15 0.000241303
+test_criteria_ast 15 0.000115312
+test_openvino_session 14 0.00910112
+test_agent_guards_pipeline 11 0.00805516
+test_manager_soc_core 10 0.0534514
+test_qt6_studio_boot 7 0
 ---
+test_qt6_studio_boot

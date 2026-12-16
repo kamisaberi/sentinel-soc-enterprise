@@ -655,6 +655,12 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
  /home/kami/sentinel-soc-enterprise/build/generated_proto/fleet.grpc.pb.h \
  /home/kami/sentinel-soc-enterprise/build/generated_proto/fleet.pb.h \
  /home/kami/sentinel-soc-enterprise/build/generated_proto/common.pb.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QFile \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qfile.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qfiledevice.h \
+ /usr/include/c++/15/filesystem /usr/include/c++/15/bits/fs_fwd.h \
+ /usr/include/c++/15/bits/fs_path.h /usr/include/c++/15/codecvt \
+ /usr/include/c++/15/bits/fs_dir.h /usr/include/c++/15/bits/fs_ops.h \
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslConfiguration \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QUrl \
  /usr/include/grpcpp/grpcpp.h /usr/include/grpcpp/channel.h \
@@ -711,9 +717,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
  /usr/include/nlohmann/detail/string_concat.hpp \
  /usr/include/nlohmann/detail/meta/identity_tag.hpp \
  /usr/include/nlohmann/detail/meta/std_fs.hpp \
- /usr/include/c++/15/filesystem /usr/include/c++/15/bits/fs_fwd.h \
- /usr/include/c++/15/bits/fs_path.h /usr/include/c++/15/codecvt \
- /usr/include/c++/15/bits/fs_dir.h /usr/include/c++/15/bits/fs_ops.h \
  /usr/include/nlohmann/detail/conversions/to_json.hpp \
  /usr/include/nlohmann/detail/iterators/iteration_proxy.hpp \
  /usr/include/nlohmann/byte_container_with_subtype.hpp \

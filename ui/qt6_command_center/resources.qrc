@@ -1,10 +1,25 @@
 <RCC>
     <qresource prefix="/sentinel">
-        <file>qml/Theme.qml</file>
+        <file>icons/shield.svg</file>
+        <file>icons/radar.svg</file>
+        <file>icons/cpu.svg</file>
+        <file>icons/bot.svg</file>
+        <file>icons/vault.svg</file>
+        <file>icons/check.svg</file>
+        <file>qml/SentinelStyle/qmldir</file>
+        <file>qml/SentinelStyle/Button.qml</file>
+        <file>qml/SentinelStyle/MenuBar.qml</file>
+        <file>qml/SentinelStyle/MenuBarItem.qml</file>
+        <file>qml/SentinelStyle/Menu.qml</file>
+        <file>qml/SentinelStyle/MenuItem.qml</file>
+        <file>qml/SentinelStyle/TextField.qml</file>
+        <file>qml/SentinelStyle/SpinBox.qml</file>
+        <file>qml/SentinelStyle/ScrollBar.qml</file>
+        <file>qml/SentinelStyle/ToolTip.qml</file>
+        <file>qml/SentinelStyle/Dialog.qml</file>
         <file>qml/Main.qml</file>
         <file>qml/components/GlassCard.qml</file>
-        <file>qml/components/ActionButton.qml</file>
-        <file>qml/components/NavButton.qml</file>
+        <file>qml/components/NavRailItem.qml</file>
         <file>qml/views/MissionOverviewView.qml</file>
         <file>qml/views/KillChainXaiView.qml</file>
         <file>qml/views/ForgeOtaView.qml</file>

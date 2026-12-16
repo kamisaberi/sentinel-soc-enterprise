@@ -1,0 +1,11 @@
+module SentinelStyle
+Button 2.0 Button.qml
+MenuBar 2.0 MenuBar.qml
+MenuBarItem 2.0 MenuBarItem.qml
+Menu 2.0 Menu.qml
+MenuItem 2.0 MenuItem.qml
+TextField 2.0 TextField.qml
+SpinBox 2.0 SpinBox.qml
+ScrollBar 2.0 ScrollBar.qml
+ToolTip 2.0 ToolTip.qml
+Dialog 2.0 Dialog.qml

@@ -92,6 +92,7 @@
 #define __SCHAR_MAX__ 0x7f
 #define __FLT128_MANT_DIG__ 113
 #define __WCHAR_MIN__ (-__WCHAR_MAX__ - 1)
+#define QT_SVG_LIB 1
 #define __INT64_C(c) c ## L
 #define __SSP_STRONG__ 3
 #define __cpp_impl_destroying_delete 201806L
@@ -126,6 +127,7 @@
 #define __INT_WIDTH__ 32
 #define __STDC_IEC_559__ 1
 #define __STDC_ISO_10646__ 201706L
+#define QT_CHARTS_LIB 1
 #define __GCC_ATOMIC_CHAR8_T_LOCK_FREE 2
 #define __DECIMAL_DIG__ 21
 #define __STDC_IEC_559_COMPLEX__ 1
@@ -170,6 +172,7 @@
 #define __INT_FAST16_TYPE__ long int
 #define __MMX_WITH_SSE__ 1
 #define __LDBL_HAS_DENORM__ 1
+#define QT_WIDGETS_LIB 1
 #define __SEG_GS 1
 #define __BFLT16_EPSILON__ 7.81250000000000000000000000000000000e-3BF16
 #define __cplusplus 202002L
@@ -262,6 +265,7 @@
 #define __ORDER_PDP_ENDIAN__ 3412
 #define __DEC128_MIN_EXP__ (-6142)
 #define __DEC128_MAX__ 9.999999999999999999999999999999999E6144DL
+#define QT_OPENGLWIDGETS_LIB 1
 #define __cpp_constinit 201907L
 #define __INT_FAST32_TYPE__ long int
 #define __UINT_LEAST16_TYPE__ short unsigned int

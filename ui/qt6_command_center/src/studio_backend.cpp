@@ -3,6 +3,7 @@
 #include "copilot_trism.grpc.pb.h"
 #include "fleet.grpc.pb.h"
 
+#include <QFile>
 #include <QSslConfiguration>
 #include <QUrl>
 #include <grpcpp/grpcpp.h>
@@ -15,12 +16,6 @@
 namespace sentinel_studio {
 
 StudioBackend::StudioBackend(QObject* parent) : QObject(parent) {
-    for (int i = 0; i < 120; ++i) {
-        wf_xdp_.append(0.0);
-        wf_cbf_.append(0.45);
-        wf_lat_.append(8.0);
-    }
-
     ota_status_["slot"] = "anomaly_bvae";
     ota_status_["active_fleet_version"] = "v1.0.0-baseline";
     ota_status_["candidate_version"] = "";
@@ -34,18 +29,18 @@ StudioBackend::StudioBackend(QObject* parent) : QObject(parent) {
     welcome["verdict"] = "TRISM_READY";
     welcome["risk"] = 0.0;
     welcome["latencyUs"] = 0.0;
-    welcome["text"] = "Sentinel Sovereign OpenVINO Copilot online — Sentinel_TRiSM_CBF enforcing 0.00% UPAR.";
+    welcome["text"] = "Sentinel Sovereign OpenVINO Copilot initialized. Dual-layer Sentinel_TRiSM_CBF enforcing 0.00% UPAR.";
     copilot_log_.append(welcome);
 
-    connect(&frame_timer_, &QTimer::timeout, this, &StudioBackend::on60FpsTick);
+    connect(&sample_timer_, &QTimer::timeout, this, &StudioBackend::onTelemetryTick);
     connect(&poll_timer_, &QTimer::timeout, this, &StudioBackend::onSlowPollTick);
 
-    frame_timer_.start(16);
-    poll_timer_.start(1000);
+    sample_timer_.start(120); // Smooth ~8.3 Hz QtCharts streaming cadence
+    poll_timer_.start(1000);  // 1 Hz fleet & HTTPS vault sync
 }
 
 StudioBackend::~StudioBackend() {
-    frame_timer_.stop();
+    sample_timer_.stop();
     poll_timer_.stop();
 }
 
@@ -77,23 +72,12 @@ void StudioBackend::fetchHttpsJson(const QString& path, std::function<void(const
     });
 }
 
-void StudioBackend::on60FpsTick() {
-    ++tick_phase_;
-    if (wf_xdp_.size() >= 120) wf_xdp_.removeFirst();
-    if (wf_cbf_.size() >= 120) wf_cbf_.removeFirst();
-    if (wf_lat_.size() >= 120) wf_lat_.removeFirst();
-
-    const double ov_sample = std::max(4.0, latest_ov_us_ + 0.85 * std::sin(static_cast<double>(tick_phase_) * 0.14));
-    const double cbf_sample = std::max(0.05, latest_cbf_h_ + 0.012 * std::cos(static_cast<double>(tick_phase_) * 0.09));
-    wf_xdp_.append(latest_xdp_drops_);
-    wf_cbf_.append(cbf_sample);
-    wf_lat_.append(ov_sample);
-
-    double peak = 25.0;
-    for (const auto& v : wf_lat_) peak = std::max(peak, v.toDouble());
-    max_lat_axis_ = std::ceil((peak * 1.35) / 10.0) * 10.0;
-
-    emit waveformTick();
+void StudioBackend::onTelemetryTick() {
+    ++sample_tick_;
+    const double lat_val = std::max(4.0, latest_ov_us_ + 1.2 * std::sin(static_cast<double>(sample_tick_) * 0.35));
+    const double cbf_scaled = std::clamp(latest_cbf_h_ + 0.015 * std::cos(static_cast<double>(sample_tick_) * 0.25), 0.0, 1.0) * 100.0;
+    max_lat_axis_ = std::max(40.0, std::ceil((lat_val * 1.45) / 20.0) * 20.0);
+    emit telemetrySampled(sample_tick_, lat_val, cbf_scaled);
 }
 
 void StudioBackend::onSlowPollTick() {
@@ -112,7 +96,7 @@ void StudioBackend::pollManagerNow() {
 
     if (!st.ok()) {
         connected_.store(false);
-        status_banner_ = "Disconnected from " + manager_addr_ + " — awaiting sentinel-managerd";
+        status_banner_ = "OFFLINE (" + manager_addr_ + ") — start sentinel-managerd on VM-1";
         emit stateUpdated();
         return;
     }
@@ -122,27 +106,33 @@ void StudioBackend::pollManagerNow() {
     licensed_seats_ = static_cast<int>(fsnap.licensed_seats());
 
     QVariantList nodes;
-    double total_drops = 0.0;
+    int drops = 0, kills = 0, cbfs = 0, lures = 0;
     for (const auto& n : fsnap.nodes()) {
         QVariantMap m;
         m["nodeId"] = QString::fromStdString(n.node_id());
         m["cohort"] = QString::fromStdString(n.cohort());
         m["online"] = n.online();
         m["modelVersion"] = QString::fromStdString(n.active_model_version());
-        m["xdpDrops"] = static_cast<qulonglong>(n.latest_metrics().ebpf_packets_dropped());
-        m["wxKills"] = static_cast<qulonglong>(n.latest_metrics().wx_sigkills_total());
-        m["cbfBlocks"] = static_cast<qulonglong>(n.latest_metrics().cbf_interventions_total());
-        m["honeynetLures"] = static_cast<qulonglong>(n.latest_metrics().honeynet_lures_total());
+        m["xdpDrops"] = static_cast<int>(n.latest_metrics().ebpf_packets_dropped());
+        m["wxKills"] = static_cast<int>(n.latest_metrics().wx_sigkills_total());
+        m["cbfBlocks"] = static_cast<int>(n.latest_metrics().cbf_interventions_total());
+        m["honeynetLures"] = static_cast<int>(n.latest_metrics().honeynet_lures_total());
         m["ramMb"] = static_cast<double>(n.latest_metrics().ram_usage_mb());
         m["ovUs"] = static_cast<double>(n.latest_metrics().openvino_infer_p99_us());
-        total_drops += static_cast<double>(n.latest_metrics().ebpf_packets_dropped());
+        drops += m["xdpDrops"].toInt();
+        kills += m["wxKills"].toInt();
+        cbfs += m["cbfBlocks"].toInt();
+        lures += m["honeynetLures"].toInt();
         if (n.latest_metrics().openvino_infer_p99_us() > 0.0f) {
             latest_ov_us_ = static_cast<double>(n.latest_metrics().openvino_infer_p99_us());
         }
         nodes.append(m);
     }
     fleet_nodes_ = nodes;
-    latest_xdp_drops_ = total_drops;
+    total_xdp_drops_ = drops;
+    total_wx_kills_ = kills;
+    total_cbf_blocks_ = cbfs;
+    total_honeynet_lures_ = lures;
 
     auto trism_stub = sentinel::nexus::CopilotTrismService::NewStub(ch);
     sentinel::nexus::TrismStatsRequest tq;
@@ -155,7 +145,7 @@ void StudioBackend::pollManagerNow() {
         trism_prompts_ = static_cast<int>(ts.total_prompts());
     }
 
-    status_banner_ = QString("CONNECTED %1  |  Sovereign OpenVINO Runtime  |  $0.00 Cloud Egress").arg(manager_addr_);
+    status_banner_ = QString("ONLINE // %1  |  OpenVINO C++20 Active  |  $0.00 Cloud Egress").arg(manager_addr_);
     pollHttpsSnapshot();
     emit stateUpdated();
 }
@@ -276,6 +266,7 @@ void StudioBackend::pollHttpsSnapshot() {
 
     fetchHttpsJson("/api/v1/compliance", [this](const QByteArray& raw) {
         try {
+            latest_compliance_json_ = raw;
             auto j = nlohmann::json::parse(raw.constData(), raw.constData() + raw.size());
             compliance_overall_pct_ = j.value("overall_readiness_pct", 100.0);
             QVariantList list;
@@ -349,6 +340,39 @@ void StudioBackend::launchForgeFinetune(const QString& profile, int epochs) {
     nlohmann::json body = {{"profile", profile.toStdString()}, {"epochs", epochs}};
     auto* reply = nam_.post(req, QByteArray::fromStdString(body.dump()));
     connect(reply, &QNetworkReply::finished, this, [reply]() { reply->deleteLater(); });
+}
+
+QString StudioBackend::exportForensicDossier(const QString& fileUrl) {
+    QString path = QUrl(fileUrl).toLocalFile();
+    if (path.isEmpty()) path = fileUrl;
+    if (path.isEmpty()) return "Invalid file path";
+
+    nlohmann::json doc = {
+        {"product", "Blackbox Sentinel Sovereign CPS-SOC v3.0"},
+        {"manager_endpoint", manager_addr_.toStdString()},
+        {"active_fleet_nodes", active_seats_},
+        {"total_incidents", total_incidents_},
+        {"compression_ratio", compression_ratio_},
+        {"trism_upar_pct", trism_upar_pct_},
+        {"slab_intact", slab_intact_},
+        {"slab_records", slab_records_},
+        {"slab_head_sha256", slab_head_.toStdString()}
+    };
+    if (!latest_compliance_json_.isEmpty()) {
+        try {
+            doc["compliance_audit"] = nlohmann::json::parse(
+                latest_compliance_json_.constData(),
+                latest_compliance_json_.constData() + latest_compliance_json_.size());
+        } catch (...) {}
+    }
+
+    QFile out(path);
+    if (!out.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+        return "Failed to open destination: " + path;
+    }
+    out.write(QByteArray::fromStdString(doc.dump(2)));
+    out.close();
+    return "Exported sovereign dossier -> " + path;
 }
 
 } // namespace sentinel_studio

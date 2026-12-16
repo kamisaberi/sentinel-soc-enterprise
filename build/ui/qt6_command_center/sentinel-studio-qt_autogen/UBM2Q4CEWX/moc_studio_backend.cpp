@@ -43,9 +43,12 @@ template <> constexpr inline auto sentinel_studio::StudioBackend::qt_create_meta
         "managerAddrChanged",
         "",
         "stateUpdated",
-        "waveformTick",
+        "telemetrySampled",
+        "tick",
+        "latencyUs",
+        "cbfMarginScaled",
         "copilotUpdated",
-        "on60FpsTick",
+        "onTelemetryTick",
         "onSlowPollTick",
         "pollManagerNow",
         "sendCopilotPrompt",
@@ -53,6 +56,8 @@ template <> constexpr inline auto sentinel_studio::StudioBackend::qt_create_meta
         "launchForgeFinetune",
         "profile",
         "epochs",
+        "exportForensicDossier",
+        "fileUrl",
         "managerAddr",
         "connected",
         "activeSeats",
@@ -68,14 +73,15 @@ template <> constexpr inline auto sentinel_studio::StudioBackend::qt_create_meta
         "slabHead",
         "latestOpenVinoUs",
         "latestCbfMargin",
-        "latestXdpDrops",
+        "totalXdpDrops",
+        "totalWxKills",
+        "totalCbfBlocks",
+        "totalHoneynetLures",
         "maxLatencyAxis",
+        "sampleTick",
         "fleetNodes",
         "QVariantList",
         "incidents",
-        "waveformXdp",
-        "waveformCbf",
-        "waveformLatency",
         "forgeEpochs",
         "otaStatus",
         "QVariantMap",
@@ -91,84 +97,92 @@ template <> constexpr inline auto sentinel_studio::StudioBackend::qt_create_meta
         QtMocHelpers::SignalData<void()>(1, 2, QMC::AccessPublic, QMetaType::Void),
         // Signal 'stateUpdated'
         QtMocHelpers::SignalData<void()>(3, 2, QMC::AccessPublic, QMetaType::Void),
-        // Signal 'waveformTick'
-        QtMocHelpers::SignalData<void()>(4, 2, QMC::AccessPublic, QMetaType::Void),
+        // Signal 'telemetrySampled'
+        QtMocHelpers::SignalData<void(int, double, double)>(4, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 5 }, { QMetaType::Double, 6 }, { QMetaType::Double, 7 },
+        }}),
         // Signal 'copilotUpdated'
-        QtMocHelpers::SignalData<void()>(5, 2, QMC::AccessPublic, QMetaType::Void),
-        // Slot 'on60FpsTick'
-        QtMocHelpers::SlotData<void()>(6, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SignalData<void()>(8, 2, QMC::AccessPublic, QMetaType::Void),
+        // Slot 'onTelemetryTick'
+        QtMocHelpers::SlotData<void()>(9, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'onSlowPollTick'
-        QtMocHelpers::SlotData<void()>(7, 2, QMC::AccessPrivate, QMetaType::Void),
+        QtMocHelpers::SlotData<void()>(10, 2, QMC::AccessPrivate, QMetaType::Void),
         // Method 'pollManagerNow'
-        QtMocHelpers::MethodData<void()>(8, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(11, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'sendCopilotPrompt'
-        QtMocHelpers::MethodData<void(const QString &)>(9, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 10 },
+        QtMocHelpers::MethodData<void(const QString &)>(12, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 13 },
         }}),
         // Method 'launchForgeFinetune'
-        QtMocHelpers::MethodData<void(const QString &, int)>(11, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 12 }, { QMetaType::Int, 13 },
+        QtMocHelpers::MethodData<void(const QString &, int)>(14, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 15 }, { QMetaType::Int, 16 },
+        }}),
+        // Method 'exportForensicDossier'
+        QtMocHelpers::MethodData<QString(const QString &)>(17, 2, QMC::AccessPublic, QMetaType::QString, {{
+            { QMetaType::QString, 18 },
         }}),
     };
     QtMocHelpers::UintData qt_properties {
         // property 'managerAddr'
-        QtMocHelpers::PropertyData<QString>(14, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 0),
+        QtMocHelpers::PropertyData<QString>(19, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 0),
         // property 'connected'
-        QtMocHelpers::PropertyData<bool>(15, QMetaType::Bool, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<bool>(20, QMetaType::Bool, QMC::DefaultPropertyFlags, 1),
         // property 'activeSeats'
-        QtMocHelpers::PropertyData<int>(16, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<int>(21, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
         // property 'licensedSeats'
-        QtMocHelpers::PropertyData<int>(17, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
-        // property 'totalIncidents'
-        QtMocHelpers::PropertyData<int>(18, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
-        // property 'totalRawAlerts'
-        QtMocHelpers::PropertyData<int>(19, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
-        // property 'compressionRatio'
-        QtMocHelpers::PropertyData<double>(20, QMetaType::Double, QMC::DefaultPropertyFlags, 1),
-        // property 'trismUparPct'
-        QtMocHelpers::PropertyData<double>(21, QMetaType::Double, QMC::DefaultPropertyFlags, 1),
-        // property 'trismBlocked'
         QtMocHelpers::PropertyData<int>(22, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
-        // property 'trismPrompts'
+        // property 'totalIncidents'
         QtMocHelpers::PropertyData<int>(23, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
+        // property 'totalRawAlerts'
+        QtMocHelpers::PropertyData<int>(24, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
+        // property 'compressionRatio'
+        QtMocHelpers::PropertyData<double>(25, QMetaType::Double, QMC::DefaultPropertyFlags, 1),
+        // property 'trismUparPct'
+        QtMocHelpers::PropertyData<double>(26, QMetaType::Double, QMC::DefaultPropertyFlags, 1),
+        // property 'trismBlocked'
+        QtMocHelpers::PropertyData<int>(27, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
+        // property 'trismPrompts'
+        QtMocHelpers::PropertyData<int>(28, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
         // property 'slabIntact'
-        QtMocHelpers::PropertyData<bool>(24, QMetaType::Bool, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<bool>(29, QMetaType::Bool, QMC::DefaultPropertyFlags, 1),
         // property 'slabRecords'
-        QtMocHelpers::PropertyData<int>(25, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<int>(30, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
         // property 'slabHead'
-        QtMocHelpers::PropertyData<QString>(26, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<QString>(31, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
         // property 'latestOpenVinoUs'
-        QtMocHelpers::PropertyData<double>(27, QMetaType::Double, QMC::DefaultPropertyFlags, 2),
+        QtMocHelpers::PropertyData<double>(32, QMetaType::Double, QMC::DefaultPropertyFlags, 2),
         // property 'latestCbfMargin'
-        QtMocHelpers::PropertyData<double>(28, QMetaType::Double, QMC::DefaultPropertyFlags, 2),
-        // property 'latestXdpDrops'
-        QtMocHelpers::PropertyData<double>(29, QMetaType::Double, QMC::DefaultPropertyFlags, 2),
+        QtMocHelpers::PropertyData<double>(33, QMetaType::Double, QMC::DefaultPropertyFlags, 2),
+        // property 'totalXdpDrops'
+        QtMocHelpers::PropertyData<int>(34, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
+        // property 'totalWxKills'
+        QtMocHelpers::PropertyData<int>(35, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
+        // property 'totalCbfBlocks'
+        QtMocHelpers::PropertyData<int>(36, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
+        // property 'totalHoneynetLures'
+        QtMocHelpers::PropertyData<int>(37, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
         // property 'maxLatencyAxis'
-        QtMocHelpers::PropertyData<double>(30, QMetaType::Double, QMC::DefaultPropertyFlags, 2),
+        QtMocHelpers::PropertyData<double>(38, QMetaType::Double, QMC::DefaultPropertyFlags, 2),
+        // property 'sampleTick'
+        QtMocHelpers::PropertyData<int>(39, QMetaType::Int, QMC::DefaultPropertyFlags, 2),
         // property 'fleetNodes'
-        QtMocHelpers::PropertyData<QVariantList>(31, 0x80000000 | 32, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 1),
+        QtMocHelpers::PropertyData<QVariantList>(40, 0x80000000 | 41, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 1),
         // property 'incidents'
-        QtMocHelpers::PropertyData<QVariantList>(33, 0x80000000 | 32, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 1),
-        // property 'waveformXdp'
-        QtMocHelpers::PropertyData<QVariantList>(34, 0x80000000 | 32, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 2),
-        // property 'waveformCbf'
-        QtMocHelpers::PropertyData<QVariantList>(35, 0x80000000 | 32, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 2),
-        // property 'waveformLatency'
-        QtMocHelpers::PropertyData<QVariantList>(36, 0x80000000 | 32, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 2),
+        QtMocHelpers::PropertyData<QVariantList>(42, 0x80000000 | 41, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 1),
         // property 'forgeEpochs'
-        QtMocHelpers::PropertyData<QVariantList>(37, 0x80000000 | 32, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 1),
+        QtMocHelpers::PropertyData<QVariantList>(43, 0x80000000 | 41, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 1),
         // property 'otaStatus'
-        QtMocHelpers::PropertyData<QVariantMap>(38, 0x80000000 | 39, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 1),
+        QtMocHelpers::PropertyData<QVariantMap>(44, 0x80000000 | 45, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 1),
         // property 'slabRecordsList'
-        QtMocHelpers::PropertyData<QVariantList>(40, 0x80000000 | 32, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 1),
+        QtMocHelpers::PropertyData<QVariantList>(46, 0x80000000 | 41, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 1),
         // property 'complianceFrameworks'
-        QtMocHelpers::PropertyData<QVariantList>(41, 0x80000000 | 32, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 1),
+        QtMocHelpers::PropertyData<QVariantList>(47, 0x80000000 | 41, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 1),
         // property 'complianceOverallPct'
-        QtMocHelpers::PropertyData<double>(42, QMetaType::Double, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<double>(48, QMetaType::Double, QMC::DefaultPropertyFlags, 1),
         // property 'copilotLog'
-        QtMocHelpers::PropertyData<QVariantList>(43, 0x80000000 | 32, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 3),
+        QtMocHelpers::PropertyData<QVariantList>(49, 0x80000000 | 41, QMC::DefaultPropertyFlags | QMC::EnumOrFlag, 3),
         // property 'statusBanner'
-        QtMocHelpers::PropertyData<QString>(44, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<QString>(50, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
     };
     QtMocHelpers::UintData qt_enums {
     };
@@ -192,13 +206,15 @@ void sentinel_studio::StudioBackend::qt_static_metacall(QObject *_o, QMetaObject
         switch (_id) {
         case 0: _t->managerAddrChanged(); break;
         case 1: _t->stateUpdated(); break;
-        case 2: _t->waveformTick(); break;
+        case 2: _t->telemetrySampled((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[3]))); break;
         case 3: _t->copilotUpdated(); break;
-        case 4: _t->on60FpsTick(); break;
+        case 4: _t->onTelemetryTick(); break;
         case 5: _t->onSlowPollTick(); break;
         case 6: _t->pollManagerNow(); break;
         case 7: _t->sendCopilotPrompt((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
         case 8: _t->launchForgeFinetune((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[2]))); break;
+        case 9: { QString _r = _t->exportForensicDossier((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
+            if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
         default: ;
         }
     }
@@ -207,7 +223,7 @@ void sentinel_studio::StudioBackend::qt_static_metacall(QObject *_o, QMetaObject
             return;
         if (QtMocHelpers::indexOfMethod<void (StudioBackend::*)()>(_a, &StudioBackend::stateUpdated, 1))
             return;
-        if (QtMocHelpers::indexOfMethod<void (StudioBackend::*)()>(_a, &StudioBackend::waveformTick, 2))
+        if (QtMocHelpers::indexOfMethod<void (StudioBackend::*)(int , double , double )>(_a, &StudioBackend::telemetrySampled, 2))
             return;
         if (QtMocHelpers::indexOfMethod<void (StudioBackend::*)()>(_a, &StudioBackend::copilotUpdated, 3))
             return;
@@ -230,20 +246,21 @@ void sentinel_studio::StudioBackend::qt_static_metacall(QObject *_o, QMetaObject
         case 12: *reinterpret_cast<QString*>(_v) = _t->slabHead(); break;
         case 13: *reinterpret_cast<double*>(_v) = _t->latestOpenVinoUs(); break;
         case 14: *reinterpret_cast<double*>(_v) = _t->latestCbfMargin(); break;
-        case 15: *reinterpret_cast<double*>(_v) = _t->latestXdpDrops(); break;
-        case 16: *reinterpret_cast<double*>(_v) = _t->maxLatencyAxis(); break;
-        case 17: *reinterpret_cast<QVariantList*>(_v) = _t->fleetNodes(); break;
-        case 18: *reinterpret_cast<QVariantList*>(_v) = _t->incidents(); break;
-        case 19: *reinterpret_cast<QVariantList*>(_v) = _t->waveformXdp(); break;
-        case 20: *reinterpret_cast<QVariantList*>(_v) = _t->waveformCbf(); break;
-        case 21: *reinterpret_cast<QVariantList*>(_v) = _t->waveformLatency(); break;
-        case 22: *reinterpret_cast<QVariantList*>(_v) = _t->forgeEpochs(); break;
-        case 23: *reinterpret_cast<QVariantMap*>(_v) = _t->otaStatus(); break;
-        case 24: *reinterpret_cast<QVariantList*>(_v) = _t->slabRecordsList(); break;
-        case 25: *reinterpret_cast<QVariantList*>(_v) = _t->complianceFrameworks(); break;
-        case 26: *reinterpret_cast<double*>(_v) = _t->complianceOverallPct(); break;
-        case 27: *reinterpret_cast<QVariantList*>(_v) = _t->copilotLog(); break;
-        case 28: *reinterpret_cast<QString*>(_v) = _t->statusBanner(); break;
+        case 15: *reinterpret_cast<int*>(_v) = _t->totalXdpDrops(); break;
+        case 16: *reinterpret_cast<int*>(_v) = _t->totalWxKills(); break;
+        case 17: *reinterpret_cast<int*>(_v) = _t->totalCbfBlocks(); break;
+        case 18: *reinterpret_cast<int*>(_v) = _t->totalHoneynetLures(); break;
+        case 19: *reinterpret_cast<double*>(_v) = _t->maxLatencyAxis(); break;
+        case 20: *reinterpret_cast<int*>(_v) = _t->sampleTick(); break;
+        case 21: *reinterpret_cast<QVariantList*>(_v) = _t->fleetNodes(); break;
+        case 22: *reinterpret_cast<QVariantList*>(_v) = _t->incidents(); break;
+        case 23: *reinterpret_cast<QVariantList*>(_v) = _t->forgeEpochs(); break;
+        case 24: *reinterpret_cast<QVariantMap*>(_v) = _t->otaStatus(); break;
+        case 25: *reinterpret_cast<QVariantList*>(_v) = _t->slabRecordsList(); break;
+        case 26: *reinterpret_cast<QVariantList*>(_v) = _t->complianceFrameworks(); break;
+        case 27: *reinterpret_cast<double*>(_v) = _t->complianceOverallPct(); break;
+        case 28: *reinterpret_cast<QVariantList*>(_v) = _t->copilotLog(); break;
+        case 29: *reinterpret_cast<QString*>(_v) = _t->statusBanner(); break;
         default: break;
         }
     }
@@ -275,20 +292,20 @@ int sentinel_studio::StudioBackend::qt_metacall(QMetaObject::Call _c, int _id, v
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 9)
+        if (_id < 10)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 9;
+        _id -= 10;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 9)
+        if (_id < 10)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 9;
+        _id -= 10;
     }
     if (_c == QMetaObject::ReadProperty || _c == QMetaObject::WriteProperty
             || _c == QMetaObject::ResetProperty || _c == QMetaObject::BindableProperty
             || _c == QMetaObject::RegisterPropertyMetaType) {
         qt_static_metacall(this, _c, _id, _a);
-        _id -= 29;
+        _id -= 30;
     }
     return _id;
 }
@@ -306,9 +323,9 @@ void sentinel_studio::StudioBackend::stateUpdated()
 }
 
 // SIGNAL 2
-void sentinel_studio::StudioBackend::waveformTick()
+void sentinel_studio::StudioBackend::telemetrySampled(int _t1, double _t2, double _t3)
 {
-    QMetaObject::activate(this, &staticMetaObject, 2, nullptr);
+    QMetaObject::activate<void>(this, &staticMetaObject, 2, nullptr, _t1, _t2, _t3);
 }
 
 // SIGNAL 3

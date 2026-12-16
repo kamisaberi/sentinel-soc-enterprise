@@ -28,7 +28,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/c++/15/bits/allocator.h \
   /usr/include/c++/15/bits/atomic_base.h \
   /usr/include/c++/15/bits/atomic_lockfree_defines.h \
-  /usr/include/c++/15/bits/atomic_timed_wait.h \
   /usr/include/c++/15/bits/atomic_wait.h \
   /usr/include/c++/15/bits/basic_ios.h \
   /usr/include/c++/15/bits/basic_ios.tcc \
@@ -43,7 +42,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/c++/15/bits/cpp_type_traits.h \
   /usr/include/c++/15/bits/cxxabi_forced.h \
   /usr/include/c++/15/bits/cxxabi_init_exception.h \
-  /usr/include/c++/15/bits/deque.tcc \
   /usr/include/c++/15/bits/enable_special_members.h \
   /usr/include/c++/15/bits/erase_if.h \
   /usr/include/c++/15/bits/exception.h \
@@ -93,7 +91,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/c++/15/bits/ranges_util.h \
   /usr/include/c++/15/bits/refwrap.h \
   /usr/include/c++/15/bits/requires_hosted.h \
-  /usr/include/c++/15/bits/semaphore_base.h \
   /usr/include/c++/15/bits/shared_ptr.h \
   /usr/include/c++/15/bits/shared_ptr_atomic.h \
   /usr/include/c++/15/bits/shared_ptr_base.h \
@@ -102,12 +99,10 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/c++/15/bits/std_abs.h \
   /usr/include/c++/15/bits/std_function.h \
   /usr/include/c++/15/bits/std_mutex.h \
-  /usr/include/c++/15/bits/std_thread.h \
   /usr/include/c++/15/bits/stl_algo.h \
   /usr/include/c++/15/bits/stl_algobase.h \
   /usr/include/c++/15/bits/stl_bvector.h \
   /usr/include/c++/15/bits/stl_construct.h \
-  /usr/include/c++/15/bits/stl_deque.h \
   /usr/include/c++/15/bits/stl_function.h \
   /usr/include/c++/15/bits/stl_heap.h \
   /usr/include/c++/15/bits/stl_iterator.h \
@@ -131,11 +126,9 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/c++/15/bits/streambuf_iterator.h \
   /usr/include/c++/15/bits/string_view.tcc \
   /usr/include/c++/15/bits/stringfwd.h \
-  /usr/include/c++/15/bits/this_thread_sleep.h \
   /usr/include/c++/15/bits/unicode-data.h \
   /usr/include/c++/15/bits/unicode.h \
   /usr/include/c++/15/bits/uniform_int_dist.h \
-  /usr/include/c++/15/bits/unique_lock.h \
   /usr/include/c++/15/bits/unique_ptr.h \
   /usr/include/c++/15/bits/unordered_map.h \
   /usr/include/c++/15/bits/unordered_set.h \
@@ -144,6 +137,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/c++/15/bits/utility.h \
   /usr/include/c++/15/bits/vector.tcc \
   /usr/include/c++/15/bits/version.h \
+  /usr/include/c++/15/cassert \
   /usr/include/c++/15/cctype \
   /usr/include/c++/15/cerrno \
   /usr/include/c++/15/charconv \
@@ -163,7 +157,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/c++/15/cwctype \
   /usr/include/c++/15/debug/assertions.h \
   /usr/include/c++/15/debug/debug.h \
-  /usr/include/c++/15/deque \
   /usr/include/c++/15/exception \
   /usr/include/c++/15/ext/aligned_buffer.h \
   /usr/include/c++/15/ext/alloc_traits.h \
@@ -185,7 +178,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/c++/15/locale \
   /usr/include/c++/15/map \
   /usr/include/c++/15/memory \
-  /usr/include/c++/15/mutex \
   /usr/include/c++/15/new \
   /usr/include/c++/15/numbers \
   /usr/include/c++/15/numeric \
@@ -198,18 +190,15 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/c++/15/pstl/pstl_config.h \
   /usr/include/c++/15/ranges \
   /usr/include/c++/15/ratio \
-  /usr/include/c++/15/semaphore \
   /usr/include/c++/15/set \
   /usr/include/c++/15/span \
   /usr/include/c++/15/sstream \
   /usr/include/c++/15/stdexcept \
   /usr/include/c++/15/stdlib.h \
-  /usr/include/c++/15/stop_token \
   /usr/include/c++/15/streambuf \
   /usr/include/c++/15/string \
   /usr/include/c++/15/string_view \
   /usr/include/c++/15/system_error \
-  /usr/include/c++/15/thread \
   /usr/include/c++/15/tr1/bessel_function.tcc \
   /usr/include/c++/15/tr1/beta_function.tcc \
   /usr/include/c++/15/tr1/ell_integral.tcc \
@@ -249,7 +238,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/math.h \
   /usr/include/pthread.h \
   /usr/include/sched.h \
-  /usr/include/semaphore.h \
   /usr/include/stdc-predef.h \
   /usr/include/stdint.h \
   /usr/include/stdio.h \
@@ -304,7 +292,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
   /usr/include/x86_64-linux-gnu/bits/select2.h \
-  /usr/include/x86_64-linux-gnu/bits/semaphore.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
@@ -380,22 +367,29 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/x86_64-linux-gnu/c++/15/bits/time_members.h \
   /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
   /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/QFlags \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/QIODevice \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QList \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QMap \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/QMetaType \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QObject \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/QSharedDataPointer \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QString \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QTimer \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/QUrl \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariant \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariantList \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariantMap \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q17memory.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q20algorithm.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q20functional.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/q20iterator.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q20memory.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q20type_traits.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q20utility.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q23type_traits.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q23utility.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/q26numeric.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qabstracteventdispatcher.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qalgorithms.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qalloc.h \
@@ -413,6 +407,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearrayalgorithms.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearraylist.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearrayview.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qcalendar.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qchar.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qcompare.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qcompare_impl.h \
@@ -424,8 +419,10 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainerinfo.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainertools_impl.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qcontiguouscache.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qcryptographichash.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qdarwinhelpers.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qdatastream.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qdatetime.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qdeadlinetimer.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qdebug.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qeventloop.h \
@@ -440,16 +437,19 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qglobalstatic.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qhash.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qhashfunctions.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevice.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevicebase.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qiterable.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qiterator.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qlatin1stringview.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qlist.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qlocale.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qlogging.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qmalloc.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qmap.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qmath.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qmetacontainer.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qmetaobject.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qmetatype.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qminmax.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qnamespace.h \
@@ -469,6 +469,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qshareddata_impl.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qsharedpointer.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qsharedpointer_impl.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qspan.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qstdlibdetection.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qstring.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qstringalgorithms.h \
@@ -508,6 +509,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qtversionchecks.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qtypeinfo.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qtypes.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qurl.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qutf8stringview.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qvariant.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qvariantlist.h \
@@ -516,11 +518,32 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qversiontagging.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qxptype_traits.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qyieldcpu.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkAccessManager \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkReply \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkRequest \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslConfiguration \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslError \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslPreSharedKeyAuthenticator \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qabstractsocket.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhostaddress.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhttpheaders.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkaccessmanager.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkreply.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkrequest.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qssl.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslcertificate.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslconfiguration.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslerror.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslpresharedkeyauthenticator.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslsocket.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtcpsocket.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetwork-config.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkexports.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkglobal.h \
   /usr/include/x86_64-linux-gnu/sys/cdefs.h \
   /usr/include/x86_64-linux-gnu/sys/select.h \
   /usr/include/x86_64-linux-gnu/sys/single_threaded.h \
   /usr/include/x86_64-linux-gnu/sys/syscall.h \
-  /usr/include/x86_64-linux-gnu/sys/time.h \
   /usr/include/x86_64-linux-gnu/sys/types.h \
   /usr/lib/gcc/x86_64-linux-gnu/15/include/limits.h \
   /usr/lib/gcc/x86_64-linux-gnu/15/include/stdarg.h \
@@ -552,7 +575,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o: /home/ka
   /usr/include/c++/15/bits/allocator.h \
   /usr/include/c++/15/bits/atomic_base.h \
   /usr/include/c++/15/bits/atomic_lockfree_defines.h \
-  /usr/include/c++/15/bits/atomic_timed_wait.h \
   /usr/include/c++/15/bits/atomic_wait.h \
   /usr/include/c++/15/bits/basic_ios.h \
   /usr/include/c++/15/bits/basic_ios.tcc \
@@ -567,7 +589,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o: /home/ka
   /usr/include/c++/15/bits/cpp_type_traits.h \
   /usr/include/c++/15/bits/cxxabi_forced.h \
   /usr/include/c++/15/bits/cxxabi_init_exception.h \
-  /usr/include/c++/15/bits/deque.tcc \
   /usr/include/c++/15/bits/enable_special_members.h \
   /usr/include/c++/15/bits/erase_if.h \
   /usr/include/c++/15/bits/exception.h \
@@ -617,7 +638,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o: /home/ka
   /usr/include/c++/15/bits/ranges_util.h \
   /usr/include/c++/15/bits/refwrap.h \
   /usr/include/c++/15/bits/requires_hosted.h \
-  /usr/include/c++/15/bits/semaphore_base.h \
   /usr/include/c++/15/bits/shared_ptr.h \
   /usr/include/c++/15/bits/shared_ptr_atomic.h \
   /usr/include/c++/15/bits/shared_ptr_base.h \
@@ -626,12 +646,10 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o: /home/ka
   /usr/include/c++/15/bits/std_abs.h \
   /usr/include/c++/15/bits/std_function.h \
   /usr/include/c++/15/bits/std_mutex.h \
-  /usr/include/c++/15/bits/std_thread.h \
   /usr/include/c++/15/bits/stl_algo.h \
   /usr/include/c++/15/bits/stl_algobase.h \
   /usr/include/c++/15/bits/stl_bvector.h \
   /usr/include/c++/15/bits/stl_construct.h \
-  /usr/include/c++/15/bits/stl_deque.h \
   /usr/include/c++/15/bits/stl_function.h \
   /usr/include/c++/15/bits/stl_heap.h \
   /usr/include/c++/15/bits/stl_iterator.h \
@@ -655,11 +673,9 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o: /home/ka
   /usr/include/c++/15/bits/streambuf_iterator.h \
   /usr/include/c++/15/bits/string_view.tcc \
   /usr/include/c++/15/bits/stringfwd.h \
-  /usr/include/c++/15/bits/this_thread_sleep.h \
   /usr/include/c++/15/bits/unicode-data.h \
   /usr/include/c++/15/bits/unicode.h \
   /usr/include/c++/15/bits/uniform_int_dist.h \
-  /usr/include/c++/15/bits/unique_lock.h \
   /usr/include/c++/15/bits/unique_ptr.h \
   /usr/include/c++/15/bits/unordered_map.h \
   /usr/include/c++/15/bits/unordered_set.h \
@@ -688,7 +704,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o: /home/ka
   /usr/include/c++/15/cwctype \
   /usr/include/c++/15/debug/assertions.h \
   /usr/include/c++/15/debug/debug.h \
-  /usr/include/c++/15/deque \
   /usr/include/c++/15/exception \
   /usr/include/c++/15/ext/aligned_buffer.h \
   /usr/include/c++/15/ext/alloc_traits.h \
@@ -711,7 +726,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o: /home/ka
   /usr/include/c++/15/locale \
   /usr/include/c++/15/map \
   /usr/include/c++/15/memory \
-  /usr/include/c++/15/mutex \
   /usr/include/c++/15/new \
   /usr/include/c++/15/numbers \
   /usr/include/c++/15/numeric \
@@ -724,18 +738,15 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o: /home/ka
   /usr/include/c++/15/pstl/pstl_config.h \
   /usr/include/c++/15/ranges \
   /usr/include/c++/15/ratio \
-  /usr/include/c++/15/semaphore \
   /usr/include/c++/15/set \
   /usr/include/c++/15/span \
   /usr/include/c++/15/sstream \
   /usr/include/c++/15/stdexcept \
   /usr/include/c++/15/stdlib.h \
-  /usr/include/c++/15/stop_token \
   /usr/include/c++/15/streambuf \
   /usr/include/c++/15/string \
   /usr/include/c++/15/string_view \
   /usr/include/c++/15/system_error \
-  /usr/include/c++/15/thread \
   /usr/include/c++/15/tr1/bessel_function.tcc \
   /usr/include/c++/15/tr1/beta_function.tcc \
   /usr/include/c++/15/tr1/ell_integral.tcc \
@@ -775,7 +786,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o: /home/ka
   /usr/include/math.h \
   /usr/include/pthread.h \
   /usr/include/sched.h \
-  /usr/include/semaphore.h \
   /usr/include/stdc-predef.h \
   /usr/include/stdint.h \
   /usr/include/stdio.h \
@@ -830,7 +840,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o: /home/ka
   /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
   /usr/include/x86_64-linux-gnu/bits/select2.h \
-  /usr/include/x86_64-linux-gnu/bits/semaphore.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
@@ -906,11 +915,16 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o: /home/ka
   /usr/include/x86_64-linux-gnu/c++/15/bits/time_members.h \
   /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
   /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/QFlags \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/QIODevice \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QList \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QMap \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/QMetaType \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QObject \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/QSharedDataPointer \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QString \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QTimer \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/QUrl \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariant \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariantList \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariantMap \
@@ -922,6 +936,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o: /home/ka
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q20utility.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q23type_traits.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q23utility.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/q26numeric.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qabstracteventdispatcher.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qalgorithms.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qalloc.h \
@@ -955,6 +970,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o: /home/ka
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreapplication.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreapplication_platform.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreevent.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qcryptographichash.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qdarwinhelpers.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qdatastream.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qdatetime.h \
@@ -972,10 +988,12 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o: /home/ka
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qglobalstatic.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qhash.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qhashfunctions.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevice.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevicebase.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qiterable.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qiterator.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qlatin1stringview.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qline.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qlist.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qlocale.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qlogging.h \
@@ -999,6 +1017,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o: /home/ka
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qpoint.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qpointer.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qprocessordetection.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qrect.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qrefcount.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qscopedpointer.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qscopeguard.h \
@@ -1058,14 +1077,43 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o: /home/ka
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qversiontagging.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qxptype_traits.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qyieldcpu.h \
-  /usr/include/x86_64-linux-gnu/qt6/QtGui/QGuiApplication \
+  /usr/include/x86_64-linux-gnu/qt6/QtGui/qbitmap.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtGui/qcolor.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtGui/qcursor.h \
   /usr/include/x86_64-linux-gnu/qt6/QtGui/qguiapplication.h \
   /usr/include/x86_64-linux-gnu/qt6/QtGui/qguiapplication_platform.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtGui/qimage.h \
   /usr/include/x86_64-linux-gnu/qt6/QtGui/qinputmethod.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtGui/qpaintdevice.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtGui/qpixelformat.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtGui/qpixmap.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtGui/qpolygon.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtGui/qregion.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtGui/qrgb.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtGui/qrgba64.h \
   /usr/include/x86_64-linux-gnu/qt6/QtGui/qtgui-config.h \
   /usr/include/x86_64-linux-gnu/qt6/QtGui/qtguiexports.h \
   /usr/include/x86_64-linux-gnu/qt6/QtGui/qtguiglobal.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtGui/qtransform.h \
   /usr/include/x86_64-linux-gnu/qt6/QtGui/qwindowdefs.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkAccessManager \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkReply \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkRequest \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslConfiguration \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslPreSharedKeyAuthenticator \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qabstractsocket.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhostaddress.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhttpheaders.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkaccessmanager.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkreply.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkrequest.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qssl.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslcertificate.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslconfiguration.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslerror.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslpresharedkeyauthenticator.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslsocket.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtcpsocket.h \
   /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetwork-config.h \
   /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkexports.h \
   /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkglobal.h \
@@ -1092,11 +1140,19 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o: /home/ka
   /usr/include/x86_64-linux-gnu/qt6/QtQml/qtqmlexports.h \
   /usr/include/x86_64-linux-gnu/qt6/QtQml/qtqmlglobal.h \
   /usr/include/x86_64-linux-gnu/qt6/QtQmlIntegration/qqmlintegration.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtQuickControls2/QQuickStyle \
+  /usr/include/x86_64-linux-gnu/qt6/QtQuickControls2/qquickstyle.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtQuickControls2/qtquickcontrols2exports.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtQuickControls2/qtquickcontrols2global.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QApplication \
+  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qapplication.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtwidgets-config.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtwidgetsexports.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtwidgetsglobal.h \
   /usr/include/x86_64-linux-gnu/sys/cdefs.h \
   /usr/include/x86_64-linux-gnu/sys/select.h \
   /usr/include/x86_64-linux-gnu/sys/single_threaded.h \
   /usr/include/x86_64-linux-gnu/sys/syscall.h \
-  /usr/include/x86_64-linux-gnu/sys/time.h \
   /usr/include/x86_64-linux-gnu/sys/types.h \
   /usr/lib/gcc/x86_64-linux-gnu/15/include/limits.h \
   /usr/lib/gcc/x86_64-linux-gnu/15/include/stdarg.h \
@@ -1111,8 +1167,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   generated_proto/copilot_trism.pb.h \
   generated_proto/fleet.grpc.pb.h \
   generated_proto/fleet.pb.h \
-  generated_proto/intelligence.grpc.pb.h \
-  generated_proto/intelligence.pb.h \
   /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/include/studio/studio_backend.hpp \
   /usr/include/absl/base/attributes.h \
   /usr/include/absl/base/config.h \
@@ -1165,7 +1219,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/c++/15/bits/allocator.h \
   /usr/include/c++/15/bits/atomic_base.h \
   /usr/include/c++/15/bits/atomic_lockfree_defines.h \
-  /usr/include/c++/15/bits/atomic_timed_wait.h \
   /usr/include/c++/15/bits/atomic_wait.h \
   /usr/include/c++/15/bits/basic_ios.h \
   /usr/include/c++/15/bits/basic_ios.tcc \
@@ -1180,7 +1233,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/c++/15/bits/cpp_type_traits.h \
   /usr/include/c++/15/bits/cxxabi_forced.h \
   /usr/include/c++/15/bits/cxxabi_init_exception.h \
-  /usr/include/c++/15/bits/deque.tcc \
   /usr/include/c++/15/bits/enable_special_members.h \
   /usr/include/c++/15/bits/erase_if.h \
   /usr/include/c++/15/bits/exception.h \
@@ -1193,7 +1245,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/c++/15/bits/fs_fwd.h \
   /usr/include/c++/15/bits/fs_ops.h \
   /usr/include/c++/15/bits/fs_path.h \
-  /usr/include/c++/15/bits/fstream.tcc \
   /usr/include/c++/15/bits/functexcept.h \
   /usr/include/c++/15/bits/functional_hash.h \
   /usr/include/c++/15/bits/gslice.h \
@@ -1241,7 +1292,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/c++/15/bits/ranges_util.h \
   /usr/include/c++/15/bits/refwrap.h \
   /usr/include/c++/15/bits/requires_hosted.h \
-  /usr/include/c++/15/bits/semaphore_base.h \
   /usr/include/c++/15/bits/shared_ptr.h \
   /usr/include/c++/15/bits/shared_ptr_atomic.h \
   /usr/include/c++/15/bits/shared_ptr_base.h \
@@ -1251,12 +1301,10 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/c++/15/bits/std_abs.h \
   /usr/include/c++/15/bits/std_function.h \
   /usr/include/c++/15/bits/std_mutex.h \
-  /usr/include/c++/15/bits/std_thread.h \
   /usr/include/c++/15/bits/stl_algo.h \
   /usr/include/c++/15/bits/stl_algobase.h \
   /usr/include/c++/15/bits/stl_bvector.h \
   /usr/include/c++/15/bits/stl_construct.h \
-  /usr/include/c++/15/bits/stl_deque.h \
   /usr/include/c++/15/bits/stl_function.h \
   /usr/include/c++/15/bits/stl_heap.h \
   /usr/include/c++/15/bits/stl_iterator.h \
@@ -1280,7 +1328,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/c++/15/bits/streambuf_iterator.h \
   /usr/include/c++/15/bits/string_view.tcc \
   /usr/include/c++/15/bits/stringfwd.h \
-  /usr/include/c++/15/bits/this_thread_sleep.h \
   /usr/include/c++/15/bits/unicode-data.h \
   /usr/include/c++/15/bits/unicode.h \
   /usr/include/c++/15/bits/uniform_int_dist.h \
@@ -1318,7 +1365,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/c++/15/cwctype \
   /usr/include/c++/15/debug/assertions.h \
   /usr/include/c++/15/debug/debug.h \
-  /usr/include/c++/15/deque \
   /usr/include/c++/15/exception \
   /usr/include/c++/15/ext/aligned_buffer.h \
   /usr/include/c++/15/ext/alloc_traits.h \
@@ -1330,7 +1376,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/c++/15/filesystem \
   /usr/include/c++/15/format \
   /usr/include/c++/15/forward_list \
-  /usr/include/c++/15/fstream \
   /usr/include/c++/15/functional \
   /usr/include/c++/15/initializer_list \
   /usr/include/c++/15/iomanip \
@@ -1357,18 +1402,15 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/c++/15/pstl/pstl_config.h \
   /usr/include/c++/15/ranges \
   /usr/include/c++/15/ratio \
-  /usr/include/c++/15/semaphore \
   /usr/include/c++/15/set \
   /usr/include/c++/15/span \
   /usr/include/c++/15/sstream \
   /usr/include/c++/15/stdexcept \
   /usr/include/c++/15/stdlib.h \
-  /usr/include/c++/15/stop_token \
   /usr/include/c++/15/streambuf \
   /usr/include/c++/15/string \
   /usr/include/c++/15/string_view \
   /usr/include/c++/15/system_error \
-  /usr/include/c++/15/thread \
   /usr/include/c++/15/tr1/bessel_function.tcc \
   /usr/include/c++/15/tr1/beta_function.tcc \
   /usr/include/c++/15/tr1/ell_integral.tcc \
@@ -1631,7 +1673,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/nlohmann/thirdparty/hedley/hedley_undef.hpp \
   /usr/include/pthread.h \
   /usr/include/sched.h \
-  /usr/include/semaphore.h \
   /usr/include/stdc-predef.h \
   /usr/include/stdint.h \
   /usr/include/stdio.h \
@@ -1686,7 +1727,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
   /usr/include/x86_64-linux-gnu/bits/select2.h \
-  /usr/include/x86_64-linux-gnu/bits/semaphore.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
@@ -1748,10 +1788,8 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
   /usr/include/x86_64-linux-gnu/c++/15/bits/atomic_word.h \
-  /usr/include/x86_64-linux-gnu/c++/15/bits/basic_file.h \
   /usr/include/x86_64-linux-gnu/c++/15/bits/c++allocator.h \
   /usr/include/x86_64-linux-gnu/c++/15/bits/c++config.h \
-  /usr/include/x86_64-linux-gnu/c++/15/bits/c++io.h \
   /usr/include/x86_64-linux-gnu/c++/15/bits/c++locale.h \
   /usr/include/x86_64-linux-gnu/c++/15/bits/cpu_defines.h \
   /usr/include/x86_64-linux-gnu/c++/15/bits/ctype_base.h \
@@ -1764,21 +1802,29 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/x86_64-linux-gnu/c++/15/bits/time_members.h \
   /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
   /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/QFile \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/QFlags \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/QIODevice \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QList \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QMap \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/QMetaType \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QObject \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/QSharedDataPointer \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QString \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QTimer \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/QUrl \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariant \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariantList \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariantMap \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q17memory.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q20functional.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/q20iterator.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q20memory.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q20type_traits.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q20utility.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q23type_traits.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/q23utility.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/q26numeric.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qabstracteventdispatcher.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qalgorithms.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qalloc.h \
@@ -1796,6 +1842,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearrayalgorithms.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearraylist.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearrayview.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qcalendar.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qchar.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qcompare.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qcompare_impl.h \
@@ -1807,12 +1854,16 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainerinfo.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainertools_impl.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qcontiguouscache.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qcryptographichash.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qdarwinhelpers.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qdatastream.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qdatetime.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qdeadlinetimer.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qdebug.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qeventloop.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qexceptionhandling.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qfile.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qfiledevice.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qflags.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qfloat16.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qforeach.h \
@@ -1823,16 +1874,19 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qglobalstatic.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qhash.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qhashfunctions.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevice.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevicebase.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qiterable.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qiterator.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qlatin1stringview.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qlist.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qlocale.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qlogging.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qmalloc.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qmap.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qmath.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qmetacontainer.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qmetaobject.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qmetatype.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qminmax.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qnamespace.h \
@@ -1852,6 +1906,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qshareddata_impl.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qsharedpointer.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qsharedpointer_impl.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qspan.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qstdlibdetection.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qstring.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qstringalgorithms.h \
@@ -1889,6 +1944,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qtversionchecks.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qtypeinfo.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qtypes.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/qurl.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qutf8stringview.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qvariant.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qvariantlist.h \
@@ -1897,6 +1953,27 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qversiontagging.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qxptype_traits.h \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/qyieldcpu.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkAccessManager \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkReply \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkRequest \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslConfiguration \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslPreSharedKeyAuthenticator \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qabstractsocket.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhostaddress.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhttpheaders.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkaccessmanager.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkreply.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkrequest.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qssl.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslcertificate.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslconfiguration.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslerror.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslpresharedkeyauthenticator.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslsocket.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtcpsocket.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetwork-config.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkexports.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkglobal.h \
   /usr/include/x86_64-linux-gnu/sys/cdefs.h \
   /usr/include/x86_64-linux-gnu/sys/select.h \
   /usr/include/x86_64-linux-gnu/sys/single_threaded.h \
@@ -1933,14 +2010,22 @@ ui/qt6_command_center/sentinel-studio-qt: libsentinel_soc_proto.a \
   /usr/lib/x86_64-linux-gnu/libGLX.so \
   /usr/lib/x86_64-linux-gnu/libGLdispatch.so.0 \
   /usr/lib/x86_64-linux-gnu/libOpenGL.so \
+  /usr/lib/x86_64-linux-gnu/libQt6Charts.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libQt6DBus.so.6 \
   /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libQt6Network.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libQt6OpenGL.so.6.10.2 \
+  /usr/lib/x86_64-linux-gnu/libQt6OpenGLWidgets.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libQt6Qml.so.6.10.2 \
+  /usr/lib/x86_64-linux-gnu/libQt6QmlMeta.so.6 \
+  /usr/lib/x86_64-linux-gnu/libQt6QmlModels.so.6 \
+  /usr/lib/x86_64-linux-gnu/libQt6QmlWorkerScript.so.6 \
   /usr/lib/x86_64-linux-gnu/libQt6Quick.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libQt6QuickControls2.so.6.10.2 \
+  /usr/lib/x86_64-linux-gnu/libQt6QuickTemplates2.so.6 \
+  /usr/lib/x86_64-linux-gnu/libQt6Svg.so.6.10.2 \
+  /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libX11.so.6 \
   /usr/lib/x86_64-linux-gnu/libXau.so.6 \
   /usr/lib/x86_64-linux-gnu/libXdmcp.so.6 \
@@ -2099,8 +2184,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
 
 /usr/lib/x86_64-linux-gnu/libssl.so:
 
-/usr/lib/x86_64-linux-gnu/libselinux.so.1:
-
 /usr/lib/x86_64-linux-gnu/librtmp.so.1:
 
 /usr/lib/x86_64-linux-gnu/librt.a:
@@ -2133,13 +2216,11 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
 
 /usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2:
 
+/usr/lib/x86_64-linux-gnu/libgraphite2.so.3:
+
 /usr/lib/x86_64-linux-gnu/libfreetype.so.6:
 
-/usr/lib/x86_64-linux-gnu/libffi.so.8:
-
 /usr/lib/x86_64-linux-gnu/libexpat.so.1:
-
-/usr/lib/x86_64-linux-gnu/libdouble-conversion.so.3:
 
 /usr/lib/x86_64-linux-gnu/libcrypto.so:
 
@@ -2167,10 +2248,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
 
 /usr/lib/x86_64-linux-gnu/libabsl_int128.so:
 
-/usr/lib/x86_64-linux-gnu/libabsl_hashtablez_sampler.so:
-
-/usr/lib/x86_64-linux-gnu/libabsl_hash.so:
-
 /usr/lib/x86_64-linux-gnu/libabsl_graphcycles_internal.so:
 
 /usr/lib/x86_64-linux-gnu/libabsl_examine_stack.so.20260107:
@@ -2195,7 +2272,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
 
 /usr/lib/x86_64-linux-gnu/libXdmcp.so.6:
 
-/usr/lib/x86_64-linux-gnu/libXau.so.6:
+/usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.10.2:
 
 /usr/lib/x86_64-linux-gnu/libabsl_crc32c.so:
 
@@ -2203,11 +2280,15 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
 
 /usr/lib/x86_64-linux-gnu/libQt6Quick.so.6.10.2:
 
+/usr/lib/x86_64-linux-gnu/libQt6QmlModels.so.6:
+
 /usr/lib/x86_64-linux-gnu/libQt6Network.so.6.10.2:
 
 /usr/lib/x86_64-linux-gnu/libQt6DBus.so.6:
 
 /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.10.2:
+
+/usr/lib/x86_64-linux-gnu/libQt6Charts.so.6.10.2:
 
 /usr/lib/x86_64-linux-gnu/libOpenGL.so:
 
@@ -2216,6 +2297,8 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
 /usr/lib/x86_64-linux-gnu/libEGL.so.1:
 
 /usr/lib/libopenvino.so.2024.0.0:
+
+/usr/lib/gcc/x86_64-linux-gnu/15/libgcc.a:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/libatomic.so:
 
@@ -2227,9 +2310,19 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
 
 /usr/lib/x86_64-linux-gnu/crtn.o:
 
+/usr/lib/x86_64-linux-gnu/libabsl_log_internal_message.so.20260107:
+
+/usr/lib/x86_64-linux-gnu/libc.so:
+
+/usr/lib/x86_64-linux-gnu/Scrt1.o:
+
 /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0:
 
 shared/libsentinel_soc_common.a:
+
+/usr/lib/x86_64-linux-gnu/libdouble-conversion.so.3:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qfiledevice.h:
 
 /usr/include/nlohmann/json_fwd.hpp:
 
@@ -2240,6 +2333,8 @@ shared/libsentinel_soc_common.a:
 /usr/include/nlohmann/detail/output/serializer.hpp:
 
 /usr/include/nlohmann/detail/output/output_adapters.hpp:
+
+/usr/include/nlohmann/detail/output/binary_writer.hpp:
 
 /usr/include/nlohmann/detail/meta/type_traits.hpp:
 
@@ -2292,8 +2387,6 @@ shared/libsentinel_soc_common.a:
 /usr/include/grpcpp/server_builder.h:
 
 /usr/include/grpcpp/server.h:
-
-/usr/include/grpcpp/security/tls_credentials_options.h:
 
 /usr/include/grpcpp/security/tls_certificate_provider.h:
 
@@ -2359,8 +2452,6 @@ shared/libsentinel_soc_common.a:
 
 /usr/include/grpc/support/workaround_list.h:
 
-/usr/include/grpc/support/sync.h:
-
 /usr/include/grpc/support/cpu.h:
 
 /usr/include/grpc/support/atm.h:
@@ -2376,8 +2467,6 @@ shared/libsentinel_soc_common.a:
 /usr/include/grpc/impl/codegen/status.h:
 
 /usr/include/grpc/impl/codegen/slice.h:
-
-/usr/include/grpc/impl/codegen/propagation_bits.h:
 
 /usr/include/nlohmann/detail/conversions/to_chars.hpp:
 
@@ -2483,6 +2572,8 @@ shared/libsentinel_soc_common.a:
 
 /usr/include/google/protobuf/generated_message_reflection.h:
 
+/usr/include/google/protobuf/generated_message_bases.h:
+
 /usr/lib/x86_64-linux-gnu/libabsl_time_zone.so:
 
 /usr/include/google/protobuf/generated_enum_util.h:
@@ -2501,7 +2592,7 @@ shared/libsentinel_soc_common.a:
 
 /usr/include/google/protobuf/any.pb.h:
 
-/usr/include/c++/15/fstream:
+/usr/include/c++/15/mutex:
 
 /usr/lib/x86_64-linux-gnu/libgpr.so:
 
@@ -2523,13 +2614,7 @@ shared/libsentinel_soc_common.a:
 
 /usr/include/c++/15/bits/slice_array.h:
 
-/usr/include/grpcpp/health_check_service_interface.h:
-
-/usr/include/c++/15/bits/mask_array.h:
-
 /usr/include/c++/15/bits/indirect_array.h:
-
-/usr/include/c++/15/bits/fstream.tcc:
 
 /usr/include/c++/15/bits/fs_path.h:
 
@@ -2577,6 +2662,8 @@ shared/libsentinel_soc_common.a:
 
 /usr/include/absl/base/policy_checks.h:
 
+/usr/include/absl/base/options.h:
+
 /usr/include/absl/base/nullability.h:
 
 /usr/include/absl/base/macros.h:
@@ -2586,14 +2673,6 @@ shared/libsentinel_soc_common.a:
 /usr/include/absl/base/const_init.h:
 
 /usr/include/absl/base/config.h:
-
-/usr/include/nlohmann/detail/output/binary_writer.hpp:
-
-generated_proto/intelligence.pb.h:
-
-/usr/include/google/protobuf/generated_message_bases.h:
-
-generated_proto/intelligence.grpc.pb.h:
 
 generated_proto/fleet.grpc.pb.h:
 
@@ -2607,6 +2686,26 @@ generated_proto/common.pb.h:
 
 /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/src/studio_backend.cpp:
 
+/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtwidgetsglobal.h:
+
+/usr/lib/x86_64-linux-gnu/libselinux.so.1:
+
+/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtwidgetsexports.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtwidgets-config.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QApplication:
+
+/usr/lib/x86_64-linux-gnu/libabsl_hash.so:
+
+/usr/include/x86_64-linux-gnu/qt6/QtQuickControls2/qtquickcontrols2global.h:
+
+/usr/include/grpc/support/sync.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtQuickControls2/qquickstyle.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtQuickControls2/QQuickStyle:
+
 /usr/include/x86_64-linux-gnu/qt6/QtQml/qtqmlglobal.h:
 
 /usr/include/google/protobuf/parse_context.h:
@@ -2616,6 +2715,8 @@ generated_proto/common.pb.h:
 /usr/include/x86_64-linux-gnu/qt6/QtQml/qtqml-config.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlprivate.h:
+
+/usr/lib/x86_64-linux-gnu/libQt6QmlWorkerScript.so.6:
 
 /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlerror.h:
 
@@ -2637,15 +2738,11 @@ generated_proto/common.pb.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtQml/qjsengine.h:
 
-/usr/lib/x86_64-linux-gnu/libre2.so:
-
-/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkglobal.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetwork-config.h:
-
 /usr/include/grpcpp/support/async_stream.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qwindowdefs.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/qtransform.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qtguiglobal.h:
 
@@ -2653,39 +2750,81 @@ generated_proto/common.pb.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qtgui-config.h:
 
+/usr/include/x86_64-linux-gnu/qt6/QtGui/qrgb.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/qpolygon.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/qpixmap.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/qpixelformat.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/qpaintdevice.h:
+
 /usr/lib/x86_64-linux-gnu/libgomp.so.1:
 
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qinputmethod.h:
 
+/usr/include/grpcpp/security/tls_credentials_options.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/qimage.h:
+
 /usr/include/x86_64-linux-gnu/qt6/QtGui/qguiapplication_platform.h:
 
-/usr/lib/x86_64-linux-gnu/libgraphite2.so.3:
-
-/usr/include/x86_64-linux-gnu/qt6/QtGui/QGuiApplication:
+/usr/include/x86_64-linux-gnu/qt6/QtGui/qbitmap.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qversionnumber.h:
-
-/usr/include/c++/15/bits/forward_list.tcc:
-
-/usr/include/absl/base/optimization.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qurl.h:
 
 /usr/lib/x86_64-linux-gnu/libz.so:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qtyperevision.h:
 
-/usr/lib/x86_64-linux-gnu/libssh2.so.1:
-
-/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0:
-
-/usr/include/x86_64-linux-gnu/qt6/QtGui/qtguiexports.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qtimezone.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qspan.h:
-
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qsize.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qrect.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qpoint.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qnativeinterface.h:
+
+/usr/include/google/protobuf/generated_enum_reflection.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreevent.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qcheckedint_impl.h:
+
+/usr/include/c++/15/iostream:
+
+/usr/lib/x86_64-linux-gnu/libicuuc.so.78:
+
+/usr/lib/x86_64-linux-gnu/libQt6QuickTemplates2.so.6:
+
+/home/kami/sentinel-soc-enterprise/ui/qt6_command_center/src/main.cpp:
+
+/usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlparserstatus.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/15/include/syslimits.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/15/include/stdint.h:
+
+ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o:
+
+/usr/lib/x86_64-linux-gnu/libicudata.so.78:
+
+/usr/lib/gcc/x86_64-linux-gnu/15/include/stdbool.h:
+
+/usr/lib/x86_64-linux-gnu/libmvec.so.1:
+
+/usr/include/x86_64-linux-gnu/sys/types.h:
+
+/usr/include/x86_64-linux-gnu/bits/cpu-set.h:
+
+/usr/include/grpcpp/support/callback_common.h:
+
+/usr/include/x86_64-linux-gnu/asm/posix_types_64.h:
+
+/usr/include/x86_64-linux-gnu/bits/confname.h:
+
+/usr/include/x86_64-linux-gnu/bits/byteswap.h:
 
 /usr/lib/x86_64-linux-gnu/libldap.so.2:
 
@@ -2699,17 +2838,13 @@ generated_proto/common.pb.h:
 
 /usr/include/x86_64-linux-gnu/bits/getopt_posix.h:
 
-/usr/lib/x86_64-linux-gnu/libabsl_raw_logging_internal.so:
-
-/usr/include/strings.h:
-
 /usr/include/sched.h:
 
 /usr/include/wctype.h:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/libgcc.a:
+/usr/include/nlohmann/detail/json_pointer.hpp:
 
-/usr/include/c++/15/bits/stl_deque.h:
+/usr/include/c++/15/debug/assertions.h:
 
 /usr/include/linux/stddef.h:
 
@@ -2737,10 +2872,6 @@ generated_proto/common.pb.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qobject.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkexports.h:
-
-/usr/include/features.h:
-
 /usr/include/nlohmann/thirdparty/hedley/hedley_undef.hpp:
 
 /usr/include/errno.h:
@@ -2767,6 +2898,16 @@ generated_proto/common.pb.h:
 
 /usr/include/c++/15/tr1/riemann_zeta.tcc:
 
+/usr/include/c++/15/tr1/poly_laguerre.tcc:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qtypeinfo.h:
+
+/usr/include/c++/15/bits/charconv.h:
+
+/usr/include/google/protobuf/source_context.pb.h:
+
+/usr/include/c++/15/pstl/glue_algorithm_defs.h:
+
 /usr/include/c++/15/tr1/legendre_function.tcc:
 
 /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h:
@@ -2787,7 +2928,9 @@ generated_proto/common.pb.h:
 
 /usr/include/c++/15/string:
 
-/usr/include/c++/15/stop_token:
+/usr/include/c++/15/stdlib.h:
+
+/usr/include/c++/15/ctime:
 
 /usr/include/c++/15/stdexcept:
 
@@ -2798,6 +2941,8 @@ generated_proto/common.pb.h:
 /usr/include/c++/15/ratio:
 
 /usr/include/c++/15/atomic:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetwork-config.h:
 
 /usr/include/c++/15/tr1/poly_hermite.tcc:
 
@@ -2815,6 +2960,10 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariant:
 
+/usr/lib/x86_64-linux-gnu/libre2.so:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkglobal.h:
+
 /usr/lib/x86_64-linux-gnu/libduktape.so.207:
 
 /usr/include/grpcpp/support/async_unary_call.h:
@@ -2825,10 +2974,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h:
 
-/usr/include/semaphore.h:
-
-/usr/include/c++/15/cmath:
-
 /usr/include/nlohmann/detail/json_ref.hpp:
 
 /usr/include/grpcpp/support/channel_arguments.h:
@@ -2837,25 +2982,11 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
 
 /usr/include/c++/15/new:
 
+/usr/include/x86_64-linux-gnu/qt6/QtCore/QUrl:
+
 /usr/include/c++/15/numeric:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qttypetraits.h:
-
-/usr/include/c++/15/tr1/poly_laguerre.tcc:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qtypeinfo.h:
-
-/usr/include/c++/15/bits/charconv.h:
-
-/usr/include/google/protobuf/source_context.pb.h:
-
-/usr/include/c++/15/pstl/glue_algorithm_defs.h:
-
-/usr/include/c++/15/mutex:
-
-/usr/lib/gcc/x86_64-linux-gnu/15/libgcc_s.so:
-
-/usr/include/x86_64-linux-gnu/bits/long-double.h:
 
 /usr/lib/x86_64-linux-gnu/libmount.so.1:
 
@@ -2868,6 +2999,8 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
 /usr/include/c++/15/istream:
 
 /usr/include/x86_64-linux-gnu/c++/15/bits/gthr-default.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/QMetaType:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qstring.h:
 
@@ -2889,23 +3022,13 @@ generated_proto/fleet.pb.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h:
 
-/usr/include/nlohmann/detail/json_pointer.hpp:
+/usr/include/x86_64-linux-gnu/asm/types.h:
 
-/usr/include/c++/15/debug/assertions.h:
+/usr/include/c++/15/cwctype:
 
-/usr/include/c++/15/bits/std_thread.h:
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qdarwinhelpers.h:
 
-/usr/lib/x86_64-linux-gnu/libabsl_log_internal_message.so.20260107:
-
-/usr/lib/x86_64-linux-gnu/libc.so:
-
-/usr/lib/x86_64-linux-gnu/Scrt1.o:
-
-/usr/include/c++/15/deque:
-
-/usr/include/c++/15/ctime:
-
-/usr/include/c++/15/stdlib.h:
+/usr/include/c++/15/bits/list.tcc:
 
 /usr/lib/x86_64-linux-gnu/libabsl_log_internal_log_sink_set.so.20260107:
 
@@ -2915,6 +3038,8 @@ generated_proto/fleet.pb.h:
 
 /usr/include/stdint.h:
 
+/usr/include/c++/15/cmath:
+
 /usr/include/c++/15/span:
 
 /usr/include/c++/15/cerrno:
@@ -2922,8 +3047,6 @@ generated_proto/fleet.pb.h:
 /usr/lib/x86_64-linux-gnu/libcurl-gnutls.so.4:
 
 /usr/include/linux/close_range.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreapplication_platform.h:
 
 /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0:
 
@@ -2933,19 +3056,27 @@ generated_proto/fleet.pb.h:
 
 /usr/include/x86_64-linux-gnu/c++/15/bits/cpu_defines.h:
 
+/usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
+
+/usr/include/c++/15/bits/unordered_set.h:
+
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qyieldcpu.h:
 
-/usr/include/c++/15/bits/stl_list.h:
+/usr/lib/x86_64-linux-gnu/libfontconfig.so.1:
 
-/usr/include/x86_64-linux-gnu/bits/environments.h:
+/usr/include/c++/15/bits/cxxabi_forced.h:
 
-/usr/include/google/protobuf/generated_enum_reflection.h:
+/usr/include/c++/15/compare:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreevent.h:
+/usr/include/nlohmann/json.hpp:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qpoint.h:
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreapplication.h:
 
-/usr/include/c++/15/bits/string_view.tcc:
+/usr/include/c++/15/bits/shared_ptr_atomic.h:
+
+/usr/include/grpc/status.h:
+
+/usr/include/c++/15/bits/stl_algo.h:
 
 /usr/include/c++/15/bits/ios_base.h:
 
@@ -2963,6 +3094,36 @@ generated_proto/fleet.pb.h:
 
 /usr/include/c++/15/bits/hashtable.h:
 
+/usr/include/grpcpp/impl/serialization_traits.h:
+
+/usr/include/google/protobuf/stubs/macros.h:
+
+/usr/include/c++/15/bits/locale_classes.tcc:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qhashfunctions.h:
+
+ui/qt6_command_center/sentinel-studio-qt_autogen/UBM2Q4CEWX/moc_studio_backend.cpp:
+
+/usr/include/c++/15/bits/fs_fwd.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qsharedpointer_impl.h:
+
+/usr/lib/x86_64-linux-gnu/libm.so.6:
+
+/usr/include/nlohmann/ordered_map.hpp:
+
+/usr/include/c++/15/bits/hash_bytes.h:
+
+/usr/include/c++/15/algorithm:
+
+/usr/include/x86_64-linux-gnu/bits/math-vector.h:
+
+/usr/include/x86_64-linux-gnu/c++/15/bits/time_members.h:
+
+/usr/include/c++/15/filesystem:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qxptype_traits.h:
+
 /usr/include/c++/15/bits/ranges_base.h:
 
 /usr/lib/x86_64-linux-gnu/libX11.so.6:
@@ -2977,7 +3138,11 @@ generated_proto/fleet.pb.h:
 
 /usr/include/c++/15/bits/functional_hash.h:
 
+/usr/include/x86_64-linux-gnu/qt6/QtCore/QFile:
+
 /usr/include/x86_64-linux-gnu/bits/uio_lim.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qspan.h:
 
 /usr/lib/x86_64-linux-gnu/libsasl2.so.2:
 
@@ -2993,33 +3158,11 @@ generated_proto/fleet.pb.h:
 
 /usr/include/asm-generic/posix_types.h:
 
+/usr/include/features.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkexports.h:
+
 /usr/include/c++/15/initializer_list:
-
-/usr/include/absl/base/options.h:
-
-/usr/include/c++/15/bits/deque.tcc:
-
-/usr/include/c++/15/bits/stl_tempbuf.h:
-
-/lib/x86_64-linux-gnu/libabsl_log_internal_structured_proto.so.20260107:
-
-/usr/include/c++/15/tr1/gamma.tcc:
-
-/usr/include/limits.h:
-
-/usr/include/c++/15/ext/concurrence.h:
-
-/usr/include/c++/15/ext/atomicity.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtQml/QQmlContext:
-
-/usr/include/c++/15/bits/enable_special_members.h:
-
-ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o:
-
-/usr/lib/x86_64-linux-gnu/libicudata.so.78:
-
-/usr/lib/gcc/x86_64-linux-gnu/15/include/stdbool.h:
 
 /usr/include/nlohmann/detail/macro_scope.hpp:
 
@@ -3039,21 +3182,9 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o:
 
 /usr/include/c++/15/cstring:
 
-/usr/lib/x86_64-linux-gnu/libfontconfig.so.1:
+/usr/include/x86_64-linux-gnu/qt6/QtQml/QQmlContext:
 
-/usr/include/c++/15/bits/cxxabi_forced.h:
-
-/usr/include/c++/15/compare:
-
-/usr/include/nlohmann/json.hpp:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreapplication.h:
-
-/usr/include/c++/15/bits/shared_ptr_atomic.h:
-
-/usr/include/grpc/status.h:
-
-/usr/include/c++/15/bits/stl_algo.h:
+/usr/include/c++/15/bits/enable_special_members.h:
 
 /lib64/ld-linux-x86-64.so.2:
 
@@ -3101,7 +3232,17 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o:
 
 /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h:
 
+/usr/include/c++/15/iosfwd:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qcompilerdetection.h:
+
+/usr/include/c++/15/bits/chrono_io.h:
+
 /usr/include/alloca.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qabstractsocket.h:
+
+/usr/include/c++/15/bits/ranges_util.h:
 
 /usr/include/c++/15/pstl/pstl_config.h:
 
@@ -3111,15 +3252,15 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o:
 
 /usr/include/c++/15/vector:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainertools_impl.h:
-
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qmargins.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainertools_impl.h:
 
 /usr/include/c++/15/memory:
 
-/usr/lib/x86_64-linux-gnu/libicuuc.so.78:
+/usr/lib/gcc/x86_64-linux-gnu/15/include/stdarg.h:
 
-/home/kami/sentinel-soc-enterprise/ui/qt6_command_center/src/main.cpp:
+/usr/include/c++/15/bits/stl_iterator.h:
 
 /usr/lib/x86_64-linux-gnu/libabsl_time.so:
 
@@ -3139,7 +3280,11 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o:
 
 /usr/include/c++/15/bits/stl_numeric.h:
 
-/usr/include/c++/15/bits/ranges_util.h:
+/usr/lib/x86_64-linux-gnu/libabsl_raw_logging_internal.so:
+
+/usr/include/strings.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhttpheaders.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qtversionchecks.h:
 
@@ -3149,9 +3294,13 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o:
 
 /usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
 
+/usr/include/x86_64-linux-gnu/qt6/QtCore/QIODevice:
+
 /usr/include/asm-generic/errno-base.h:
 
 /usr/include/c++/15/bits/streambuf.tcc:
+
+/usr/lib/x86_64-linux-gnu/libQt6Svg.so.6.10.2:
 
 /usr/include/x86_64-linux-gnu/qt6/QtQml/QQmlApplicationEngine:
 
@@ -3163,49 +3312,11 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o:
 
 /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h:
 
-/usr/include/c++/15/thread:
-
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qtmocconstants.h:
 
 /usr/include/c++/15/bits/stl_raw_storage_iter.h:
 
 /usr/include/c++/15/bits/ostream.h:
-
-/usr/lib/x86_64-linux-gnu/libm.so.6:
-
-/usr/include/nlohmann/ordered_map.hpp:
-
-/usr/include/c++/15/bits/hash_bytes.h:
-
-/usr/include/c++/15/algorithm:
-
-/usr/include/x86_64-linux-gnu/bits/math-vector.h:
-
-/usr/include/x86_64-linux-gnu/c++/15/bits/time_members.h:
-
-/usr/include/c++/15/filesystem:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qxptype_traits.h:
-
-ui/qt6_command_center/sentinel-studio-qt_autogen/UBM2Q4CEWX/moc_studio_backend.cpp:
-
-/usr/include/c++/15/iosfwd:
-
-/usr/include/c++/15/bits/chrono_io.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qcompilerdetection.h:
-
-/usr/include/c++/15/bits/fs_fwd.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qsharedpointer_impl.h:
-
-/usr/include/grpcpp/impl/serialization_traits.h:
-
-/usr/include/google/protobuf/stubs/macros.h:
-
-/usr/include/c++/15/bits/locale_classes.tcc:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qhashfunctions.h:
 
 /usr/include/grpcpp/impl/codegen/metadata_map.h:
 
@@ -3221,27 +3332,7 @@ ui/qt6_command_center/sentinel-studio-qt_autogen/UBM2Q4CEWX/moc_studio_backend.c
 
 /usr/include/asm-generic/int-ll64.h:
 
-/usr/include/nlohmann/detail/meta/call_std/end.hpp:
-
-/usr/include/c++/15/version:
-
-/usr/include/c++/15/climits:
-
-/usr/include/c++/15/bits/vector.tcc:
-
-/usr/include/c++/15/iostream:
-
-/usr/include/grpcpp/impl/grpc_library.h:
-
-/usr/include/c++/15/bits/unicode.h:
-
-/usr/include/c++/15/bits/stl_multiset.h:
-
-/usr/include/grpc/grpc.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qtimer.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qtypes.h:
+/usr/include/c++/15/bits/stl_tempbuf.h:
 
 /usr/include/absl/base/attributes.h:
 
@@ -3259,6 +3350,14 @@ ui/qt6_command_center/sentinel-studio-qt_autogen/UBM2Q4CEWX/moc_studio_backend.c
 
 /usr/include/c++/15/bits/locale_conv.h:
 
+/usr/include/c++/15/bits/forward_list.tcc:
+
+/usr/include/absl/base/optimization.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qurl.h:
+
+/usr/lib/x86_64-linux-gnu/libQt6OpenGLWidgets.so.6.10.2:
+
 /usr/include/stdlib.h:
 
 /usr/include/c++/15/bits/locale_facets.tcc:
@@ -3273,11 +3372,39 @@ ui/qt6_command_center/sentinel-studio-qt_autogen/UBM2Q4CEWX/moc_studio_backend.c
 
 /usr/include/c++/15/cwchar:
 
+/usr/include/x86_64-linux-gnu/sys/time.h:
+
+/usr/include/c++/15/bits/memory_resource.h:
+
+/usr/include/c++/15/bits/stl_function.h:
+
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qforeach.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qtconfiginclude.h:
 
 /usr/include/c++/15/typeinfo:
+
+/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
+
+/usr/lib/x86_64-linux-gnu/libtasn1.so.6:
+
+/usr/include/absl/base/internal/atomic_hook.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qpair.h:
+
+/usr/include/grpcpp/support/client_interceptor.h:
+
+/usr/include/x86_64-linux-gnu/asm/unistd_64.h:
+
+/usr/lib/x86_64-linux-gnu/libabsl_crc_cpu_detect.so:
+
+/usr/include/c++/15/charconv:
+
+/usr/include/c++/15/bits/erase_if.h:
+
+/usr/include/c++/15/bits/std_mutex.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qset.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qpointer.h:
 
@@ -3294,20 +3421,6 @@ ui/qt6_command_center/sentinel-studio-qt_autogen/UBM2Q4CEWX/moc_studio_backend.c
 /usr/include/absl/base/log_severity.h:
 
 /usr/include/c++/15/bits/requires_hosted.h:
-
-/usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
-
-/usr/include/x86_64-linux-gnu/bits/semaphore.h:
-
-/usr/include/c++/15/bits/algorithmfwd.h:
-
-/usr/include/c++/15/cwctype:
-
-/usr/include/x86_64-linux-gnu/asm/types.h:
-
-/usr/include/c++/15/bits/list.tcc:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qdarwinhelpers.h:
 
 /usr/lib/x86_64-linux-gnu/libabsl_random_seed_gen_exception.so:
 
@@ -3341,47 +3454,21 @@ ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp:
 
 /usr/include/c++/15/bits/refwrap.h:
 
-/usr/include/c++/15/bits/atomic_timed_wait.h:
-
 /usr/include/google/protobuf/wire_format_lite.h:
 
 /usr/include/syscall.h:
 
-/usr/include/c++/15/valarray:
-
-/usr/include/asm-generic/errno.h:
-
 /usr/include/google/protobuf/any.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h:
+
+/usr/include/linux/limits.h:
 
 /usr/include/c++/15/tr1/modified_bessel_func.tcc:
 
 /usr/include/google/protobuf/type.pb.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qbasicatomic.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qtcore-config.h:
-
-/usr/include/c++/15/bits/unicode-data.h:
-
-/usr/include/c++/15/bits/ranges_cmp.h:
-
-/usr/include/c++/15/bits/locale_facets_nonio.h:
-
-/usr/lib/x86_64-linux-gnu/libbz2.so.1.0:
-
-/usr/include/grpcpp/impl/rpc_service_method.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qmetaobject.h:
-
-/usr/include/x86_64-linux-gnu/c++/15/bits/atomic_word.h:
-
-/usr/lib/x86_64-linux-gnu/libxcb.so.1:
-
-/usr/include/grpcpp/security/server_credentials.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qsysinfo.h:
 
 /usr/include/c++/15/bits/ostream_insert.h:
 
@@ -3392,6 +3479,10 @@ ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp:
 /usr/include/google/protobuf/arena.h:
 
 /usr/include/c++/15/bits/stl_relops.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qfile.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/QFlags:
 
 /usr/include/c++/15/bits/localefwd.h:
 
@@ -3408,6 +3499,8 @@ ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp:
 /usr/include/c++/15/bits/monostate.h:
 
 /usr/lib/x86_64-linux-gnu/libabsl_log_globals.so.20260107:
+
+/usr/lib/x86_64-linux-gnu/libQt6QmlMeta.so.6:
 
 /usr/include/google/protobuf/descriptor_database.h:
 
@@ -3439,17 +3532,13 @@ ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp:
 
 /usr/include/c++/15/bits/node_handle.h:
 
-/usr/include/grpcpp/support/client_interceptor.h:
-
-/usr/include/x86_64-linux-gnu/asm/unistd_64.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qset.h:
-
 /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlabstracturlinterceptor.h:
 
 /usr/include/c++/15/bits/ostream.tcc:
 
 /usr/include/c++/15/bits/parse_numbers.h:
+
+/usr/include/x86_64-linux-gnu/asm/posix_types.h:
 
 /usr/include/c++/15/bits/postypes.h:
 
@@ -3461,18 +3550,6 @@ ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp:
 
 /usr/include/x86_64-linux-gnu/bits/stdio.h:
 
-/usr/lib/x86_64-linux-gnu/libabsl_crc_cpu_detect.so:
-
-/usr/include/c++/15/bits/erase_if.h:
-
-/usr/include/c++/15/bits/std_mutex.h:
-
-/usr/include/c++/15/charconv:
-
-/usr/include/c++/15/bits/unordered_set.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
-
 /usr/include/grpc/impl/codegen/log.h:
 
 /usr/include/x86_64-linux-gnu/bits/unistd-decl.h:
@@ -3481,15 +3558,13 @@ ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp:
 
 /usr/include/c++/15/bits/ranges_algobase.h:
 
-/usr/include/x86_64-linux-gnu/c++/15/bits/basic_file.h:
-
-/usr/include/linux/limits.h:
-
-/usr/include/c++/15/bits/semaphore_base.h:
-
 /usr/include/c++/15/bits/stl_construct.h:
 
 /usr/include/c++/15/ext/numeric_traits.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/qregion.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qline.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/q17memory.h:
 
@@ -3499,25 +3574,35 @@ ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp:
 
 /usr/include/c++/15/bits/range_access.h:
 
+/usr/include/c++/15/bits/stl_multiset.h:
+
+/usr/include/grpcpp/impl/grpc_library.h:
+
+/usr/include/c++/15/bits/unicode.h:
+
+/usr/include/grpc/grpc.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qtimer.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qtypes.h:
+
 /usr/include/c++/15/bits/ranges_algo.h:
+
+/usr/include/c++/15/bits/ranges_cmp.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qtcore-config.h:
+
+/usr/include/c++/15/bits/unicode-data.h:
 
 /usr/include/c++/15/debug/debug.h:
 
 /usr/include/x86_64-linux-gnu/bits/errno.h:
 
-/usr/include/c++/15/bits/this_thread_sleep.h:
-
-/usr/include/grpcpp/support/callback_common.h:
-
-/usr/include/x86_64-linux-gnu/asm/posix_types_64.h:
-
-/usr/include/x86_64-linux-gnu/bits/cpu-set.h:
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslPreSharedKeyAuthenticator:
 
 /usr/lib/x86_64-linux-gnu/libabsl_throw_delegate.so:
 
 /usr/include/c++/15/bits/shared_ptr_base.h:
-
-/usr/include/c++/15/semaphore:
 
 /usr/include/c++/15/bits/stl_multimap.h:
 
@@ -3533,9 +3618,35 @@ ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp:
 
 /usr/include/c++/15/pstl/glue_numeric_defs.h:
 
+/lib/x86_64-linux-gnu/libabsl_log_internal_structured_proto.so.20260107:
+
+/usr/include/c++/15/tr1/gamma.tcc:
+
+/usr/include/limits.h:
+
+/usr/include/c++/15/ext/concurrence.h:
+
+/usr/include/c++/15/ext/atomicity.h:
+
+/usr/include/c++/15/bits/algorithmfwd.h:
+
+/usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
+
+/usr/include/c++/15/bits/stl_list.h:
+
+/usr/include/x86_64-linux-gnu/bits/environments.h:
+
 /usr/include/grpcpp/impl/codegen/status.h:
 
 /usr/include/stdio.h:
+
+/usr/include/nlohmann/detail/meta/call_std/end.hpp:
+
+/usr/include/c++/15/version:
+
+/usr/include/c++/15/climits:
+
+/usr/include/c++/15/bits/vector.tcc:
 
 /usr/include/c++/15/bits/char_traits.h:
 
@@ -3553,11 +3664,29 @@ libsentinel_soc_proto.a:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qlocale.h:
 
+/usr/lib/x86_64-linux-gnu/libssh2.so.1:
+
+/usr/lib/x86_64-linux-gnu/libharfbuzz.so.0:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/qtguiexports.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qtimezone.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qssl.h:
+
 /usr/include/assert.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qdatastream.h:
 
 /usr/include/c++/15/bits/stl_set.h:
+
+/usr/lib/x86_64-linux-gnu/libffi.so.8:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslcertificate.h:
+
+/usr/include/x86_64-linux-gnu/asm/errno.h:
+
+/usr/include/c++/15/cassert:
 
 /usr/include/c++/15/tr1/exp_integral.tcc:
 
@@ -3565,27 +3694,35 @@ libsentinel_soc_proto.a:
 
 /usr/include/c++/15/bits/streambuf_iterator.h:
 
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslsocket.h:
+
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qtversion.h:
 
-/usr/include/x86_64-linux-gnu/asm/errno.h:
+/usr/include/c++/15/bits/string_view.tcc:
 
-/usr/include/x86_64-linux-gnu/asm/posix_types.h:
+/usr/include/c++/15/bits/locale_facets_nonio.h:
 
-/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
+/usr/lib/x86_64-linux-gnu/libbz2.so.1.0:
 
-/usr/lib/x86_64-linux-gnu/libtasn1.so.6:
+/usr/include/grpcpp/impl/rpc_service_method.h:
 
-/usr/include/absl/base/internal/atomic_hook.h:
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qmetaobject.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qpair.h:
+/usr/include/x86_64-linux-gnu/c++/15/bits/atomic_word.h:
 
-/usr/include/x86_64-linux-gnu/bits/byteswap.h:
+/usr/lib/x86_64-linux-gnu/libxcb.so.1:
 
-/usr/include/x86_64-linux-gnu/bits/confname.h:
+/usr/include/grpcpp/security/server_credentials.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qsysinfo.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qarraydataops.h:
 
 /usr/include/x86_64-linux-gnu/bits/endianness.h:
+
+/usr/lib/x86_64-linux-gnu/libXau.so.6:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslError:
 
 /usr/include/google/protobuf/generated_message_util.h:
 
@@ -3599,9 +3736,9 @@ libsentinel_soc_proto.a:
 
 /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qalgorithms.h:
-
 /usr/lib/gcc/x86_64-linux-gnu/15/include/limits.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qalgorithms.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qtcoreglobal.h:
 
@@ -3619,9 +3756,9 @@ libsentinel_soc_proto.a:
 
 /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
 
-/usr/include/x86_64-linux-gnu/c++/15/bits/c++io.h:
-
 /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtQuickControls2/qtquickcontrols2exports.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlpropertyvaluesource.h:
 
@@ -3636,6 +3773,8 @@ libsentinel_soc_proto.a:
 /usr/include/x86_64-linux-gnu/bits/locale.h:
 
 /usr/include/x86_64-linux-gnu/bits/posix1_lim.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhostaddress.h:
 
 /usr/include/x86_64-linux-gnu/bits/posix2_lim.h:
 
@@ -3671,6 +3810,8 @@ libsentinel_soc_proto.a:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qstringlist.h:
 
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslpresharedkeyauthenticator.h:
+
 /usr/include/x86_64-linux-gnu/bits/stdint-least.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qconstructormacros.h:
@@ -3685,11 +3826,11 @@ libsentinel_soc_proto.a:
 
 /usr/include/x86_64-linux-gnu/bits/timex.h:
 
-/usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
-
 /usr/include/c++/15/ios:
 
 /usr/include/c++/15/bits/std_abs.h:
+
+/usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
 
@@ -3711,11 +3852,17 @@ libsentinel_soc_proto.a:
 
 /usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
 
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreapplication_platform.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qcryptographichash.h:
+
 /usr/lib/x86_64-linux-gnu/libabsl_strerror.so:
 
 /usr/include/x86_64-linux-gnu/bits/getopt_core.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdlib.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/QSharedDataPointer:
 
 /usr/include/x86_64-linux-gnu/bits/string_fortified.h:
 
@@ -3738,6 +3885,8 @@ libsentinel_soc_proto.a:
 /usr/include/c++/15/bits/gslice_array.h:
 
 /usr/include/c++/15/bits/exception.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslConfiguration:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/q23type_traits.h:
 
@@ -3769,10 +3918,6 @@ libsentinel_soc_proto.a:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/q23utility.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
-
 /usr/include/x86_64-linux-gnu/bits/types/FILE.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/time_t.h:
@@ -3780,6 +3925,8 @@ libsentinel_soc_proto.a:
 /usr/lib/x86_64-linux-gnu/libgrpc++.so:
 
 /usr/include/grpc/support/port_platform.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkRequest:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qlatin1stringview.h:
 
@@ -3813,7 +3960,11 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
 
 /usr/include/nlohmann/detail/iterators/iteration_proxy.hpp:
 
+/usr/include/x86_64-linux-gnu/qt6/QtGui/qrgba64.h:
+
 /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/qcursor.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qcompare_impl.h:
 
@@ -3828,8 +3979,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
 /usr/include/c++/15/bits/atomic_wait.h:
 
 /usr/include/x86_64-linux-gnu/bits/xopen_lim.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/15/include/stdint.h:
 
 /usr/include/c++/15/bits/alloc_traits.h:
 
@@ -3867,10 +4016,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QMap:
 
-/usr/lib/x86_64-linux-gnu/libmvec.so.1:
-
-/usr/include/x86_64-linux-gnu/sys/types.h:
-
 /usr/include/absl/synchronization/internal/kernel_timeout.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QObject:
@@ -3888,6 +4033,8 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariantMap:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qtdeprecationdefinitions.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtGui/qcolor.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariantList:
 
@@ -3908,6 +4055,12 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
 /usr/lib/x86_64-linux-gnu/libabsl_log_internal_globals.so.20260107:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/q20utility.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/q23utility.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/q26numeric.h:
 
 /usr/include/byteswap.h:
 
@@ -3943,6 +4096,8 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevicebase.h:
 
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qcalendar.h:
+
 /usr/include/c++/15/bits/stl_iterator_base_types.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qchar.h:
@@ -3962,6 +4117,8 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
 /usr/include/x86_64-linux-gnu/qt6/QtQmlIntegration/qqmlintegration.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainerinfo.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkaccessmanager.h:
 
 /usr/include/c++/15/variant:
 
@@ -3983,8 +4140,6 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qfunctionpointer.h:
 
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qnativeinterface.h:
-
 /usr/include/c++/15/cstddef:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qglobal.h:
@@ -3992,6 +4147,12 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
 /usr/lib/gcc/x86_64-linux-gnu/15/include/stddef.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qhash.h:
+
+/usr/include/c++/15/valarray:
+
+/usr/include/asm-generic/errno.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevice.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qiterable.h:
 
@@ -4028,6 +4189,12 @@ ui/qt6_command_center/sentinel-studio-qt_autogen/mocs_compilation.cpp:
 /usr/include/c++/15/bits/stl_uninitialized.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs_impl.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/15/libgcc_s.so:
+
+/usr/include/x86_64-linux-gnu/bits/long-double.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkrequest.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qoverload.h:
 
@@ -4095,6 +4262,8 @@ ui/qt6_command_center/sentinel-studio-qt_autogen/mocs_compilation.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qstringtokenizer.h:
 
+/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qapplication.h:
+
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qsystemdetection.h:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qglobalstatic.h:
@@ -4141,26 +4310,26 @@ ui/qt6_command_center/sentinel-studio-qt_autogen/mocs_compilation.cpp:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/qversiontagging.h:
 
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkAccessManager:
+
+/usr/lib/x86_64-linux-gnu/libabsl_hashtablez_sampler.so:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkReply:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkreply.h:
+
+/usr/include/grpc/impl/codegen/propagation_bits.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslconfiguration.h:
+
+/usr/include/grpcpp/health_check_service_interface.h:
+
+/usr/include/c++/15/bits/mask_array.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslerror.h:
+
+/usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtcpsocket.h:
+
 /usr/include/c++/15/bits/align.h:
 
 /usr/include/x86_64-linux-gnu/sys/syscall.h:
-
-/usr/include/c++/15/bits/memory_resource.h:
-
-/usr/include/c++/15/bits/stl_function.h:
-
-/usr/include/x86_64-linux-gnu/sys/time.h:
-
-/usr/include/c++/15/bits/stl_iterator.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/15/include/stdarg.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlparserstatus.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/15/include/syslimits.h:
-
-/usr/include/c++/15/cassert:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qcalendar.h:
-
-/usr/include/x86_64-linux-gnu/qt6/QtCore/qcheckedint_impl.h:
