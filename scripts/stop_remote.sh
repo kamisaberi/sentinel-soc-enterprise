@@ -1,0 +1,1 @@
+ssh -t kami@10.50.0.20 "sudo systemctl stop sentinel-agentd sentinel-vm2-it-target; sudo pkill -TERM -f 'sentinel-' || true" && ssh -t kami@10.50.0.30 "sudo systemctl stop sentinel-agentd sentinel-vm3-ot-plant; sudo pkill -TERM -f 'sentinel-' || true" && ssh kali@10.50.0.40 "pkill -TERM -f 'sentinel_redteam|campaigns/' || true"
