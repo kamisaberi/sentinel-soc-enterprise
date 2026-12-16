@@ -537,6 +537,84 @@ sentinel_soc_common/fast:
 .PHONY : sentinel_soc_common/fast
 
 #=============================================================================
+# Target rules for targets named sentinel_xdp_bpf
+
+# Build rule for target.
+sentinel_xdp_bpf: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sentinel_xdp_bpf
+.PHONY : sentinel_xdp_bpf
+
+# fast build rule for target.
+sentinel_xdp_bpf/fast:
+	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_xdp_bpf.dir/build.make client/CMakeFiles/sentinel_xdp_bpf.dir/build
+.PHONY : sentinel_xdp_bpf/fast
+
+#=============================================================================
+# Target rules for targets named sentinel_agent_core
+
+# Build rule for target.
+sentinel_agent_core: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sentinel_agent_core
+.PHONY : sentinel_agent_core
+
+# fast build rule for target.
+sentinel_agent_core/fast:
+	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_agent_core.dir/build.make client/CMakeFiles/sentinel_agent_core.dir/build
+.PHONY : sentinel_agent_core/fast
+
+#=============================================================================
+# Target rules for targets named sentinel-agentd
+
+# Build rule for target.
+sentinel-agentd: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sentinel-agentd
+.PHONY : sentinel-agentd
+
+# fast build rule for target.
+sentinel-agentd/fast:
+	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel-agentd.dir/build.make client/CMakeFiles/sentinel-agentd.dir/build
+.PHONY : sentinel-agentd/fast
+
+#=============================================================================
+# Target rules for targets named sentinel-agent-ctl
+
+# Build rule for target.
+sentinel-agent-ctl: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sentinel-agent-ctl
+.PHONY : sentinel-agent-ctl
+
+# fast build rule for target.
+sentinel-agent-ctl/fast:
+	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel-agent-ctl.dir/build.make client/CMakeFiles/sentinel-agent-ctl.dir/build
+.PHONY : sentinel-agent-ctl/fast
+
+#=============================================================================
+# Target rules for targets named sentinel-vm2-it-target
+
+# Build rule for target.
+sentinel-vm2-it-target: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sentinel-vm2-it-target
+.PHONY : sentinel-vm2-it-target
+
+# fast build rule for target.
+sentinel-vm2-it-target/fast:
+	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel-vm2-it-target.dir/build.make client/CMakeFiles/sentinel-vm2-it-target.dir/build
+.PHONY : sentinel-vm2-it-target/fast
+
+#=============================================================================
+# Target rules for targets named sentinel-vm3-ot-plant
+
+# Build rule for target.
+sentinel-vm3-ot-plant: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 sentinel-vm3-ot-plant
+.PHONY : sentinel-vm3-ot-plant
+
+# fast build rule for target.
+sentinel-vm3-ot-plant/fast:
+	$(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel-vm3-ot-plant.dir/build.make client/CMakeFiles/sentinel-vm3-ot-plant.dir/build
+.PHONY : sentinel-vm3-ot-plant/fast
+
+#=============================================================================
 # Target rules for targets named test_crypto_mtls
 
 # Build rule for target.
@@ -587,6 +665,19 @@ test_openvino_session: cmake_check_build_system
 test_openvino_session/fast:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_openvino_session.dir/build.make tests/CMakeFiles/test_openvino_session.dir/build
 .PHONY : test_openvino_session/fast
+
+#=============================================================================
+# Target rules for targets named test_agent_guards_pipeline
+
+# Build rule for target.
+test_agent_guards_pipeline: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_agent_guards_pipeline
+.PHONY : test_agent_guards_pipeline
+
+# fast build rule for target.
+test_agent_guards_pipeline/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_agent_guards_pipeline.dir/build.make tests/CMakeFiles/test_agent_guards_pipeline.dir/build
+.PHONY : test_agent_guards_pipeline/fast
 
 generated_proto/automation.grpc.pb.o: generated_proto/automation.grpc.pb.cc.o
 .PHONY : generated_proto/automation.grpc.pb.o
@@ -1011,8 +1102,15 @@ help:
 	@echo "... NightlySubmit"
 	@echo "... NightlyTest"
 	@echo "... NightlyUpdate"
+	@echo "... sentinel_xdp_bpf"
+	@echo "... sentinel-agent-ctl"
+	@echo "... sentinel-agentd"
+	@echo "... sentinel-vm2-it-target"
+	@echo "... sentinel-vm3-ot-plant"
+	@echo "... sentinel_agent_core"
 	@echo "... sentinel_soc_common"
 	@echo "... sentinel_soc_proto"
+	@echo "... test_agent_guards_pipeline"
 	@echo "... test_criteria_ast"
 	@echo "... test_crypto_mtls"
 	@echo "... test_openvino_session"

@@ -1,0 +1,49 @@
+rules:
+  - id: "RULE-LOCAL-CBF-001"
+    name: "Autonomous CBF Boundary Violation Clamp"
+    enabled: true
+    priority: 100
+    cooldown_ms: 0
+    mitre_technique: "T0836"
+    condition:
+      metric: "cbf_margin"
+      op: "<="
+      value: 0.0
+    actions:
+      - type: "CBF_SAFE_CLAMP"
+      - type: "SURGICAL_QUARANTINE"
+      - type: "XDP_GLOBAL_BAN"
+        ttl_sec: "3600"
+
+  - id: "RULE-LOCAL-HONEYNET-002"
+    name: "Immediate XDP Ban on HoneyNet Decoy Lure"
+    enabled: true
+    priority: 95
+    cooldown_ms: 500
+    mitre_technique: "T1046"
+    condition:
+      metric: "honeynet_hit"
+      op: ">="
+      value: 1.0
+    actions:
+      - type: "XDP_GLOBAL_BAN"
+        ttl_sec: "1800"
+
+  - id: "RULE-LOCAL-AI-ANOMALY-003"
+    name: "OpenVINO High-Confidence Behavioral Containment"
+    enabled: true
+    priority: 85
+    cooldown_ms: 250
+    mitre_technique: "T1498"
+    condition:
+      all:
+        - metric: "anomaly_prob"
+          op: ">="
+          value: 0.85
+        - metric: "xai_top_pct"
+          op: ">="
+          value: 15.0
+    actions:
+      - type: "XDP_GLOBAL_BAN"
+        ttl_sec: "900"
+      - type: "SURGICAL_QUARANTINE"

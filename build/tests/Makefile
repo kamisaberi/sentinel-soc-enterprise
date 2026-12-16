@@ -202,6 +202,44 @@ test_openvino_session/fast:
 	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_openvino_session.dir/build.make tests/CMakeFiles/test_openvino_session.dir/build
 .PHONY : test_openvino_session/fast
 
+# Convenience name for target.
+tests/CMakeFiles/test_agent_guards_pipeline.dir/rule:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/CMakeFiles/test_agent_guards_pipeline.dir/rule
+.PHONY : tests/CMakeFiles/test_agent_guards_pipeline.dir/rule
+
+# Convenience name for target.
+test_agent_guards_pipeline: tests/CMakeFiles/test_agent_guards_pipeline.dir/rule
+.PHONY : test_agent_guards_pipeline
+
+# fast build rule for target.
+test_agent_guards_pipeline/fast:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_agent_guards_pipeline.dir/build.make tests/CMakeFiles/test_agent_guards_pipeline.dir/build
+.PHONY : test_agent_guards_pipeline/fast
+
+unit/test_agent_guards_pipeline.o: unit/test_agent_guards_pipeline.cpp.o
+.PHONY : unit/test_agent_guards_pipeline.o
+
+# target to build an object file
+unit/test_agent_guards_pipeline.cpp.o:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_agent_guards_pipeline.dir/build.make tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.cpp.o
+.PHONY : unit/test_agent_guards_pipeline.cpp.o
+
+unit/test_agent_guards_pipeline.i: unit/test_agent_guards_pipeline.cpp.i
+.PHONY : unit/test_agent_guards_pipeline.i
+
+# target to preprocess a source file
+unit/test_agent_guards_pipeline.cpp.i:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_agent_guards_pipeline.dir/build.make tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.cpp.i
+.PHONY : unit/test_agent_guards_pipeline.cpp.i
+
+unit/test_agent_guards_pipeline.s: unit/test_agent_guards_pipeline.cpp.s
+.PHONY : unit/test_agent_guards_pipeline.s
+
+# target to generate assembly for a file
+unit/test_agent_guards_pipeline.cpp.s:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_agent_guards_pipeline.dir/build.make tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.cpp.s
+.PHONY : unit/test_agent_guards_pipeline.cpp.s
+
 unit/test_criteria_ast.o: unit/test_criteria_ast.cpp.o
 .PHONY : unit/test_criteria_ast.o
 
@@ -309,10 +347,14 @@ help:
 	@echo "... package_source"
 	@echo "... rebuild_cache"
 	@echo "... test"
+	@echo "... test_agent_guards_pipeline"
 	@echo "... test_criteria_ast"
 	@echo "... test_crypto_mtls"
 	@echo "... test_openvino_session"
 	@echo "... test_slab_vault_tamper"
+	@echo "... unit/test_agent_guards_pipeline.o"
+	@echo "... unit/test_agent_guards_pipeline.i"
+	@echo "... unit/test_agent_guards_pipeline.s"
 	@echo "... unit/test_criteria_ast.o"
 	@echo "... unit/test_criteria_ast.i"
 	@echo "... unit/test_criteria_ast.s"

@@ -13,3 +13,10 @@ add_test(NAME test_criteria_ast COMMAND test_criteria_ast)
 add_executable(test_openvino_session unit/test_openvino_session.cpp)
 target_link_libraries(test_openvino_session PRIVATE sentinel_soc_common)
 add_test(NAME test_openvino_session COMMAND test_openvino_session)
+
+add_executable(test_agent_guards_pipeline unit/test_agent_guards_pipeline.cpp)
+target_link_libraries(test_agent_guards_pipeline PRIVATE sentinel_agent_core)
+set_target_properties(test_agent_guards_pipeline PROPERTIES
+    BUILD_RPATH "/usr/lib/x86_64-linux-gnu:/usr/local/lib:/home/kami/sentinel-matrix/shared/lib"
+)
+add_test(NAME test_agent_guards_pipeline COMMAND test_agent_guards_pipeline)
