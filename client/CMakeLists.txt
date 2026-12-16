@@ -48,7 +48,7 @@ add_executable(sentinel-agentd src/main.cpp)
 target_link_libraries(sentinel-agentd PRIVATE sentinel_agent_core)
 add_dependencies(sentinel-agentd sentinel_xdp_bpf)
 set_target_properties(sentinel-agentd PROPERTIES
-    BUILD_RPATH "/usr/lib/x86_64-linux-gnu:/usr/local/lib:/home/kami/sentinel-matrix/shared/lib"
+    BUILD_RPATH "${CMAKE_BINARY_DIR}/guard_libs"
     INSTALL_RPATH "/opt/sentinel-soc/lib:/usr/local/lib"
 )
 sentinel_apply_hardening(sentinel-agentd)
@@ -56,7 +56,7 @@ sentinel_apply_hardening(sentinel-agentd)
 add_executable(sentinel-agent-ctl cli/sentinel_agent_ctl.cpp)
 target_link_libraries(sentinel-agent-ctl PRIVATE sentinel_agent_core)
 set_target_properties(sentinel-agent-ctl PROPERTIES
-    BUILD_RPATH "/usr/lib/x86_64-linux-gnu:/usr/local/lib:/home/kami/sentinel-matrix/shared/lib"
+    BUILD_RPATH "${CMAKE_BINARY_DIR}/guard_libs"
 )
 sentinel_apply_hardening(sentinel-agent-ctl)
 
@@ -66,6 +66,6 @@ sentinel_apply_hardening(sentinel-vm2-it-target)
 add_executable(sentinel-vm3-ot-plant services_sim/vm3_ot_cps_plant_service.cpp)
 target_link_libraries(sentinel-vm3-ot-plant PRIVATE sentinel_agent_core)
 set_target_properties(sentinel-vm3-ot-plant PROPERTIES
-    BUILD_RPATH "/usr/lib/x86_64-linux-gnu:/usr/local/lib:/home/kami/sentinel-matrix/shared/lib"
+    BUILD_RPATH "${CMAKE_BINARY_DIR}/guard_libs"
 )
 sentinel_apply_hardening(sentinel-vm3-ot-plant)

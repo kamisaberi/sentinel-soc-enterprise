@@ -287,25 +287,25 @@ PKG_CONFIG_EXECUTABLE:FILEPATH=/usr/bin/pkg-config
 PROTOC_BIN:FILEPATH=/usr/bin/protoc
 
 //Path to a library.
+RAW_GUARD_CCSDS_GUARD:FILEPATH=/usr/local/lib/libccsds_guard.so
+
+//Path to a library.
+RAW_GUARD_ICS_GUARD:FILEPATH=/usr/local/lib/libics_guard.so
+
+//Path to a library.
+RAW_GUARD_MOTION_GUARD:FILEPATH=/usr/local/lib/libmotion_guard.so
+
+//Path to a library.
+RAW_GUARD_NET_GUARD:FILEPATH=/usr/local/lib/libnet_guard.so
+
+//Path to a library.
+RAW_GUARD_VISION_GUARD:FILEPATH=/usr/local/lib/libvision_guard.so
+
+//Path to a library.
 SENTINEL_LIB_BLACKBOX:FILEPATH=/usr/local/lib/libblackbox.so
 
 //Path to a library.
 SENTINEL_LIB_BPF:FILEPATH=/usr/lib/x86_64-linux-gnu/libbpf.so
-
-//Path to a library.
-SENTINEL_LIB_CCSDS_GUARD:FILEPATH=/home/kami/sentinel-matrix/shared/lib/libccsds_guard.so
-
-//Path to a library.
-SENTINEL_LIB_ICS_GUARD:FILEPATH=/home/kami/sentinel-matrix/shared/lib/libics_guard.so
-
-//Path to a library.
-SENTINEL_LIB_MOTION_GUARD:FILEPATH=/home/kami/sentinel-matrix/shared/lib/libmotion_guard.so
-
-//Path to a library.
-SENTINEL_LIB_NET_GUARD:FILEPATH=/home/kami/sentinel-matrix/shared/lib/libnet_guard.so
-
-//Path to a library.
-SENTINEL_LIB_VISION_GUARD:FILEPATH=/home/kami/sentinel-matrix/shared/lib/libvision_guard.so
 
 //Path to a library.
 SENTINEL_LIB_XDP:FILEPATH=/usr/lib/x86_64-linux-gnu/libxdp.so

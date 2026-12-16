@@ -17,6 +17,6 @@ add_test(NAME test_openvino_session COMMAND test_openvino_session)
 add_executable(test_agent_guards_pipeline unit/test_agent_guards_pipeline.cpp)
 target_link_libraries(test_agent_guards_pipeline PRIVATE sentinel_agent_core)
 set_target_properties(test_agent_guards_pipeline PROPERTIES
-    BUILD_RPATH "/usr/lib/x86_64-linux-gnu:/usr/local/lib:/home/kami/sentinel-matrix/shared/lib"
+    BUILD_RPATH "${CMAKE_BINARY_DIR}/guard_libs"
 )
 add_test(NAME test_agent_guards_pipeline COMMAND test_agent_guards_pipeline)

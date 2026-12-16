@@ -1,10 +1,10 @@
-Start testing: Dec 16 08:17 +0330
+Start testing: Dec 16 08:19 +0330
 ----------------------------------------------------------
 1/5 Testing: test_crypto_mtls
 1/5 Test: test_crypto_mtls
 Command: "/home/kami/sentinel-soc-enterprise/build/tests/test_crypto_mtls"
 Directory: /home/kami/sentinel-soc-enterprise/build/tests
-"test_crypto_mtls" start time: Dec 16 08:17 +0330
+"test_crypto_mtls" start time: Dec 16 08:19 +0330
 Output:
 ----------------------------------------------------------
 [PASS] test_crypto_mtls: Ed25519 signing & 1-byte tamper rejection verified.
@@ -12,7 +12,7 @@ Output:
 Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"test_crypto_mtls" end time: Dec 16 08:17 +0330
+"test_crypto_mtls" end time: Dec 16 08:19 +0330
 "test_crypto_mtls" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -20,7 +20,7 @@ Test Passed.
 2/5 Test: test_slab_vault_tamper
 Command: "/home/kami/sentinel-soc-enterprise/build/tests/test_slab_vault_tamper"
 Directory: /home/kami/sentinel-soc-enterprise/build/tests
-"test_slab_vault_tamper" start time: Dec 16 08:17 +0330
+"test_slab_vault_tamper" start time: Dec 16 08:19 +0330
 Output:
 ----------------------------------------------------------
 [PASS] test_slab_vault_tamper: 50-record SHA-256 chain & 1-byte tamper rejection verified.
@@ -28,7 +28,7 @@ Output:
 Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"test_slab_vault_tamper" end time: Dec 16 08:17 +0330
+"test_slab_vault_tamper" end time: Dec 16 08:19 +0330
 "test_slab_vault_tamper" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -36,7 +36,7 @@ Test Passed.
 3/5 Test: test_criteria_ast
 Command: "/home/kami/sentinel-soc-enterprise/build/tests/test_criteria_ast"
 Directory: /home/kami/sentinel-soc-enterprise/build/tests
-"test_criteria_ast" start time: Dec 16 08:17 +0330
+"test_criteria_ast" start time: Dec 16 08:19 +0330
 Output:
 ----------------------------------------------------------
 [PASS] test_criteria_ast: Declarative AST evaluation, priority ordering & cooldown gating verified.
@@ -44,7 +44,7 @@ Output:
 Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"test_criteria_ast" end time: Dec 16 08:17 +0330
+"test_criteria_ast" end time: Dec 16 08:19 +0330
 "test_criteria_ast" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -52,19 +52,19 @@ Test Passed.
 4/5 Test: test_openvino_session
 Command: "/home/kami/sentinel-soc-enterprise/build/tests/test_openvino_session"
 Directory: /home/kami/sentinel-soc-enterprise/build/tests
-"test_openvino_session" start time: Dec 16 08:17 +0330
+"test_openvino_session" start time: Dec 16 08:19 +0330
 Output:
 ----------------------------------------------------------
-[PASS] OpenVINO C++ [anomaly_bvae_ov/model.xml] artifact=/home/kami/sentinel-soc-enterprise/models/ir_registry/anomaly_bvae_ov/model.xml | mean=7.65 us | p99=20.34 us
-[PASS] OpenVINO C++ [neural_shapley_xai_ov/model.xml] artifact=/home/kami/sentinel-soc-enterprise/models/ir_registry/neural_shapley_xai_ov/model.xml | mean=7.30 us | p99=14.96 us
-[PASS] OpenVINO C++ [counterfactual_cbf_ov/model.xml] artifact=/home/kami/sentinel-soc-enterprise/models/ir_registry/counterfactual_cbf_ov/model.xml | mean=7.39 us | p99=10.60 us
-[PASS] OpenVINO C++ [trism_guardrail_ov/model.xml] artifact=/home/kami/sentinel-soc-enterprise/models/ir_registry/trism_guardrail_ov/model.xml | mean=7.58 us | p99=26.84 us
+[PASS] OpenVINO C++ [anomaly_bvae_ov/model.xml] artifact=/home/kami/sentinel-soc-enterprise/models/ir_registry/anomaly_bvae_ov/model.xml | mean=8.24 us | p99=10.26 us
+[PASS] OpenVINO C++ [neural_shapley_xai_ov/model.xml] artifact=/home/kami/sentinel-soc-enterprise/models/ir_registry/neural_shapley_xai_ov/model.xml | mean=10.70 us | p99=22.71 us
+[PASS] OpenVINO C++ [counterfactual_cbf_ov/model.xml] artifact=/home/kami/sentinel-soc-enterprise/models/ir_registry/counterfactual_cbf_ov/model.xml | mean=7.35 us | p99=7.76 us
+[PASS] OpenVINO C++ [trism_guardrail_ov/model.xml] artifact=/home/kami/sentinel-soc-enterprise/models/ir_registry/trism_guardrail_ov/model.xml | mean=7.18 us | p99=7.73 us
 [PASS] test_openvino_session: All 4 models + concurrent atomic hot-swap verified.
 <end of output>
 Test time =   0.13 sec
 ----------------------------------------------------------
 Test Passed.
-"test_openvino_session" end time: Dec 16 08:17 +0330
+"test_openvino_session" end time: Dec 16 08:19 +0330
 "test_openvino_session" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -72,21 +72,20 @@ Test Passed.
 5/5 Test: test_agent_guards_pipeline
 Command: "/home/kami/sentinel-soc-enterprise/build/tests/test_agent_guards_pipeline"
 Directory: /home/kami/sentinel-soc-enterprise/build/tests
-"test_agent_guards_pipeline" start time: Dec 16 08:17 +0330
+"test_agent_guards_pipeline" start time: Dec 16 08:19 +0330
 Output:
 ----------------------------------------------------------
-terminate called after throwing an instance of 'ov::Exception'
-  what():  Exception from src/inference/src/cpp/core.cpp:92:
-Exception from src/inference/src/model_reader.cpp:154:
-Unable to read the model: /home/kami/sentinel-soc-enterprise/models/ir_registry/anomaly_bvae_ov/model.onnx Please check that model format: onnx is supported and the model is correct. Available frontends: 
-
-
+[PASS] eBPF CO-RE ELF verified: "/home/kami/sentinel-soc-enterprise/build/client/sentinel_xdp_guard.bpf.o" (13944 bytes)
+[PASS] 5-Guard Hub Invoked | modbus=0.571 us | iec104=0.041 us | ccsds=0.908 us | gtpu=0.539 us | ethercat=0.652 us | rtsp=0.747 us
+[PASS] Nagumo CBF Gate | safe_h=0.400 | breach_h=-0.046 (THERMAL_LIMIT_120C) | lat=0.068 us
+[PASS] OpenVINO AI+XAI+CF-CBF (480.703 us) -> Criteria -> Sync SOAR (3 actions) -> .slab Verified
+[PASS] Authentic Live W^X SIGKILL Verified | child_pid=424799 | region=7f1bafec0000-7f1bb0000000 | lat=113.481 us | 0.0% exploit survival
 <end of output>
-Test time =   1.09 sec
+Test time =   0.09 sec
 ----------------------------------------------------------
-Test Failed.
-"test_agent_guards_pipeline" end time: Dec 16 08:17 +0330
-"test_agent_guards_pipeline" time elapsed: 00:00:01
+Test Passed.
+"test_agent_guards_pipeline" end time: Dec 16 08:19 +0330
+"test_agent_guards_pipeline" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 16 08:17 +0330
+End testing: Dec 16 08:19 +0330
