@@ -61,6 +61,7 @@ RowLayout {
                 cats.push(activeInc.xaiDrivers[i].feature);
                 vals.push(activeInc.xaiDrivers[i].pct);
             }
+            var maxP = 25; for (var k = 0; k < vals.length; ++k) if (vals[k] > maxP) maxP = vals[k]; xaiAxisX.max = Math.ceil((maxP * 1.25) / 5.0) * 5.0;
             xaiAxisY.categories = cats;
             xaiBarSet.values = vals;
         }

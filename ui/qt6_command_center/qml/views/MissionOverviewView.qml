@@ -11,6 +11,8 @@ ColumnLayout {
     // Row 1: 4 Executive Telemetry KPI Cards
     RowLayout {
         Layout.fillWidth: true
+        Layout.minimumHeight: 86
+        Layout.maximumHeight: 90
         spacing: 12
         Repeater {
             model: [
@@ -20,9 +22,9 @@ ColumnLayout {
                 { title: "TRISM AI SAFETY SHIELD", val: studioBackend.trismBlocked + " Blocked", sub: "UPAR " + studioBackend.trismUparPct.toFixed(2) + "% | .slab " + (studioBackend.slabIntact ? "INTACT" : "ALERT"), col: "#a78bfa", border: "#32255c" }
             ]
             delegate: GlassCard {
-                Layout.fillWidth: true; height: 86; accentBorder: modelData.border
+                Layout.fillWidth: true; Layout.fillHeight: true; accentBorder: modelData.border
                 ColumnLayout {
-                    anchors.fill: parent; anchors.margins: 12; spacing: 3
+                    anchors.fill: parent; anchors.margins: 12; spacing: 2
                     Text { text: modelData.title; color: "#64748b"; font.pixelSize: 10; font.bold: true; font.letterSpacing: 0.8 }
                     Text { text: modelData.val; color: modelData.col; font.family: "Monospace"; font.pixelSize: 21; font.bold: true }
                     Text { text: modelData.sub; color: "#94a3b8"; font.pixelSize: 11 }
@@ -31,15 +33,17 @@ ColumnLayout {
         }
     }
 
-    // Row 2: Interactive 4-VM Topology Graph + Live QtCharts Defense Breakdown Donut
+    // Row 2: Strictly Bounded Height (250-270px) so Row 3 Live QtCharts Oscilloscope NEVER gets crushed
     RowLayout {
         Layout.fillWidth: true
-        Layout.preferredHeight: 235
+        Layout.minimumHeight: 250
+        Layout.preferredHeight: 265
+        Layout.maximumHeight: 280
         spacing: 12
 
-        // Interactive Cyber-Physical 4-VM Topology Map
+        // Interactive Cyber-Physical 4-VM Topology Map (Pixel-Bound Connectors)
         GlassCard {
-            Layout.fillWidth: true; Layout.fillHeight: true
+            Layout.fillWidth: true; Layout.fillHeight: true; clip: true
             ColumnLayout {
                 anchors.fill: parent; anchors.margins: 12; spacing: 6
                 RowLayout {
@@ -50,77 +54,98 @@ ColumnLayout {
                 }
 
                 Item {
-                    Layout.fillWidth: true; Layout.fillHeight: true
+                    id: topoCanvas
+                    Layout.fillWidth: true; Layout.fillHeight: true; clip: true
 
                     Shape {
                         anchors.fill: parent
+                        // VM-4 Kali -> VM-2 Canary (Red dashed attack link)
                         ShapePath {
                             strokeColor: "#f43f5e"; strokeWidth: 2; strokeStyle: ShapePath.DashLine
-                            startX: parent.width * 0.14; startY: parent.height * 0.50
-                            PathLine { x: parent.width * 0.44; y: parent.height * 0.25 }
+                            startX: kaliBox.x + kaliBox.width; startY: kaliBox.y + kaliBox.height * 0.40
+                            PathLine { x: vm2Box.x; y: vm2Box.y + vm2Box.height * 0.50 }
                         }
+                        // VM-4 Kali -> VM-3 OT/CPS (Red dashed attack link)
                         ShapePath {
                             strokeColor: "#f43f5e"; strokeWidth: 2; strokeStyle: ShapePath.DashLine
-                            startX: parent.width * 0.14; startY: parent.height * 0.50
-                            PathLine { x: parent.width * 0.44; y: parent.height * 0.75 }
+                            startX: kaliBox.x + kaliBox.width; startY: kaliBox.y + kaliBox.height * 0.60
+                            PathLine { x: vm3Box.x; y: vm3Box.y + vm3Box.height * 0.50 }
                         }
+                        // VM-2 Canary -> VM-1 Manager (Emerald mTLS + gRPC)
                         ShapePath {
                             strokeColor: "#10b981"; strokeWidth: 2.5
-                            startX: parent.width * 0.58; startY: parent.height * 0.25
-                            PathLine { x: parent.width * 0.84; y: parent.height * 0.50 }
+                            startX: vm2Box.x + vm2Box.width; startY: vm2Box.y + vm2Box.height * 0.50
+                            PathLine { x: mgrBox.x; y: mgrBox.y + mgrBox.height * 0.35 }
                         }
+                        // VM-3 OT/CPS -> VM-1 Manager (Cyan mTLS + gRPC)
                         ShapePath {
                             strokeColor: "#38bdf8"; strokeWidth: 2.5
-                            startX: parent.width * 0.58; startY: parent.height * 0.75
-                            PathLine { x: parent.width * 0.84; y: parent.height * 0.50 }
+                            startX: vm3Box.x + vm3Box.width; startY: vm3Box.y + vm3Box.height * 0.50
+                            PathLine { x: mgrBox.x; y: mgrBox.y + mgrBox.height * 0.65 }
                         }
                     }
 
-                    // VM-4 Kali Node
+                    // VM-4 Kali Adversary (Left)
                     Rectangle {
-                        x: parent.width * 0.02; y: parent.height * 0.30; width: 170; height: 76; radius: 8
+                        id: kaliBox
+                        x: Math.max(8, topoCanvas.width * 0.02)
+                        y: (topoCanvas.height - height) * 0.5
+                        width: Math.min(185, topoCanvas.width * 0.24)
+                        height: 76; radius: 8
                         color: "#240a14"; border.color: "#f43f5e"; border.width: 1
                         ColumnLayout {
-                            anchors.fill: parent; anchors.margins: 8; spacing: 2
+                            anchors.fill: parent; anchors.margins: 9; spacing: 2
                             Text { text: "VM-4 // KALI RED-TEAM"; color: "#fda4af"; font.pixelSize: 10; font.bold: true }
                             Text { text: "10.50.0.40"; color: "#f8fafc"; font.family: "Monospace"; font.bold: true; font.pixelSize: 12 }
-                            Text { text: "Adversary Campaign Host"; color: "#94a3b8"; font.pixelSize: 10 }
+                            Text { text: "Adversary Attack Host"; color: "#94a3b8"; font.pixelSize: 10 }
                         }
                     }
 
-                    // VM-2 Client #1 (Canary)
+                    // VM-2 Client #1 Canary (Center-Top)
                     Rectangle {
-                        x: parent.width * 0.36; y: parent.height * 0.05; width: 220; height: 76; radius: 8
+                        id: vm2Box
+                        x: (topoCanvas.width - width) * 0.50
+                        y: Math.max(6, topoCanvas.height * 0.06)
+                        width: Math.min(235, topoCanvas.width * 0.30)
+                        height: 76; radius: 8
                         color: "#0b1a2e"; border.color: "#38bdf8"; border.width: 1
                         ColumnLayout {
-                            anchors.fill: parent; anchors.margins: 8; spacing: 2
+                            anchors.fill: parent; anchors.margins: 9; spacing: 2
                             Text { text: "VM-2 // IT KERNEL (CANARY)"; color: "#7dd3fc"; font.pixelSize: 10; font.bold: true }
-                            Text { text: "10.50.0.20  |  eBPF + W^X"; color: "#f8fafc"; font.family: "Monospace"; font.bold: true; font.pixelSize: 11 }
+                            Text { text: "10.50.0.20 | eBPF + W^X"; color: "#f8fafc"; font.family: "Monospace"; font.bold: true; font.pixelSize: 11 }
                             Text { text: "W^X Kills: " + studioBackend.totalWxKills + " | XDP: " + studioBackend.totalXdpDrops; color: "#10b981"; font.family: "Monospace"; font.pixelSize: 10 }
                         }
                     }
 
-                    // VM-3 Client #2 (OT/CPS)
+                    // VM-3 Client #2 OT/CPS (Center-Bottom)
                     Rectangle {
-                        x: parent.width * 0.36; y: parent.height * 0.56; width: 220; height: 76; radius: 8
+                        id: vm3Box
+                        x: (topoCanvas.width - width) * 0.50
+                        y: Math.min(topoCanvas.height - height - 6, topoCanvas.height * 0.56)
+                        width: Math.min(235, topoCanvas.width * 0.30)
+                        height: 76; radius: 8
                         color: "#0b1a2e"; border.color: "#a78bfa"; border.width: 1
                         ColumnLayout {
-                            anchors.fill: parent; anchors.margins: 8; spacing: 2
+                            anchors.fill: parent; anchors.margins: 9; spacing: 2
                             Text { text: "VM-3 // OT/CPS GATEWAY"; color: "#c4b5fd"; font.pixelSize: 10; font.bold: true }
-                            Text { text: "10.50.0.30  |  5 Guards + CBF"; color: "#f8fafc"; font.family: "Monospace"; font.bold: true; font.pixelSize: 11 }
+                            Text { text: "10.50.0.30 | 5 Guards + CBF"; color: "#f8fafc"; font.family: "Monospace"; font.bold: true; font.pixelSize: 11 }
                             Text { text: "CBF Blocks: " + studioBackend.totalCbfBlocks + " | HoneyNet: " + studioBackend.totalHoneynetLures; color: "#f59e0b"; font.family: "Monospace"; font.pixelSize: 10 }
                         }
                     }
 
-                    // VM-1 Manager Node
+                    // VM-1 Manager (Right)
                     Rectangle {
-                        x: parent.width * 0.75; y: parent.height * 0.30; width: 190; height: 76; radius: 8
+                        id: mgrBox
+                        x: topoCanvas.width - width - Math.max(8, topoCanvas.width * 0.02)
+                        y: (topoCanvas.height - height) * 0.5
+                        width: Math.min(205, topoCanvas.width * 0.26)
+                        height: 76; radius: 8
                         color: "#07241c"; border.color: "#10b981"; border.width: 1
                         ColumnLayout {
-                            anchors.fill: parent; anchors.margins: 8; spacing: 2
+                            anchors.fill: parent; anchors.margins: 9; spacing: 2
                             Text { text: "VM-1 // SOVEREIGN MANAGER"; color: "#6ee7b7"; font.pixelSize: 10; font.bold: true }
                             Text { text: "10.50.0.10 (:50051/:8443)"; color: "#f8fafc"; font.family: "Monospace"; font.bold: true; font.pixelSize: 11 }
-                            Text { text: "Active Seats: " + studioBackend.activeSeats + " | .slab: " + studioBackend.slabRecords; color: "#94a3b8"; font.family: "Monospace"; font.pixelSize: 10 }
+                            Text { text: "Seats: " + studioBackend.activeSeats + " | .slab: " + studioBackend.slabRecords; color: "#94a3b8"; font.family: "Monospace"; font.pixelSize: 10 }
                         }
                     }
                 }
@@ -129,88 +154,75 @@ ColumnLayout {
 
         // Real QtCharts Donut Chart: Enforcement Action Mix
         GlassCard {
-            Layout.preferredWidth: 360; Layout.fillHeight: true
+            Layout.preferredWidth: 370; Layout.fillHeight: true; clip: true
             ChartView {
                 id: donutChart
                 anchors.fill: parent
+                margins.top: 6; margins.bottom: 6; margins.left: 6; margins.right: 6
                 title: "Sovereign Enforcement Telemetry"
-                titleColor: "#cbd5e1"
-                titleFont.pixelSize: 12
-                titleFont.bold: true
+                titleColor: "#cbd5e1"; titleFont.pixelSize: 12; titleFont.bold: true
                 backgroundColor: "transparent"
                 legend.alignment: Qt.AlignRight
-                legend.labelColor: "#cbd5e1"
-                legend.font.pixelSize: 10
+                legend.labelColor: "#cbd5e1"; legend.font.pixelSize: 11
                 antialiasing: true
 
                 PieSeries {
-                    id: defensePie
-                    holeSize: 0.52
-                    PieSlice { label: "TRiSM"; value: Math.max(1, studioBackend.trismBlocked); color: "#a78bfa" }
-                    PieSlice { label: "W^X SIGKILL"; value: Math.max(1, studioBackend.totalWxKills); color: "#f43f5e" }
-                    PieSlice { label: "OT/CBF"; value: Math.max(1, studioBackend.totalCbfBlocks); color: "#f59e0b" }
-                    PieSlice { label: "HoneyNet"; value: Math.max(1, studioBackend.totalHoneynetLures); color: "#38bdf8" }
-                    PieSlice { label: "XDP Drop"; value: Math.max(1, studioBackend.totalXdpDrops); color: "#10b981" }
+                    holeSize: 0.54
+                    PieSlice { label: "TRiSM (" + studioBackend.trismBlocked + ")"; value: Math.max(0.1, studioBackend.trismBlocked); color: "#a78bfa" }
+                    PieSlice { label: "W^X (" + studioBackend.totalWxKills + ")"; value: Math.max(0.1, studioBackend.totalWxKills); color: "#f43f5e" }
+                    PieSlice { label: "OT/CBF (" + studioBackend.totalCbfBlocks + ")"; value: Math.max(0.1, studioBackend.totalCbfBlocks); color: "#f59e0b" }
+                    PieSlice { label: "HoneyNet (" + studioBackend.totalHoneynetLures + ")"; value: Math.max(0.1, studioBackend.totalHoneynetLures); color: "#38bdf8" }
+                    PieSlice { label: "XDP (" + studioBackend.totalXdpDrops + ")"; value: Math.max(0.1, studioBackend.totalXdpDrops); color: "#10b981" }
                 }
             }
         }
     }
 
-    // Row 3: Real QtCharts Live Streaming Spline / Area Chart
+    // Row 3: Real QtCharts Live Streaming Spline / Area Chart (Guaranteed Prominent Height)
     GlassCard {
         Layout.fillWidth: true
+        Layout.minimumHeight: 260
         Layout.fillHeight: true
+        clip: true
 
         ChartView {
             id: liveChart
             anchors.fill: parent
+            margins.top: 8; margins.bottom: 8; margins.left: 8; margins.right: 12
             title: "Real-Time OpenVINO Inference Latency (us) & Nagumo CBF Margin (%)"
-            titleColor: "#cbd5e1"
-            titleFont.pixelSize: 12
-            titleFont.bold: true
+            titleColor: "#cbd5e1"; titleFont.pixelSize: 12; titleFont.bold: true
             backgroundColor: "transparent"
             legend.alignment: Qt.AlignTop
-            legend.labelColor: "#cbd5e1"
+            legend.labelColor: "#cbd5e1"; legend.font.pixelSize: 11
             antialiasing: true
 
             ValueAxis {
                 id: axisX
-                min: 0; max: 60
-                tickCount: 7
-                gridLineColor: "#16223a"
-                labelsColor: "#64748b"
-                labelsFont.family: "Monospace"
-                labelsFont.pixelSize: 10
+                min: 0; max: 60; tickCount: 7
+                gridLineColor: "#16223a"; labelsColor: "#64748b"
+                labelsFont.family: "Monospace"; labelsFont.pixelSize: 10
                 titleText: "<font color='#64748b'>Sample Tick</font>"
             }
 
             ValueAxis {
                 id: axisY
-                min: 0; max: studioBackend.maxLatencyAxis
-                tickCount: 5
-                gridLineColor: "#16223a"
-                labelsColor: "#38bdf8"
-                labelsFont.family: "Monospace"
-                labelsFont.pixelSize: 10
+                min: 0; max: studioBackend.maxLatencyAxis; tickCount: 5
+                gridLineColor: "#16223a"; labelsColor: "#38bdf8"
+                labelsFont.family: "Monospace"; labelsFont.pixelSize: 10
             }
 
             AreaSeries {
                 name: "OpenVINO Inference (us)"
-                axisX: axisX
-                axisY: axisY
-                color: "#2238bdf8"
-                borderColor: "#38bdf8"
-                borderWidth: 2.2
+                axisX: axisX; axisY: axisY
+                color: "#2a38bdf8"; borderColor: "#38bdf8"; borderWidth: 2.2
                 upperSeries: LineSeries { id: ovLatencySeries }
             }
 
             SplineSeries {
                 id: cbfSeries
                 name: "CBF Safety Margin h(x) (%)"
-                axisX: axisX
-                axisY: axisY
-                color: "#10b981"
-                width: 2.2
+                axisX: axisX; axisY: axisY
+                color: "#10b981"; width: 2.2
             }
 
             Connections {

@@ -40,13 +40,13 @@ ApplicationWindow {
             Action { text: "Refresh Enrolled Seats"; onTriggered: studioBackend.pollManagerNow() }
         }
         Menu {
-            title: "Defense && XAI"
+            title: "Defense & XAI"
             Action { text: "Kill-Chain && Shapley XAI (Ctrl+2)"; onTriggered: root.activeTab = 1 }
             Action { text: ".slab Cryptographic Vault (Ctrl+5)"; onTriggered: root.activeTab = 4 }
             Action { text: "Regulatory Compliance Center (Ctrl+6)"; onTriggered: root.activeTab = 5 }
         }
         Menu {
-            title: "Forge && AI"
+            title: "Forge & AI"
             Action { text: "xinfer-forge && Canary OTA Studio (Ctrl+3)"; onTriggered: root.activeTab = 2 }
             Action { text: "Launch Demo Fine-Tune (25 Epochs)"; onTriggered: { root.activeTab = 2; studioBackend.launchForgeFinetune("accelerated_demo", 25); } }
             Action { text: "Launch Endurance Fine-Tune (500 Epochs)"; onTriggered: { root.activeTab = 2; studioBackend.launchForgeFinetune("endurance_long", 500); } }
