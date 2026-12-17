@@ -1,5 +1,4 @@
 .venv
 packaging
 build
-
 !packaging/appliance/sentinel-enterprise-bootstrap.sh
