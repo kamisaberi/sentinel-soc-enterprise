@@ -655,6 +655,8 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
  /home/kami/sentinel-soc-enterprise/build/generated_proto/fleet.grpc.pb.h \
  /home/kami/sentinel-soc-enterprise/build/generated_proto/fleet.pb.h \
  /home/kami/sentinel-soc-enterprise/build/generated_proto/common.pb.h \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QEventLoop \
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qeventloop.h \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QFile \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qfile.h \
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qfiledevice.h \

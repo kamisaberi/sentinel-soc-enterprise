@@ -57,6 +57,11 @@ template <> constexpr inline auto sentinel_studio::StudioBackend::qt_create_meta
         "epochs",
         "exportForensicDossier",
         "fileUrl",
+        "savePolicyYaml",
+        "yamlText",
+        "loginOperator",
+        "user",
+        "pass",
         "managerAddr",
         "connected",
         "activeSeats",
@@ -67,6 +72,7 @@ template <> constexpr inline auto sentinel_studio::StudioBackend::qt_create_meta
         "slabHead",
         "activeModelVersion",
         "statusBanner",
+        "activeRoleLabel",
         "snapshotJson"
     };
 
@@ -97,30 +103,40 @@ template <> constexpr inline auto sentinel_studio::StudioBackend::qt_create_meta
         QtMocHelpers::MethodData<QString(const QString &)>(16, 2, QMC::AccessPublic, QMetaType::QString, {{
             { QMetaType::QString, 17 },
         }}),
+        // Method 'savePolicyYaml'
+        QtMocHelpers::MethodData<QString(const QString &)>(18, 2, QMC::AccessPublic, QMetaType::QString, {{
+            { QMetaType::QString, 19 },
+        }}),
+        // Method 'loginOperator'
+        QtMocHelpers::MethodData<QString(const QString &, const QString &)>(20, 2, QMC::AccessPublic, QMetaType::QString, {{
+            { QMetaType::QString, 21 }, { QMetaType::QString, 22 },
+        }}),
     };
     QtMocHelpers::UintData qt_properties {
         // property 'managerAddr'
-        QtMocHelpers::PropertyData<QString>(18, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 0),
+        QtMocHelpers::PropertyData<QString>(23, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 0),
         // property 'connected'
-        QtMocHelpers::PropertyData<bool>(19, QMetaType::Bool, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<bool>(24, QMetaType::Bool, QMC::DefaultPropertyFlags, 1),
         // property 'activeSeats'
-        QtMocHelpers::PropertyData<int>(20, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<int>(25, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
         // property 'totalIncidents'
-        QtMocHelpers::PropertyData<int>(21, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<int>(26, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
         // property 'trismBlocked'
-        QtMocHelpers::PropertyData<int>(22, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<int>(27, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
         // property 'trismUparPct'
-        QtMocHelpers::PropertyData<double>(23, QMetaType::Double, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<double>(28, QMetaType::Double, QMC::DefaultPropertyFlags, 1),
         // property 'slabRecords'
-        QtMocHelpers::PropertyData<int>(24, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<int>(29, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
         // property 'slabHead'
-        QtMocHelpers::PropertyData<QString>(25, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<QString>(30, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
         // property 'activeModelVersion'
-        QtMocHelpers::PropertyData<QString>(26, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<QString>(31, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
         // property 'statusBanner'
-        QtMocHelpers::PropertyData<QString>(27, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<QString>(32, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
+        // property 'activeRoleLabel'
+        QtMocHelpers::PropertyData<QString>(33, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
         // property 'snapshotJson'
-        QtMocHelpers::PropertyData<QString>(28, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<QString>(34, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
     };
     QtMocHelpers::UintData qt_enums {
     };
@@ -152,6 +168,10 @@ void sentinel_studio::StudioBackend::qt_static_metacall(QObject *_o, QMetaObject
         case 7: _t->launchForgeFinetune((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[2]))); break;
         case 8: { QString _r = _t->exportForensicDossier((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
             if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
+        case 9: { QString _r = _t->savePolicyYaml((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
+            if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
+        case 10: { QString _r = _t->loginOperator((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])));
+            if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
         default: ;
         }
     }
@@ -176,7 +196,8 @@ void sentinel_studio::StudioBackend::qt_static_metacall(QObject *_o, QMetaObject
         case 7: *reinterpret_cast<QString*>(_v) = _t->slabHead(); break;
         case 8: *reinterpret_cast<QString*>(_v) = _t->activeModelVersion(); break;
         case 9: *reinterpret_cast<QString*>(_v) = _t->statusBanner(); break;
-        case 10: *reinterpret_cast<QString*>(_v) = _t->snapshotJson(); break;
+        case 10: *reinterpret_cast<QString*>(_v) = _t->activeRoleLabel(); break;
+        case 11: *reinterpret_cast<QString*>(_v) = _t->snapshotJson(); break;
         default: break;
         }
     }
@@ -208,20 +229,20 @@ int sentinel_studio::StudioBackend::qt_metacall(QMetaObject::Call _c, int _id, v
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 9)
+        if (_id < 11)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 9;
+        _id -= 11;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 9)
+        if (_id < 11)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 9;
+        _id -= 11;
     }
     if (_c == QMetaObject::ReadProperty || _c == QMetaObject::WriteProperty
             || _c == QMetaObject::ResetProperty || _c == QMetaObject::BindableProperty
             || _c == QMetaObject::RegisterPropertyMetaType) {
         qt_static_metacall(this, _c, _id, _a);
-        _id -= 11;
+        _id -= 12;
     }
     return _id;
 }

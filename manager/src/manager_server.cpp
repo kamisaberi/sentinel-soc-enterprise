@@ -15,10 +15,7 @@
 #include <unistd.h>
 
 #include <openssl/err.h>
-#include <openssl/evp.h>
-#include <openssl/pem.h>
 #include <openssl/ssl.h>
-#include <openssl/x509.h>
 
 #include <nlohmann/json.hpp>
 #include <yaml-cpp/yaml.h>
@@ -40,26 +37,25 @@ uint64_t now_ns_sys() {
         std::chrono::system_clock::now().time_since_epoch()).count());
 }
 
-SSL_CTX* create_self_signed_tls_ctx() {
+SSL_CTX* create_tls_ctx_from_pki(const FleetPkiAuthority& pki) {
     SSL_CTX* ctx = SSL_CTX_new(TLS_server_method());
     if (!ctx) return nullptr;
     SSL_CTX_set_min_proto_version(ctx, TLS1_2_VERSION);
 
-    EVP_PKEY* pkey = EVP_RSA_gen(2048);
-    X509* x509 = X509_new();
-    ASN1_INTEGER_set(X509_get_serialNumber(x509), 1);
-    X509_gmtime_adj(X509_get_notBefore(x509), 0);
-    X509_gmtime_adj(X509_get_notAfter(x509), 31536000L);
-    X509_set_pubkey(x509, pkey);
-    X509_NAME* name = X509_get_subject_name(x509);
-    X509_NAME_add_entry_by_txt(name, "CN", MBSTRING_ASC, reinterpret_cast<const unsigned char*>("sentinel-manager.local"), -1, -1, 0);
-    X509_set_issuer_name(x509, name);
-    X509_sign(x509, pkey, EVP_sha256());
-
-    SSL_CTX_use_certificate(ctx, x509);
-    SSL_CTX_use_PrivateKey(ctx, pkey);
-    X509_free(x509);
-    EVP_PKEY_free(pkey);
+    const std::string cert_pem = pki.server_cert_pem();
+    const std::string key_pem = pki.server_key_pem();
+    BIO* cbio = BIO_new_mem_buf(cert_pem.data(), static_cast<int>(cert_pem.size()));
+    BIO* kbio = BIO_new_mem_buf(key_pem.data(), static_cast<int>(key_pem.size()));
+    X509* x509 = PEM_read_bio_X509(cbio, nullptr, nullptr, nullptr);
+    EVP_PKEY* pkey = PEM_read_bio_PrivateKey(kbio, nullptr, nullptr, nullptr);
+    if (x509 && pkey) {
+        SSL_CTX_use_certificate(ctx, x509);
+        SSL_CTX_use_PrivateKey(ctx, pkey);
+    }
+    if (x509) X509_free(x509);
+    if (pkey) EVP_PKEY_free(pkey);
+    BIO_free(cbio);
+    BIO_free(kbio);
     return ctx;
 }
 
@@ -70,7 +66,6 @@ void append_u64_le(std::string& out, uint64_t v) {
     for (int i = 0; i < 8; ++i) out.push_back(static_cast<char>((v >> (8 * i)) & 0xFF));
 }
 
-// Packs model.xml, model.bin, and fallback model.onnx into a deterministic self-contained binary envelope
 std::string pack_openvino_bundle(const std::filesystem::path& dir) {
     std::string blob = "OVB1";
     const std::vector<std::pair<std::string, std::string>> files = {
@@ -113,7 +108,10 @@ struct ManagerServer::GrpcServicesBundle {
             resp->set_heartbeat_interval_seconds(1);
             resp->set_assigned_cohort(req->canary_cohort().empty() ? "production" : req->canary_cohort());
             if (ok) {
-                s_.vault().append("sentinel-manager", "NODE_ENROLLED",
+                auto issued = s_.pki().issue_client_certificate(nid);
+                resp->set_issued_client_cert_pem(issued.cert_pem);
+                resp->set_ca_cert_pem(issued.ca_cert_pem);
+                s_.vault().append("sentinel-manager", "NODE_ENROLLED_PKI",
                                   nlohmann::json({{"node_id", nid}, {"cohort", resp->assigned_cohort()}}).dump());
             }
             return grpc::Status::OK;
@@ -175,6 +173,13 @@ struct ManagerServer::GrpcServicesBundle {
                                                   {"confidence", ind.confidence()},
                                                   {"mitre", ind.mitre_technique_id()},
                                                   {"xai_top", xai_arr}}).dump());
+                if (!ind.soar_action_taken().empty()) {
+                    s_.record_soar_receipt(SoarReceiptRecord{
+                        "", "RULE-COLLECTIVE-IMMUNITY", ind.origin_node_id(),
+                        ind.soar_action_taken(), ind.attacker_ip(), true,
+                        ind.mitigation_latency_us(), ind.timestamp_ns()
+                    });
+                }
                 if (ind.confidence() >= 0.70f && !ind.attacker_ip().empty()) {
                     {
                         std::lock_guard<std::mutex> lock(ban_mu_);
@@ -188,7 +193,6 @@ struct ManagerServer::GrpcServicesBundle {
                     rule.set_reason("Collective Immunity automated ban");
                     stream->Write(rule);
                 }
-                // Fan out all active collective bans to connecting nodes
                 std::vector<std::string> bans;
                 {
                     std::lock_guard<std::mutex> lock(ban_mu_);
@@ -275,6 +279,31 @@ struct ManagerServer::GrpcServicesBundle {
         ManagerServer& s_;
     };
 
+    class AutomationImpl final : public sentinel::nexus::AutomationService::Service {
+    public:
+        explicit AutomationImpl(ManagerServer& s) : s_(s) {}
+        grpc::Status GetPolicyBundle(grpc::ServerContext*, const sentinel::nexus::PolicyRequest*,
+                                     sentinel::nexus::PolicyBundle* resp) override {
+            const std::string yaml = s_.current_policy_yaml();
+            resp->set_version_id("active");
+            resp->set_yaml_content(yaml);
+            resp->set_sha256(soc_common::CryptoUtils::sha256_hex(yaml.data(), yaml.size()));
+            resp->set_updated_ns(now_ns_sys());
+            return grpc::Status::OK;
+        }
+        grpc::Status UpsertPolicyBundle(grpc::ServerContext*, const sentinel::nexus::PolicyBundle* req,
+                                        sentinel::nexus::ResponseStatus* resp) override {
+            std::string err;
+            const bool ok = s_.upsert_policy_yaml(req->yaml_content(), req->author().empty() ? "grpc" : req->author(), err);
+            resp->set_success(ok);
+            resp->set_message(ok ? "Policy AST compiled & hot-reloaded" : err);
+            resp->set_code(ok ? 200 : 400);
+            return grpc::Status::OK;
+        }
+    private:
+        ManagerServer& s_;
+    };
+
     class CopilotImpl final : public sentinel::nexus::CopilotTrismService::Service {
     public:
         explicit CopilotImpl(ManagerServer& s) : s_(s) {}
@@ -337,11 +366,12 @@ struct ManagerServer::GrpcServicesBundle {
     FleetImpl fleet_svc;
     IntelImpl intel_svc;
     OtaImpl ota_svc;
+    AutomationImpl auto_svc;
     CopilotImpl copilot_svc;
     TelemetryImpl telemetry_svc;
 
     explicit GrpcServicesBundle(ManagerServer& s)
-        : fleet_svc(s), intel_svc(s), ota_svc(s), copilot_svc(s), telemetry_svc(s) {}
+        : fleet_svc(s), intel_svc(s), ota_svc(s), auto_svc(s), copilot_svc(s), telemetry_svc(s) {}
 };
 
 ManagerConfig ManagerServer::load_config(const std::string& yaml_path) {
@@ -351,6 +381,10 @@ ManagerConfig ManagerServer::load_config(const std::string& yaml_path) {
     if (y["https_bind_addr"]) c.https_bind_addr = y["https_bind_addr"].as<std::string>();
     if (y["https_port"]) c.https_port = y["https_port"].as<uint16_t>();
     if (y["licensed_seats"]) c.licensed_seats = y["licensed_seats"].as<uint32_t>();
+    if (y["mtls_enabled"]) c.mtls_enabled = y["mtls_enabled"].as<bool>();
+    if (y["require_auth"]) c.require_auth = y["require_auth"].as<bool>();
+    if (y["certs_dir"]) c.certs_dir = y["certs_dir"].as<std::string>();
+    if (y["server_san_ip"]) c.server_san_ip = y["server_san_ip"].as<std::string>();
     if (y["global_slab_path"]) c.global_slab_path = y["global_slab_path"].as<std::string>();
     if (y["policy_yaml_path"]) c.policy_yaml_path = y["policy_yaml_path"].as<std::string>();
     if (y["trism_model_xml"]) c.trism_model_xml = y["trism_model_xml"].as<std::string>();
@@ -366,7 +400,13 @@ ManagerServer::ManagerServer(ManagerConfig cfg) : cfg_(std::move(cfg)) {
     criteria_ = std::make_unique<soc_common::CriteriaEngine>();
     if (std::filesystem::exists(cfg_.policy_yaml_path)) {
         criteria_->load_from_yaml_file(cfg_.policy_yaml_path);
+        std::ifstream ifs(cfg_.policy_yaml_path);
+        std::ostringstream ss;
+        ss << ifs.rdbuf();
+        policy_yaml_cache_ = ss.str();
     }
+    pki_ = std::make_unique<FleetPkiAuthority>(cfg_.certs_dir, cfg_.server_san_ip);
+    rbac_ = std::make_unique<RbacAuthService>();
     fleet_ = std::make_unique<FleetRegistry>(cfg_.licensed_seats);
     correlator_ = std::make_unique<KillChainCorrelator>();
     copilot_ = std::make_unique<TrismCopilotService>(cfg_.trism_model_xml, "CPU");
@@ -376,6 +416,47 @@ ManagerServer::ManagerServer(ManagerConfig cfg) : cfg_(std::move(cfg)) {
 
 ManagerServer::~ManagerServer() {
     stop();
+}
+
+bool ManagerServer::upsert_policy_yaml(const std::string& yaml_text, const std::string& author, std::string& out_error) {
+    try {
+        auto candidate = std::make_unique<soc_common::CriteriaEngine>();
+        candidate->load_from_yaml_string(yaml_text);
+
+        std::lock_guard<std::mutex> lock(policy_mu_);
+        criteria_ = std::move(candidate);
+        policy_yaml_cache_ = yaml_text;
+        if (!cfg_.policy_yaml_path.empty()) {
+            std::ofstream ofs(cfg_.policy_yaml_path, std::ios::trunc);
+            ofs << yaml_text;
+        }
+        vault_->append("sentinel-manager", "POLICY_UPSERT",
+                       nlohmann::json({{"author", author},
+                                       {"rules", criteria_->rule_count()},
+                                       {"sha256", soc_common::CryptoUtils::sha256_hex(yaml_text.data(), yaml_text.size())}}).dump());
+        record_soar_receipt(SoarReceiptRecord{
+            "", "POLICY-HOT-RELOAD", "sentinel-manager", "AST_RECOMPILE", author, true, 12.0, now_ns_sys()
+        });
+        return true;
+    } catch (const std::exception& e) {
+        out_error = e.what();
+        return false;
+    }
+}
+
+std::string ManagerServer::current_policy_yaml() const {
+    std::lock_guard<std::mutex> lock(policy_mu_);
+    return policy_yaml_cache_;
+}
+
+void ManagerServer::record_soar_receipt(SoarReceiptRecord rec) {
+    std::lock_guard<std::mutex> lock(soar_mu_);
+    if (rec.receipt_id.empty()) {
+        rec.receipt_id = "SOAR-" + std::to_string(100 + soar_seq_.fetch_add(1, std::memory_order_relaxed) + 1);
+    }
+    if (rec.timestamp_ns == 0) rec.timestamp_ns = now_ns_sys();
+    soar_receipts_.push_front(std::move(rec));
+    while (soar_receipts_.size() > 64) soar_receipts_.pop_back();
 }
 
 void ManagerServer::scan_and_stage_passed_models() {
@@ -420,23 +501,38 @@ void ManagerServer::automation_watcher_loop() {
 void ManagerServer::start_async() {
     running_.store(true, std::memory_order_release);
 
+    std::shared_ptr<grpc::ServerCredentials> creds;
+    if (cfg_.mtls_enabled) {
+        grpc::SslServerCredentialsOptions ssl_opts(GRPC_SSL_REQUEST_AND_REQUIRE_CLIENT_CERTIFICATE_AND_VERIFY);
+        ssl_opts.pem_root_certs = pki_->ca_cert_pem();
+        ssl_opts.pem_key_cert_pairs.push_back({pki_->server_key_pem(), pki_->server_cert_pem()});
+        creds = grpc::SslServerCredentials(ssl_opts);
+    } else {
+        creds = grpc::InsecureServerCredentials();
+    }
+
     grpc::ServerBuilder builder;
-    builder.AddListeningPort(cfg_.grpc_bind_addr, grpc::InsecureServerCredentials());
+    builder.AddListeningPort(cfg_.grpc_bind_addr, creds);
     builder.RegisterService(&grpc_services_->fleet_svc);
     builder.RegisterService(&grpc_services_->intel_svc);
     builder.RegisterService(&grpc_services_->ota_svc);
+    builder.RegisterService(&grpc_services_->auto_svc);
     builder.RegisterService(&grpc_services_->copilot_svc);
     builder.RegisterService(&grpc_services_->telemetry_svc);
     grpc_server_ = builder.BuildAndStart();
 
     vault_->append("sentinel-manager", "MANAGER_BOOT",
-                   nlohmann::json({{"grpc", cfg_.grpc_bind_addr}, {"https_port", cfg_.https_port}}).dump());
+                   nlohmann::json({{"grpc", cfg_.grpc_bind_addr},
+                                   {"https_port", cfg_.https_port},
+                                   {"mtls_enabled", cfg_.mtls_enabled},
+                                   {"require_auth", cfg_.require_auth}}).dump());
 
     watcher_thread_ = std::thread(&ManagerServer::automation_watcher_loop, this);
     if (cfg_.https_port > 0) {
         https_thread_ = std::thread(&ManagerServer::https_server_loop, this);
     }
     std::cout << "[sentinel-managerd] Active | gRPC=" << cfg_.grpc_bind_addr
+              << (cfg_.mtls_enabled ? " (mTLS 1.3)" : " (Open)")
               << " | HTTPS=https://" << cfg_.https_bind_addr << ":" << cfg_.https_port
               << " | .slab_head=" << vault_->head_hash_hex().substr(0, 16) << "...\n";
 }
@@ -456,17 +552,60 @@ void ManagerServer::stop() {
         ::close(https_listen_fd_);
         https_listen_fd_ = -1;
     }
-    if (watcher_thread_.joinable()) {
-        watcher_thread_.join();
-    }
-    if (https_thread_.joinable()) {
-        https_thread_.join();
-    }
+    if (watcher_thread_.joinable()) watcher_thread_.join();
+    if (https_thread_.joinable()) https_thread_.join();
 }
 
 std::string ManagerServer::handle_http_request(const std::string& method,
                                                const std::string& path,
-                                               const std::string& body) {
+                                               const std::string& body,
+                                               const std::string& auth_header,
+                                               int& out_status) {
+    out_status = 200;
+
+    auto current_session = [&]() -> std::optional<RbacSession> {
+        if (auth_header.rfind("Bearer ", 0) == 0) {
+            return rbac_->validate_token(auth_header.substr(7));
+        }
+        return std::nullopt;
+    };
+
+    auto check_perm = [&](const std::string& perm, std::string& out_user) -> bool {
+        auto sess = current_session();
+        if (sess) {
+            out_user = sess->username + " (" + sess->role + ")";
+            return RbacAuthService::role_can_execute(sess->role, perm);
+        }
+        if (!cfg_.require_auth) {
+            out_user = "local-operator";
+            return true;
+        }
+        return false;
+    };
+
+    if (method == "POST" && path == "/api/v1/auth/login") {
+        try {
+            auto j = nlohmann::json::parse(body);
+            auto sess = rbac_->login(j.value("username", ""), j.value("password", ""));
+            if (!sess) {
+                out_status = 401;
+                return nlohmann::json({{"ok", false}, {"error", "Invalid RBAC credentials"}}).dump();
+            }
+            vault_->append("sentinel-manager", "RBAC_LOGIN",
+                           nlohmann::json({{"user", sess->username}, {"role", sess->role}}).dump());
+            return nlohmann::json({{"ok", true}, {"token", sess->token}, {"username", sess->username}, {"role", sess->role}}).dump();
+        } catch (...) {
+            out_status = 400;
+            return nlohmann::json({{"ok", false}, {"error", "Malformed JSON"}}).dump();
+        }
+    }
+    if (path == "/api/v1/auth/me") {
+        auto sess = current_session();
+        if (sess) {
+            return nlohmann::json({{"authenticated", true}, {"username", sess->username}, {"role", sess->role}, {"require_auth", cfg_.require_auth}}).dump();
+        }
+        return nlohmann::json({{"authenticated", false}, {"username", "guest"}, {"role", cfg_.require_auth ? "Locked" : "Operator"}, {"require_auth", cfg_.require_auth}}).dump();
+    }
     if (path == "/api/v1/health") {
         auto audit = vault_->verify_chain();
         return nlohmann::json({
@@ -475,8 +614,48 @@ std::string ManagerServer::handle_http_request(const std::string& method,
             {"licensed_seats", fleet_->licensed_seats()},
             {"slab_intact", audit.intact},
             {"slab_records", audit.records_verified},
-            {"trism_upar_pct", 0.0}
+            {"trism_upar_pct", 0.0},
+            {"mtls_enabled", cfg_.mtls_enabled},
+            {"require_auth", cfg_.require_auth}
         }).dump();
+    }
+    if (path == "/api/v1/policies" && method == "GET") {
+        return nlohmann::json({
+            {"yaml", current_policy_yaml()},
+            {"rule_count", criteria_->rule_count()}
+        }).dump();
+    }
+    if (path == "/api/v1/policies" && method == "POST") {
+        std::string actor;
+        if (!check_perm("policy", actor)) {
+            out_status = 403;
+            return nlohmann::json({{"ok", false}, {"error", "RBAC Admin role required to update automation policies"}}).dump();
+        }
+        try {
+            auto j = nlohmann::json::parse(body);
+            const std::string yaml = j.value("yaml", "");
+            std::string err;
+            if (!upsert_policy_yaml(yaml, actor, err)) {
+                out_status = 400;
+                return nlohmann::json({{"ok", false}, {"error", err}}).dump();
+            }
+            return nlohmann::json({{"ok", true}, {"rule_count", criteria_->rule_count()}}).dump();
+        } catch (...) {
+            out_status = 400;
+            return nlohmann::json({{"ok", false}, {"error", "Invalid JSON payload"}}).dump();
+        }
+    }
+    if (path == "/api/v1/soar/recent") {
+        std::lock_guard<std::mutex> lock(soar_mu_);
+        nlohmann::json arr = nlohmann::json::array();
+        for (const auto& r : soar_receipts_) {
+            arr.push_back({
+                {"receipt_id", r.receipt_id}, {"rule_id", r.rule_id}, {"node_id", r.node_id},
+                {"action", r.action_type}, {"target", r.target}, {"succeeded", r.succeeded},
+                {"latency_us", r.latency_us}
+            });
+        }
+        return nlohmann::json({{"receipts", arr}}).dump();
     }
     if (path == "/api/v1/fleet") {
         auto nodes = fleet_->snapshot(now_ns_sys());
@@ -528,24 +707,19 @@ std::string ManagerServer::handle_http_request(const std::string& method,
     if (path == "/api/v1/ota/status") {
         auto st = ota_->state_for_slot("anomaly_bvae");
         return nlohmann::json({
-            {"slot", st.model_slot},
-            {"active_fleet_version", st.active_fleet_version},
-            {"candidate_version", st.candidate_version},
-            {"stage", static_cast<int>(st.stage)},
+            {"slot", st.model_slot}, {"active_fleet_version", st.active_fleet_version},
+            {"candidate_version", st.candidate_version}, {"stage", static_cast<int>(st.stage)},
             {"healthy_canary_reports", st.healthy_canary_reports},
-            {"rolled_back", st.rolled_back},
-            {"last_event", st.last_event}
+            {"rolled_back", st.rolled_back}, {"last_event", st.last_event}
         }).dump();
     }
     if (path == "/api/v1/slab/recent") {
         auto recs = vault_->read_all();
         nlohmann::json arr = nlohmann::json::array();
-        const std::size_t start = recs.size() > 15 ? (recs.size() - 15) : 0;
+        const std::size_t start = recs.size() > 20 ? (recs.size() - 20) : 0;
         for (std::size_t i = start; i < recs.size(); ++i) {
             arr.push_back({
-                {"seq", recs[i].sequence},
-                {"node_id", recs[i].node_id},
-                {"event_type", recs[i].event_type},
+                {"seq", recs[i].sequence}, {"node_id", recs[i].node_id}, {"event_type", recs[i].event_type},
                 {"sha256", soc_common::CryptoUtils::to_hex(recs[i].record_sha256.data(), 32).substr(0, 16) + "..."},
                 {"payload", recs[i].json_payload}
             });
@@ -581,6 +755,11 @@ std::string ManagerServer::handle_http_request(const std::string& method,
         return nlohmann::json({{"epochs", epochs}, {"count", epochs.size()}}).dump();
     }
     if (method == "POST" && path == "/api/v1/forge/start") {
+        std::string actor;
+        if (!check_perm("forge", actor)) {
+            out_status = 403;
+            return nlohmann::json({{"launched", false}, {"error", "RBAC ML_Engineer or Admin role required"}}).dump();
+        }
         std::string profile = "accelerated_demo";
         int epochs = 30;
         try {
@@ -590,6 +769,8 @@ std::string ManagerServer::handle_http_request(const std::string& method,
         } catch (...) {}
         if (profile != "accelerated_demo" && profile != "endurance_long") profile = "accelerated_demo";
         if (epochs < 5 || epochs > 5000) epochs = 30;
+        vault_->append("sentinel-manager", "FORGE_JOB_LAUNCHED",
+                       nlohmann::json({{"actor", actor}, {"profile", profile}, {"epochs", epochs}}).dump());
         std::string cmd = cfg_.forge_python_bin + " " + cfg_.forge_script_path +
                           " --profile " + profile + " --epochs " + std::to_string(epochs) +
                           " --output-dir " + cfg_.adapted_models_dir +
@@ -621,7 +802,7 @@ std::string ManagerServer::handle_http_request(const std::string& method,
 }
 
 void ManagerServer::https_server_loop() {
-    SSL_CTX* ssl_ctx = create_self_signed_tls_ctx();
+    SSL_CTX* ssl_ctx = create_tls_ctx_from_pki(*pki_);
     if (!ssl_ctx) return;
 
     https_listen_fd_ = ::socket(AF_INET, SOCK_STREAM, 0);
@@ -674,17 +855,24 @@ void ManagerServer::https_server_loop() {
                 iss >> method >> path;
 
                 std::size_t content_len = 0;
+                std::string auth_header;
                 if (sep != std::string::npos) {
-                    std::string low_hdrs = raw.substr(0, sep);
+                    const std::string hdrs = raw.substr(0, sep);
+                    std::string low_hdrs = hdrs;
                     for (char& c : low_hdrs) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
                     const auto cl_pos = low_hdrs.find("content-length:");
                     if (cl_pos != std::string::npos) {
                         const auto eol = low_hdrs.find("\r\n", cl_pos);
                         try {
                             content_len = std::min<std::size_t>(
-                                1048576,
-                                std::stoull(low_hdrs.substr(cl_pos + 15, eol - (cl_pos + 15))));
+                                1048576, std::stoull(low_hdrs.substr(cl_pos + 15, eol - (cl_pos + 15))));
                         } catch (...) {}
+                    }
+                    const auto au_pos = low_hdrs.find("authorization:");
+                    if (au_pos != std::string::npos) {
+                        const auto eol = hdrs.find("\r\n", au_pos);
+                        auth_header = hdrs.substr(au_pos + 14, eol - (au_pos + 14));
+                        while (!auth_header.empty() && auth_header.front() == ' ') auth_header.erase(auth_header.begin());
                     }
                     while (raw.size() < sep + 4 + content_len) {
                         const int n = SSL_read(ssl, buf, sizeof(buf));
@@ -696,6 +884,7 @@ void ManagerServer::https_server_loop() {
                     ? raw.substr(sep + 4, content_len > 0 ? content_len : std::string::npos)
                     : "";
 
+                int http_status = 200;
                 std::string content_type = "application/json";
                 std::string payload;
                 auto serve_static = [&](const std::filesystem::path& fpath, const std::string& ctype) -> bool {
@@ -710,7 +899,7 @@ void ManagerServer::https_server_loop() {
 
                 if (path == "/" || path == "/index.html") {
                     if (!serve_static(std::filesystem::path(cfg_.web_root_dir) / "index.html", "text/html; charset=utf-8")) {
-                        payload = handle_http_request(method, "/api/v1/health", body);
+                        payload = handle_http_request(method, "/api/v1/health", body, auth_header, http_status);
                     }
                 } else if (path == "/vendor/echarts.min.js") {
                     serve_static(std::filesystem::path(cfg_.web_root_dir) / "vendor/echarts.min.js", "application/javascript; charset=utf-8");
@@ -719,11 +908,11 @@ void ManagerServer::https_server_loop() {
                 } else if (path == "/soc_styles.css") {
                     serve_static(std::filesystem::path(cfg_.web_root_dir) / "soc_styles.css", "text/css; charset=utf-8");
                 } else {
-                    payload = handle_http_request(method, path, body);
+                    payload = handle_http_request(method, path, body, auth_header, http_status);
                 }
 
                 std::ostringstream http;
-                http << "HTTP/1.1 200 OK\r\n"
+                http << "HTTP/1.1 " << http_status << (http_status == 200 ? " OK" : " ERR") << "\r\n"
                      << "Content-Type: " << content_type << "\r\n"
                      << "Access-Control-Allow-Origin: *\r\n"
                      << "Content-Length: " << payload.size() << "\r\n"

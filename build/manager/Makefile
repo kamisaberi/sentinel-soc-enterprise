@@ -260,6 +260,30 @@ src/compliance_audit_engine.cpp.s:
 	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/src/compliance_audit_engine.cpp.s
 .PHONY : src/compliance_audit_engine.cpp.s
 
+src/fleet_pki_authority.o: src/fleet_pki_authority.cpp.o
+.PHONY : src/fleet_pki_authority.o
+
+# target to build an object file
+src/fleet_pki_authority.cpp.o:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.o
+.PHONY : src/fleet_pki_authority.cpp.o
+
+src/fleet_pki_authority.i: src/fleet_pki_authority.cpp.i
+.PHONY : src/fleet_pki_authority.i
+
+# target to preprocess a source file
+src/fleet_pki_authority.cpp.i:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.i
+.PHONY : src/fleet_pki_authority.cpp.i
+
+src/fleet_pki_authority.s: src/fleet_pki_authority.cpp.s
+.PHONY : src/fleet_pki_authority.s
+
+# target to generate assembly for a file
+src/fleet_pki_authority.cpp.s:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.s
+.PHONY : src/fleet_pki_authority.cpp.s
+
 src/fleet_registry.o: src/fleet_registry.cpp.o
 .PHONY : src/fleet_registry.o
 
@@ -356,6 +380,30 @@ src/manager_server.cpp.s:
 	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.s
 .PHONY : src/manager_server.cpp.s
 
+src/rbac_auth_service.o: src/rbac_auth_service.cpp.o
+.PHONY : src/rbac_auth_service.o
+
+# target to build an object file
+src/rbac_auth_service.cpp.o:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.o
+.PHONY : src/rbac_auth_service.cpp.o
+
+src/rbac_auth_service.i: src/rbac_auth_service.cpp.i
+.PHONY : src/rbac_auth_service.i
+
+# target to preprocess a source file
+src/rbac_auth_service.cpp.i:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.i
+.PHONY : src/rbac_auth_service.cpp.i
+
+src/rbac_auth_service.s: src/rbac_auth_service.cpp.s
+.PHONY : src/rbac_auth_service.s
+
+# target to generate assembly for a file
+src/rbac_auth_service.cpp.s:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.s
+.PHONY : src/rbac_auth_service.cpp.s
+
 src/trism_copilot_service.o: src/trism_copilot_service.cpp.o
 .PHONY : src/trism_copilot_service.o
 
@@ -403,6 +451,9 @@ help:
 	@echo "... src/compliance_audit_engine.o"
 	@echo "... src/compliance_audit_engine.i"
 	@echo "... src/compliance_audit_engine.s"
+	@echo "... src/fleet_pki_authority.o"
+	@echo "... src/fleet_pki_authority.i"
+	@echo "... src/fleet_pki_authority.s"
 	@echo "... src/fleet_registry.o"
 	@echo "... src/fleet_registry.i"
 	@echo "... src/fleet_registry.s"
@@ -415,6 +466,9 @@ help:
 	@echo "... src/manager_server.o"
 	@echo "... src/manager_server.i"
 	@echo "... src/manager_server.s"
+	@echo "... src/rbac_auth_service.o"
+	@echo "... src/rbac_auth_service.i"
+	@echo "... src/rbac_auth_service.s"
 	@echo "... src/trism_copilot_service.o"
 	@echo "... src/trism_copilot_service.i"
 	@echo "... src/trism_copilot_service.s"

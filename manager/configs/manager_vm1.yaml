@@ -6,3 +6,7 @@ global_slab_path: "/tmp/sentinel_manager_global.slab"
 policy_yaml_path: "/home/kami/sentinel-soc-enterprise/manager/configs/automation_policies.yaml"
 trism_model_xml: "/home/kami/sentinel-soc-enterprise/models/ir_registry/trism_guardrail_ov/model.xml"
 web_root_dir: "/home/kami/sentinel-soc-enterprise/ui/web_console"
+mtls_enabled: false
+require_auth: false
+server_san_ip: "10.50.0.10"
+certs_dir: "/tmp/sentinel_soc_certs"

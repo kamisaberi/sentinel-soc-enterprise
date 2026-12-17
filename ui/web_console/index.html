@@ -20,8 +20,10 @@
       <button class="nav-pill" onclick="setActiveTab(3)">04 TRiSM Copilot</button>
       <button class="nav-pill" onclick="setActiveTab(4)">05 .slab Vault</button>
       <button class="nav-pill" onclick="setActiveTab(5)">06 Compliance</button>
+      <button class="nav-pill" onclick="setActiveTab(6)">07 Automation &amp; SOAR</button>
     </div>
     <div class="shield-pill" id="navShield">UPAR: 0.00% | $0 EGRESS</div>
+    <button class="btn" id="btnRbac" onclick="openLoginModal()">Role: Operator</button>
   </div>
 
   <div class="workspace">
@@ -186,6 +188,36 @@
         </div>
       </div>
       <div id="compCards" class="grid-3x2"></div>
+    </div>
+    <!-- TAB 6: AUTOMATION & SOAR -->
+    <div id="tab-6" class="tab-pane">
+      <div class="grid-2" style="flex:1;min-height:0;">
+        <div class="card cyan" style="display:flex;flex-direction:column;">
+          <div class="card-title">
+            <span>Declarative Criteria AST Policy Editor (automation_policies.yaml)</span>
+            <button class="btn primary" onclick="savePolicyYaml()">Validate &amp; Hot-Reload Policy</button>
+          </div>
+          <textarea id="policyYamlEditor" class="input-dark" style="flex:1;font-family:monospace;font-size:12px;resize:none;line-height:1.45;"></textarea>
+          <div id="policyMsg" style="margin-top:6px;font-size:11.5px;color:var(--emerald);font-family:monospace;">Ready</div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>Live Autonomous SOAR Containment Receipts (&lt;5 us)</span><span class="pill pill-cyan" id="soarCount">0 RECEIPTS</span></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>Receipt</th><th>Rule</th><th>Node</th><th>Action</th><th>Target</th><th>Latency</th></tr></thead><tbody id="soarBody"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RBAC Sign-In Modal (Browser Mode) -->
+    <div id="loginModal" style="display:none;position:fixed;inset:0;background:rgba(3,6,14,0.78);align-items:center;justify-content:center;z-index:99;">
+      <div class="card cyan" style="width:360px;gap:10px;">
+        <div class="card-title"><span>RBAC Operator Sign-In</span><button class="btn" onclick="closeLoginModal()">X</button></div>
+        <input id="loginUser" class="input-dark" placeholder="Username (admin / analyst / mlops / auditor)">
+        <input id="loginPass" class="input-dark" type="password" placeholder="Password">
+        <div id="loginErr" style="color:var(--crimson);font-size:11.5px;"></div>
+        <button class="btn primary" onclick="submitLogin()">Authenticate</button>
+      </div>
     </div>
   </div>
 </div>

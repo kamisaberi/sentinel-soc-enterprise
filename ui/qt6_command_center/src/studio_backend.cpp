@@ -3,6 +3,7 @@
 #include "copilot_trism.grpc.pb.h"
 #include "fleet.grpc.pb.h"
 
+#include <QEventLoop>
 #include <QFile>
 #include <QSslConfiguration>
 #include <QUrl>
@@ -185,6 +186,14 @@ void StudioBackend::pollHttpsSnapshot() {
         compliance_raw_ = raw;
         rebuildSnapshotJson();
     });
+    fetchHttpsJson("/api/v1/policies", [this](const QByteArray& raw) {
+        policy_raw_ = raw;
+        rebuildSnapshotJson();
+    });
+    fetchHttpsJson("/api/v1/soar/recent", [this](const QByteArray& raw) {
+        soar_raw_ = raw;
+        rebuildSnapshotJson();
+    });
 }
 
 void StudioBackend::rebuildSnapshotJson() {
@@ -204,6 +213,8 @@ void StudioBackend::rebuildSnapshotJson() {
         });
     }
     nlohmann::json comp = parse_or(compliance_raw_, nlohmann::json::object());
+    nlohmann::json pol = parse_or(policy_raw_, nlohmann::json::object());
+    nlohmann::json sr = parse_or(soar_raw_, nlohmann::json::object());
 
     nlohmann::json snap = {
         {"connected", connected_.load()},
@@ -231,6 +242,8 @@ void StudioBackend::rebuildSnapshotJson() {
         {"slabList", parse_or(slab_raw_, nlohmann::json::array())},
         {"complianceFrameworks", comp.value("frameworks", nlohmann::json::array())},
         {"complianceOverallPct", comp.value("overall_readiness_pct", 100.0)},
+        {"policyYaml", pol.value("yaml", std::string(""))},
+        {"soarReceipts", sr.value("receipts", nlohmann::json::array())},
         {"copilotLog", chat_arr}
     };
     snapshot_json_ = QString::fromStdString(snap.dump());
@@ -299,6 +312,63 @@ QString StudioBackend::exportForensicDossier(const QString& fileUrl) {
     out.write(snapshot_json_.toUtf8());
     out.close();
     return "Exported Sovereign SOC Dossier -> " + path;
+}
+
+
+QString StudioBackend::loginOperator(const QString& user, const QString& pass) {
+    QNetworkRequest req(QUrl(managerHttpsBase() + "/api/v1/auth/login"));
+    req.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+    QSslConfiguration ssl = QSslConfiguration::defaultConfiguration();
+    ssl.setPeerVerifyMode(QSslSocket::VerifyNone);
+    req.setSslConfiguration(ssl);
+
+    nlohmann::json body = {{"username", user.toStdString()}, {"password", pass.toStdString()}};
+    QEventLoop loop;
+    auto* reply = nam_.post(req, QByteArray::fromStdString(body.dump()));
+    QObject::connect(reply, &QNetworkReply::finished, &loop, &QEventLoop::quit);
+    loop.exec();
+    const QByteArray raw = reply->readAll();
+    reply->deleteLater();
+    try {
+        auto j = nlohmann::json::parse(raw.constData(), raw.constData() + raw.size());
+        if (j.value("ok", false)) {
+            auth_token_ = QString::fromStdString(j.value("token", ""));
+            active_role_label_ = QString::fromStdString(j.value("role", "Operator") + " (" + j.value("username", "") + ")");
+            emit snapshotUpdated();
+            return "OK";
+        }
+        return QString::fromStdString(j.value("error", "Login failed"));
+    } catch (...) {
+        return "Manager unreachable";
+    }
+}
+
+QString StudioBackend::savePolicyYaml(const QString& yamlText) {
+    QNetworkRequest req(QUrl(managerHttpsBase() + "/api/v1/policies"));
+    req.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+    if (!auth_token_.isEmpty()) {
+        req.setRawHeader("Authorization", ("Bearer " + auth_token_).toUtf8());
+    }
+    QSslConfiguration ssl = QSslConfiguration::defaultConfiguration();
+    ssl.setPeerVerifyMode(QSslSocket::VerifyNone);
+    req.setSslConfiguration(ssl);
+
+    nlohmann::json body = {{"yaml", yamlText.toStdString()}};
+    QEventLoop loop;
+    auto* reply = nam_.post(req, QByteArray::fromStdString(body.dump()));
+    QObject::connect(reply, &QNetworkReply::finished, &loop, &QEventLoop::quit);
+    loop.exec();
+    const QByteArray raw = reply->readAll();
+    reply->deleteLater();
+    pollManagerNow();
+    try {
+        auto j = nlohmann::json::parse(raw.constData(), raw.constData() + raw.size());
+        return j.value("ok", false)
+            ? QString("Compiled & Hot-Reloaded (%1 rules)").arg(j.value("rule_count", 0))
+            : QString::fromStdString("Rejected: " + j.value("error", "Error"));
+    } catch (...) {
+        return "Policy update failed";
+    }
 }
 
 } // namespace sentinel_studio

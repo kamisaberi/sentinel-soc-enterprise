@@ -397,10 +397,12 @@ tests/CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.o: \
  /usr/include/nlohmann/ordered_map.hpp /usr/include/c++/15/any \
  /usr/include/nlohmann/detail/macro_unscope.hpp \
  /usr/include/nlohmann/thirdparty/hedley/hedley_undef.hpp \
+ /home/kami/sentinel-soc-enterprise/manager/include/manager/fleet_pki_authority.hpp \
  /home/kami/sentinel-soc-enterprise/manager/include/manager/fleet_registry.hpp \
  /home/kami/sentinel-soc-enterprise/build/generated_proto/fleet.pb.h \
  /home/kami/sentinel-soc-enterprise/manager/include/manager/killchain_correlator.hpp \
  /home/kami/sentinel-soc-enterprise/build/generated_proto/intelligence.pb.h \
+ /home/kami/sentinel-soc-enterprise/manager/include/manager/rbac_auth_service.hpp \
  /home/kami/sentinel-soc-enterprise/manager/include/manager/trism_copilot_service.hpp \
  /home/kami/sentinel-soc-enterprise/build/generated_proto/copilot_trism.pb.h \
  /usr/include/google/protobuf/generated_message_bases.h \

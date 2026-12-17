@@ -28,6 +28,7 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+4"; onActivated: switchTab(3) }
     Shortcut { sequence: "Ctrl+5"; onActivated: switchTab(4) }
     Shortcut { sequence: "Ctrl+6"; onActivated: switchTab(5) }
+    Shortcut { sequence: "Ctrl+7"; onActivated: switchTab(6) }
     Shortcut { sequence: "F5"; onActivated: studioBackend.pollManagerNow() }
     Shortcut { sequence: "F11"; onActivated: root.visibility = (root.visibility === Window.FullScreen ? Window.Windowed : Window.FullScreen) }
 
@@ -50,6 +51,7 @@ ApplicationWindow {
             Action { text: "Kill-Chain Sankey & Shapley XAI (Ctrl+2)"; onTriggered: switchTab(1) }
             Action { text: ".slab Cryptographic Vault (Ctrl+5)"; onTriggered: switchTab(4) }
             Action { text: "Regulatory Compliance Radar (Ctrl+6)"; onTriggered: switchTab(5) }
+            Action { text: "Automation Criteria && SOAR (Ctrl+7)"; onTriggered: switchTab(6) }
         }
         Menu {
             title: "Forge & AI"
@@ -91,6 +93,7 @@ ApplicationWindow {
                 onAccepted: studioBackend.managerAddr = text
             }
             Button { text: "Connect"; highlighted: true; onClicked: studioBackend.managerAddr = quickMgrField.text }
+            Button { text: studioBackend.activeRoleLabel; onClicked: loginDialog.open() }
             Button { text: "Export"; onClicked: exportFileDialog.open() }
         }
     }
@@ -111,6 +114,7 @@ ApplicationWindow {
                 NavRailItem { Layout.fillWidth: true; iconSource: "qrc:/sentinel/icons/bot.svg"; label: "TRiSM GenAI Copilot"; badgeText: "" + studioBackend.trismBlocked; badgeColor: "#a78bfa"; active: root.activeTab === 3; onClicked: switchTab(3) }
                 NavRailItem { Layout.fillWidth: true; iconSource: "qrc:/sentinel/icons/vault.svg"; label: ".slab Forensic Vault"; badgeText: "" + studioBackend.slabRecords; badgeColor: "#10b981"; active: root.activeTab === 4; onClicked: switchTab(4) }
                 NavRailItem { Layout.fillWidth: true; iconSource: "qrc:/sentinel/icons/check.svg"; label: "Compliance Center"; badgeText: "100%"; badgeColor: "#10b981"; active: root.activeTab === 5; onClicked: switchTab(5) }
+                NavRailItem { Layout.fillWidth: true; iconSource: "qrc:/sentinel/icons/shield.svg"; label: "Automation & SOAR"; badgeText: "AST"; badgeColor: "#38bdf8"; active: root.activeTab === 6; onClicked: switchTab(6) }
 
                 Item { Layout.fillHeight: true }
 
@@ -177,6 +181,33 @@ ApplicationWindow {
             Text { text: "Blackbox Sentinel / Aryorithm Research Ecosystem"; color: "#38bdf8"; font.bold: true; font.pixelSize: 14 }
             Text { text: "Chief Systems Architect: Kamran Saberifard (Mehr Astan University)\nStack: Intel OpenVINO C++20 + CO-RE eBPF/XDP + 5 Deterministic CPS Guards + xinfer-forge NNCF INT8 + Qt 6.10.2 WebEngine + Apache ECharts 5."; color: "#cbd5e1"; font.pixelSize: 12; wrapMode: Text.WordWrap; Layout.fillWidth: true }
             Button { text: "Close"; highlighted: true; Layout.alignment: Qt.AlignRight; onClicked: aboutDialog.close() }
+        }
+    }
+
+
+    Dialog {
+        id: loginDialog
+        title: "RBAC Operator Authentication"
+        width: 400
+        property string loginErr: ""
+        ColumnLayout {
+            spacing: 10; width: 360
+            Text { text: "Sign in (admin / analyst / mlops / auditor):"; color: "#94a3b8"; font.pixelSize: 12 }
+            TextField { id: rbacUser; Layout.fillWidth: true; placeholderText: "Username" }
+            TextField { id: rbacPass; Layout.fillWidth: true; placeholderText: "Password"; echoMode: TextInput.Password }
+            Text { text: loginDialog.loginErr; color: "#f43f5e"; font.pixelSize: 11; visible: text !== "" }
+            RowLayout {
+                Layout.alignment: Qt.AlignRight
+                Button { text: "Cancel"; onClicked: loginDialog.close() }
+                Button {
+                    text: "Sign In"; highlighted: true
+                    onClicked: {
+                        var res = studioBackend.loginOperator(rbacUser.text, rbacPass.text);
+                        if (res === "OK") { loginDialog.loginErr = ""; loginDialog.close(); }
+                        else { loginDialog.loginErr = res; }
+                    }
+                }
+            }
         }
     }
 

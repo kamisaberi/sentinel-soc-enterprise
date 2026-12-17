@@ -72,10 +72,38 @@ include manager/CMakeFiles/sentinel_manager_core.dir/flags.make
 manager/CMakeFiles/sentinel_manager_core.dir/codegen:
 .PHONY : manager/CMakeFiles/sentinel_manager_core.dir/codegen
 
+manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.o: manager/CMakeFiles/sentinel_manager_core.dir/flags.make
+manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.o: /home/kami/sentinel-soc-enterprise/manager/src/fleet_pki_authority.cpp
+manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.o: manager/CMakeFiles/sentinel_manager_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.o"
+	cd /home/kami/sentinel-soc-enterprise/build/manager && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.o -MF CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.o.d -o CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.o -c /home/kami/sentinel-soc-enterprise/manager/src/fleet_pki_authority.cpp
+
+manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.i"
+	cd /home/kami/sentinel-soc-enterprise/build/manager && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/kami/sentinel-soc-enterprise/manager/src/fleet_pki_authority.cpp > CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.i
+
+manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.s"
+	cd /home/kami/sentinel-soc-enterprise/build/manager && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/kami/sentinel-soc-enterprise/manager/src/fleet_pki_authority.cpp -o CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.s
+
+manager/CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.o: manager/CMakeFiles/sentinel_manager_core.dir/flags.make
+manager/CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.o: /home/kami/sentinel-soc-enterprise/manager/src/rbac_auth_service.cpp
+manager/CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.o: manager/CMakeFiles/sentinel_manager_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object manager/CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.o"
+	cd /home/kami/sentinel-soc-enterprise/build/manager && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT manager/CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.o -MF CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.o.d -o CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.o -c /home/kami/sentinel-soc-enterprise/manager/src/rbac_auth_service.cpp
+
+manager/CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.i"
+	cd /home/kami/sentinel-soc-enterprise/build/manager && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/kami/sentinel-soc-enterprise/manager/src/rbac_auth_service.cpp > CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.i
+
+manager/CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.s"
+	cd /home/kami/sentinel-soc-enterprise/build/manager && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/kami/sentinel-soc-enterprise/manager/src/rbac_auth_service.cpp -o CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.s
+
 manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_registry.cpp.o: manager/CMakeFiles/sentinel_manager_core.dir/flags.make
 manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_registry.cpp.o: /home/kami/sentinel-soc-enterprise/manager/src/fleet_registry.cpp
 manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_registry.cpp.o: manager/CMakeFiles/sentinel_manager_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_registry.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_registry.cpp.o"
 	cd /home/kami/sentinel-soc-enterprise/build/manager && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_registry.cpp.o -MF CMakeFiles/sentinel_manager_core.dir/src/fleet_registry.cpp.o.d -o CMakeFiles/sentinel_manager_core.dir/src/fleet_registry.cpp.o -c /home/kami/sentinel-soc-enterprise/manager/src/fleet_registry.cpp
 
 manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_registry.cpp.i: cmake_force
@@ -89,7 +117,7 @@ manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_registry.cpp.s: cmake_for
 manager/CMakeFiles/sentinel_manager_core.dir/src/killchain_correlator.cpp.o: manager/CMakeFiles/sentinel_manager_core.dir/flags.make
 manager/CMakeFiles/sentinel_manager_core.dir/src/killchain_correlator.cpp.o: /home/kami/sentinel-soc-enterprise/manager/src/killchain_correlator.cpp
 manager/CMakeFiles/sentinel_manager_core.dir/src/killchain_correlator.cpp.o: manager/CMakeFiles/sentinel_manager_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object manager/CMakeFiles/sentinel_manager_core.dir/src/killchain_correlator.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object manager/CMakeFiles/sentinel_manager_core.dir/src/killchain_correlator.cpp.o"
 	cd /home/kami/sentinel-soc-enterprise/build/manager && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT manager/CMakeFiles/sentinel_manager_core.dir/src/killchain_correlator.cpp.o -MF CMakeFiles/sentinel_manager_core.dir/src/killchain_correlator.cpp.o.d -o CMakeFiles/sentinel_manager_core.dir/src/killchain_correlator.cpp.o -c /home/kami/sentinel-soc-enterprise/manager/src/killchain_correlator.cpp
 
 manager/CMakeFiles/sentinel_manager_core.dir/src/killchain_correlator.cpp.i: cmake_force
@@ -103,7 +131,7 @@ manager/CMakeFiles/sentinel_manager_core.dir/src/killchain_correlator.cpp.s: cma
 manager/CMakeFiles/sentinel_manager_core.dir/src/trism_copilot_service.cpp.o: manager/CMakeFiles/sentinel_manager_core.dir/flags.make
 manager/CMakeFiles/sentinel_manager_core.dir/src/trism_copilot_service.cpp.o: /home/kami/sentinel-soc-enterprise/manager/src/trism_copilot_service.cpp
 manager/CMakeFiles/sentinel_manager_core.dir/src/trism_copilot_service.cpp.o: manager/CMakeFiles/sentinel_manager_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object manager/CMakeFiles/sentinel_manager_core.dir/src/trism_copilot_service.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object manager/CMakeFiles/sentinel_manager_core.dir/src/trism_copilot_service.cpp.o"
 	cd /home/kami/sentinel-soc-enterprise/build/manager && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT manager/CMakeFiles/sentinel_manager_core.dir/src/trism_copilot_service.cpp.o -MF CMakeFiles/sentinel_manager_core.dir/src/trism_copilot_service.cpp.o.d -o CMakeFiles/sentinel_manager_core.dir/src/trism_copilot_service.cpp.o -c /home/kami/sentinel-soc-enterprise/manager/src/trism_copilot_service.cpp
 
 manager/CMakeFiles/sentinel_manager_core.dir/src/trism_copilot_service.cpp.i: cmake_force
@@ -117,7 +145,7 @@ manager/CMakeFiles/sentinel_manager_core.dir/src/trism_copilot_service.cpp.s: cm
 manager/CMakeFiles/sentinel_manager_core.dir/src/compliance_audit_engine.cpp.o: manager/CMakeFiles/sentinel_manager_core.dir/flags.make
 manager/CMakeFiles/sentinel_manager_core.dir/src/compliance_audit_engine.cpp.o: /home/kami/sentinel-soc-enterprise/manager/src/compliance_audit_engine.cpp
 manager/CMakeFiles/sentinel_manager_core.dir/src/compliance_audit_engine.cpp.o: manager/CMakeFiles/sentinel_manager_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object manager/CMakeFiles/sentinel_manager_core.dir/src/compliance_audit_engine.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object manager/CMakeFiles/sentinel_manager_core.dir/src/compliance_audit_engine.cpp.o"
 	cd /home/kami/sentinel-soc-enterprise/build/manager && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT manager/CMakeFiles/sentinel_manager_core.dir/src/compliance_audit_engine.cpp.o -MF CMakeFiles/sentinel_manager_core.dir/src/compliance_audit_engine.cpp.o.d -o CMakeFiles/sentinel_manager_core.dir/src/compliance_audit_engine.cpp.o -c /home/kami/sentinel-soc-enterprise/manager/src/compliance_audit_engine.cpp
 
 manager/CMakeFiles/sentinel_manager_core.dir/src/compliance_audit_engine.cpp.i: cmake_force
@@ -131,7 +159,7 @@ manager/CMakeFiles/sentinel_manager_core.dir/src/compliance_audit_engine.cpp.s: 
 manager/CMakeFiles/sentinel_manager_core.dir/src/canary_ota_controller.cpp.o: manager/CMakeFiles/sentinel_manager_core.dir/flags.make
 manager/CMakeFiles/sentinel_manager_core.dir/src/canary_ota_controller.cpp.o: /home/kami/sentinel-soc-enterprise/manager/src/canary_ota_controller.cpp
 manager/CMakeFiles/sentinel_manager_core.dir/src/canary_ota_controller.cpp.o: manager/CMakeFiles/sentinel_manager_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object manager/CMakeFiles/sentinel_manager_core.dir/src/canary_ota_controller.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object manager/CMakeFiles/sentinel_manager_core.dir/src/canary_ota_controller.cpp.o"
 	cd /home/kami/sentinel-soc-enterprise/build/manager && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT manager/CMakeFiles/sentinel_manager_core.dir/src/canary_ota_controller.cpp.o -MF CMakeFiles/sentinel_manager_core.dir/src/canary_ota_controller.cpp.o.d -o CMakeFiles/sentinel_manager_core.dir/src/canary_ota_controller.cpp.o -c /home/kami/sentinel-soc-enterprise/manager/src/canary_ota_controller.cpp
 
 manager/CMakeFiles/sentinel_manager_core.dir/src/canary_ota_controller.cpp.i: cmake_force
@@ -145,7 +173,7 @@ manager/CMakeFiles/sentinel_manager_core.dir/src/canary_ota_controller.cpp.s: cm
 manager/CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.o: manager/CMakeFiles/sentinel_manager_core.dir/flags.make
 manager/CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.o: /home/kami/sentinel-soc-enterprise/manager/src/manager_server.cpp
 manager/CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.o: manager/CMakeFiles/sentinel_manager_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object manager/CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object manager/CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.o"
 	cd /home/kami/sentinel-soc-enterprise/build/manager && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT manager/CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.o -MF CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.o.d -o CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.o -c /home/kami/sentinel-soc-enterprise/manager/src/manager_server.cpp
 
 manager/CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.i: cmake_force
@@ -158,6 +186,8 @@ manager/CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.s: cmake_for
 
 # Object files for target sentinel_manager_core
 sentinel_manager_core_OBJECTS = \
+"CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.o" \
+"CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.o" \
 "CMakeFiles/sentinel_manager_core.dir/src/fleet_registry.cpp.o" \
 "CMakeFiles/sentinel_manager_core.dir/src/killchain_correlator.cpp.o" \
 "CMakeFiles/sentinel_manager_core.dir/src/trism_copilot_service.cpp.o" \
@@ -168,6 +198,8 @@ sentinel_manager_core_OBJECTS = \
 # External object files for target sentinel_manager_core
 sentinel_manager_core_EXTERNAL_OBJECTS =
 
+manager/libsentinel_manager_core.a: manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.o
+manager/libsentinel_manager_core.a: manager/CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.o
 manager/libsentinel_manager_core.a: manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_registry.cpp.o
 manager/libsentinel_manager_core.a: manager/CMakeFiles/sentinel_manager_core.dir/src/killchain_correlator.cpp.o
 manager/libsentinel_manager_core.a: manager/CMakeFiles/sentinel_manager_core.dir/src/trism_copilot_service.cpp.o
@@ -176,7 +208,7 @@ manager/libsentinel_manager_core.a: manager/CMakeFiles/sentinel_manager_core.dir
 manager/libsentinel_manager_core.a: manager/CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.o
 manager/libsentinel_manager_core.a: manager/CMakeFiles/sentinel_manager_core.dir/build.make
 manager/libsentinel_manager_core.a: manager/CMakeFiles/sentinel_manager_core.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX static library libsentinel_manager_core.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX static library libsentinel_manager_core.a"
 	cd /home/kami/sentinel-soc-enterprise/build/manager && $(CMAKE_COMMAND) -P CMakeFiles/sentinel_manager_core.dir/cmake_clean_target.cmake
 	cd /home/kami/sentinel-soc-enterprise/build/manager && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/sentinel_manager_core.dir/link.txt --verbose=$(VERBOSE)
 

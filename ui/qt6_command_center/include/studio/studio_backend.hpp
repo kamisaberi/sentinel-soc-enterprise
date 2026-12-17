@@ -26,6 +26,7 @@ class StudioBackend : public QObject {
     Q_PROPERTY(QString slabHead READ slabHead NOTIFY snapshotUpdated)
     Q_PROPERTY(QString activeModelVersion READ activeModelVersion NOTIFY snapshotUpdated)
     Q_PROPERTY(QString statusBanner READ statusBanner NOTIFY snapshotUpdated)
+    Q_PROPERTY(QString activeRoleLabel READ activeRoleLabel NOTIFY snapshotUpdated)
     Q_PROPERTY(QString snapshotJson READ snapshotJson NOTIFY snapshotUpdated)
 
 public:
@@ -44,12 +45,15 @@ public:
     QString slabHead() const { return slab_head_; }
     QString activeModelVersion() const { return active_model_version_; }
     QString statusBanner() const { return status_banner_; }
+    QString activeRoleLabel() const { return active_role_label_; }
     QString snapshotJson() const { return snapshot_json_; }
 
     Q_INVOKABLE void pollManagerNow();
     Q_INVOKABLE void sendCopilotPrompt(const QString& prompt);
     Q_INVOKABLE void launchForgeFinetune(const QString& profile, int epochs);
     Q_INVOKABLE QString exportForensicDossier(const QString& fileUrl);
+    Q_INVOKABLE QString savePolicyYaml(const QString& yamlText);
+    Q_INVOKABLE QString loginOperator(const QString& user, const QString& pass);
 
 signals:
     void managerAddrChanged();
@@ -96,6 +100,10 @@ private:
     QByteArray forge_raw_;
     QByteArray slab_raw_;
     QByteArray compliance_raw_;
+    QByteArray policy_raw_;
+    QByteArray soar_raw_;
+    QString auth_token_;
+    QString active_role_label_ = "Role: Operator";
     QVariantList copilot_log_;
     QString snapshot_json_ = "{}";
 

@@ -1,4 +1,6 @@
 add_library(sentinel_manager_core STATIC
+    src/fleet_pki_authority.cpp
+    src/rbac_auth_service.cpp
     src/fleet_registry.cpp
     src/killchain_correlator.cpp
     src/trism_copilot_service.cpp

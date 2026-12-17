@@ -303,6 +303,7 @@ function renderAllCharts() {
   if (activeTab === 2) renderForgeViews();
   if (activeTab === 3) renderCopilotViews();
   if (activeTab === 4 || activeTab === 5) renderSlabAndCompliance();
+  if (activeTab === 6) renderAutomationAndSoar();
 }
 
 function pushSample(latUs, cbfPct) {
@@ -346,7 +347,7 @@ function triggerForge(profile, fixedEpochs) {
 
 async function pollBrowser() {
   try {
-    const [h, f, inc, comp, tr, fg, ota, sl] = await Promise.all([
+    const [h, f, inc, comp, tr, fg, ota, sl, pol, sr] = await Promise.all([
       fetch('/api/v1/health').then(r => r.json()),
       fetch('/api/v1/fleet').then(r => r.json()),
       fetch('/api/v1/incidents').then(r => r.json()),
@@ -354,7 +355,9 @@ async function pollBrowser() {
       fetch('/api/v1/trism/stats').then(r => r.json()),
       fetch('/api/v1/forge/telemetry').then(r => r.json()),
       fetch('/api/v1/ota/status').then(r => r.json()),
-      fetch('/api/v1/slab/recent').then(r => r.json())
+      fetch('/api/v1/slab/recent').then(r => r.json()),
+      fetch('/api/v1/policies').then(r => r.json()),
+      fetch('/api/v1/soar/recent').then(r => r.json())
     ]);
     const nodes = f.nodes || [];
     let xdp = 0, wx = 0, cbf = 0, hn = 0;
@@ -369,7 +372,8 @@ async function pollBrowser() {
       trismBlocked: (tr.blocked_injections || 0) + (tr.blocked_physical_violations || 0),
       trismPrompts: tr.total_prompts || 0, trismUparPct: tr.upar_pct || 0,
       forgeEpochs: fg.epochs || [], otaStatus: ota,
-      complianceFrameworks: comp.frameworks || [], complianceOverallPct: comp.overall_readiness_pct || 100
+      complianceFrameworks: comp.frameworks || [], complianceOverallPct: comp.overall_readiness_pct || 100,
+      policyYaml: pol.yaml || '', soarReceipts: sr.receipts || []
     });
   } catch (e) {}
 }
@@ -389,4 +393,52 @@ if (isQt && typeof qt !== 'undefined' && qt.webChannelTransport) {
 } else {
   pollBrowser();
   setInterval(pollBrowser, 1000);
+}
+
+
+let authToken = '';
+let policyDirty = false;
+document.addEventListener('DOMContentLoaded', () => {
+  const ed = document.getElementById('policyYamlEditor');
+  if (ed) ed.addEventListener('input', () => { policyDirty = true; });
+});
+
+function openLoginModal() { document.getElementById('loginModal').style.display = 'flex'; }
+function closeLoginModal() { document.getElementById('loginModal').style.display = 'none'; }
+async function submitLogin() {
+  const u = document.getElementById('loginUser').value;
+  const p = document.getElementById('loginPass').value;
+  const r = await fetch('/api/v1/auth/login', { method: 'POST', body: JSON.stringify({ username: u, password: p }) }).then(x => x.json());
+  if (r.ok) {
+    authToken = r.token;
+    document.getElementById('btnRbac').textContent = `Role: ${r.role} (${r.username})`;
+    document.getElementById('loginErr').textContent = '';
+    closeLoginModal();
+  } else {
+    document.getElementById('loginErr').textContent = r.error || 'Authentication failed';
+  }
+}
+
+async function savePolicyYaml() {
+  const yaml = document.getElementById('policyYamlEditor').value;
+  if (qtBridge) {
+    const msg = qtBridge.savePolicyYaml(yaml);
+    document.getElementById('policyMsg').textContent = msg;
+    policyDirty = false;
+  } else {
+    const hdrs = authToken ? { 'Authorization': 'Bearer ' + authToken } : {};
+    const r = await fetch('/api/v1/policies', { method: 'POST', headers: hdrs, body: JSON.stringify({ yaml }) }).then(x => x.json());
+    document.getElementById('policyMsg').textContent = r.ok ? `Policy compiled & active (${r.rule_count} rules)` : `Error: ${r.error}`;
+    if (r.ok) policyDirty = false;
+  }
+}
+
+function renderAutomationAndSoar() {
+  const ed = document.getElementById('policyYamlEditor');
+  if (ed && !policyDirty && state.policyYaml) ed.value = state.policyYaml;
+  const recs = state.soarReceipts || [];
+  document.getElementById('soarCount').textContent = `${recs.length} RECEIPTS`;
+  document.getElementById('soarBody').innerHTML = recs.map(r => `
+    <tr><td style="color:var(--cyan)">${r.receipt_id}</td><td>${r.rule_id}</td><td>${r.node_id}</td><td style="color:var(--emerald)">${r.action}</td><td>${r.target}</td><td>${Number(r.latency_us).toFixed(1)} us</td></tr>
+  `).join('') || '<tr><td colspan="6" style="color:var(--dim)">No autonomous SOAR receipts recorded yet.</td></tr>';
 }

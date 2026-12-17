@@ -29,3 +29,7 @@ add_test(NAME test_qt6_studio_boot
     COMMAND ${CMAKE_COMMAND} -E env QT_QPA_PLATFORM=offscreen
             $<TARGET_FILE:sentinel-studio-qt> --self-test
 )
+
+add_executable(test_pki_rbac_automation unit/test_pki_rbac_automation.cpp)
+target_link_libraries(test_pki_rbac_automation PRIVATE sentinel_manager_core)
+add_test(NAME test_pki_rbac_automation COMMAND test_pki_rbac_automation)

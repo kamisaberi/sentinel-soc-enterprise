@@ -2,14 +2,17 @@
 
 #include "manager/canary_ota_controller.hpp"
 #include "manager/compliance_audit_engine.hpp"
+#include "manager/fleet_pki_authority.hpp"
 #include "manager/fleet_registry.hpp"
 #include "manager/killchain_correlator.hpp"
+#include "manager/rbac_auth_service.hpp"
 #include "manager/trism_copilot_service.hpp"
 #include "soc_common/criteria_ast.hpp"
 #include "soc_common/slab_envelope.hpp"
 
 #include <grpcpp/grpcpp.h>
 #include <atomic>
+#include <deque>
 #include <memory>
 #include <mutex>
 #include <string>
@@ -18,11 +21,26 @@
 
 namespace sentinel_manager {
 
+struct SoarReceiptRecord {
+    std::string receipt_id;
+    std::string rule_id;
+    std::string node_id;
+    std::string action_type;
+    std::string target;
+    bool succeeded = true;
+    double latency_us = 0.0;
+    uint64_t timestamp_ns = 0;
+};
+
 struct ManagerConfig {
     std::string grpc_bind_addr = "0.0.0.0:50051";
     std::string https_bind_addr = "0.0.0.0";
     uint16_t https_port = 8443;
     uint32_t licensed_seats = 64;
+    bool mtls_enabled = false;
+    bool require_auth = false;
+    std::string certs_dir = "/tmp/sentinel_soc_certs";
+    std::string server_san_ip = "10.50.0.10";
     std::string global_slab_path = "/tmp/sentinel_manager_global.slab";
     std::string policy_yaml_path = "/home/kami/sentinel-soc-enterprise/manager/configs/automation_policies.yaml";
     std::string trism_model_xml = "/home/kami/sentinel-soc-enterprise/models/ir_registry/trism_guardrail_ov/model.xml";
@@ -43,6 +61,8 @@ public:
     void wait();
     void stop();
 
+    [[nodiscard]] FleetPkiAuthority& pki() { return *pki_; }
+    [[nodiscard]] RbacAuthService& rbac() { return *rbac_; }
     [[nodiscard]] FleetRegistry& fleet() { return *fleet_; }
     [[nodiscard]] KillChainCorrelator& correlator() { return *correlator_; }
     [[nodiscard]] TrismCopilotService& copilot() { return *copilot_; }
@@ -50,22 +70,36 @@ public:
     [[nodiscard]] soc_common::SlabVault& vault() { return *vault_; }
     [[nodiscard]] const ManagerConfig& config() const { return cfg_; }
 
-    // Scans adapted_models_dir for new passing promotion_verdict.json and stages Canary OTA automatically
     void scan_and_stage_passed_models();
+    bool upsert_policy_yaml(const std::string& yaml_text, const std::string& author, std::string& out_error);
+    [[nodiscard]] std::string current_policy_yaml() const;
+    void record_soar_receipt(SoarReceiptRecord rec);
 
 private:
     void https_server_loop();
     void automation_watcher_loop();
-    std::string handle_http_request(const std::string& method, const std::string& path, const std::string& body);
+    std::string handle_http_request(const std::string& method,
+                                    const std::string& path,
+                                    const std::string& body,
+                                    const std::string& auth_header,
+                                    int& out_status);
 
     ManagerConfig cfg_;
     std::atomic<bool> running_{false};
     std::unique_ptr<soc_common::SlabVault> vault_;
+    mutable std::mutex policy_mu_;
     std::unique_ptr<soc_common::CriteriaEngine> criteria_;
+    std::string policy_yaml_cache_;
+    std::unique_ptr<FleetPkiAuthority> pki_;
+    std::unique_ptr<RbacAuthService> rbac_;
     std::unique_ptr<FleetRegistry> fleet_;
     std::unique_ptr<KillChainCorrelator> correlator_;
     std::unique_ptr<TrismCopilotService> copilot_;
     std::unique_ptr<CanaryOtaController> ota_;
+
+    mutable std::mutex soar_mu_;
+    std::deque<SoarReceiptRecord> soar_receipts_;
+    std::atomic<uint64_t> soar_seq_{0};
 
     std::mutex watcher_mu_;
     std::unordered_set<std::string> staged_versions_;

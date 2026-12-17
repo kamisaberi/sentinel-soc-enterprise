@@ -230,6 +230,20 @@ test_manager_soc_core/fast:
 	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_manager_soc_core.dir/build.make tests/CMakeFiles/test_manager_soc_core.dir/build
 .PHONY : test_manager_soc_core/fast
 
+# Convenience name for target.
+tests/CMakeFiles/test_pki_rbac_automation.dir/rule:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/CMakeFiles/test_pki_rbac_automation.dir/rule
+.PHONY : tests/CMakeFiles/test_pki_rbac_automation.dir/rule
+
+# Convenience name for target.
+test_pki_rbac_automation: tests/CMakeFiles/test_pki_rbac_automation.dir/rule
+.PHONY : test_pki_rbac_automation
+
+# fast build rule for target.
+test_pki_rbac_automation/fast:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_pki_rbac_automation.dir/build.make tests/CMakeFiles/test_pki_rbac_automation.dir/build
+.PHONY : test_pki_rbac_automation/fast
+
 unit/test_agent_guards_pipeline.o: unit/test_agent_guards_pipeline.cpp.o
 .PHONY : unit/test_agent_guards_pipeline.o
 
@@ -350,6 +364,30 @@ unit/test_openvino_session.cpp.s:
 	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_openvino_session.dir/build.make tests/CMakeFiles/test_openvino_session.dir/unit/test_openvino_session.cpp.s
 .PHONY : unit/test_openvino_session.cpp.s
 
+unit/test_pki_rbac_automation.o: unit/test_pki_rbac_automation.cpp.o
+.PHONY : unit/test_pki_rbac_automation.o
+
+# target to build an object file
+unit/test_pki_rbac_automation.cpp.o:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_pki_rbac_automation.dir/build.make tests/CMakeFiles/test_pki_rbac_automation.dir/unit/test_pki_rbac_automation.cpp.o
+.PHONY : unit/test_pki_rbac_automation.cpp.o
+
+unit/test_pki_rbac_automation.i: unit/test_pki_rbac_automation.cpp.i
+.PHONY : unit/test_pki_rbac_automation.i
+
+# target to preprocess a source file
+unit/test_pki_rbac_automation.cpp.i:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_pki_rbac_automation.dir/build.make tests/CMakeFiles/test_pki_rbac_automation.dir/unit/test_pki_rbac_automation.cpp.i
+.PHONY : unit/test_pki_rbac_automation.cpp.i
+
+unit/test_pki_rbac_automation.s: unit/test_pki_rbac_automation.cpp.s
+.PHONY : unit/test_pki_rbac_automation.s
+
+# target to generate assembly for a file
+unit/test_pki_rbac_automation.cpp.s:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_pki_rbac_automation.dir/build.make tests/CMakeFiles/test_pki_rbac_automation.dir/unit/test_pki_rbac_automation.cpp.s
+.PHONY : unit/test_pki_rbac_automation.cpp.s
+
 unit/test_slab_vault_tamper.o: unit/test_slab_vault_tamper.cpp.o
 .PHONY : unit/test_slab_vault_tamper.o
 
@@ -390,6 +428,7 @@ help:
 	@echo "... test_crypto_mtls"
 	@echo "... test_manager_soc_core"
 	@echo "... test_openvino_session"
+	@echo "... test_pki_rbac_automation"
 	@echo "... test_slab_vault_tamper"
 	@echo "... unit/test_agent_guards_pipeline.o"
 	@echo "... unit/test_agent_guards_pipeline.i"
@@ -406,6 +445,9 @@ help:
 	@echo "... unit/test_openvino_session.o"
 	@echo "... unit/test_openvino_session.i"
 	@echo "... unit/test_openvino_session.s"
+	@echo "... unit/test_pki_rbac_automation.o"
+	@echo "... unit/test_pki_rbac_automation.i"
+	@echo "... unit/test_pki_rbac_automation.s"
 	@echo "... unit/test_slab_vault_tamper.o"
 	@echo "... unit/test_slab_vault_tamper.i"
 	@echo "... unit/test_slab_vault_tamper.s"

@@ -9,3 +9,7 @@ web_root_dir: "/opt/sentinel-soc/web_console"
 forge_python_bin: "/opt/sentinel-soc/venv/bin/python3"
 forge_script_path: "/opt/sentinel-soc/forge_worker/sentinel_forge_worker/endurance_finetuner.py"
 adapted_models_dir: "/opt/sentinel-soc/models/ir_registry/adapted"
+mtls_enabled: false
+require_auth: false
+server_san_ip: "10.50.0.10"
+certs_dir: "/var/lib/sentinel-soc/certs"

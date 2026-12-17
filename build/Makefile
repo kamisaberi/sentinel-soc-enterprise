@@ -770,6 +770,19 @@ test_manager_soc_core/fast:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_manager_soc_core.dir/build.make tests/CMakeFiles/test_manager_soc_core.dir/build
 .PHONY : test_manager_soc_core/fast
 
+#=============================================================================
+# Target rules for targets named test_pki_rbac_automation
+
+# Build rule for target.
+test_pki_rbac_automation: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_pki_rbac_automation
+.PHONY : test_pki_rbac_automation
+
+# fast build rule for target.
+test_pki_rbac_automation/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_pki_rbac_automation.dir/build.make tests/CMakeFiles/test_pki_rbac_automation.dir/build
+.PHONY : test_pki_rbac_automation/fast
+
 generated_proto/automation.grpc.pb.o: generated_proto/automation.grpc.pb.cc.o
 .PHONY : generated_proto/automation.grpc.pb.o
 
@@ -1212,6 +1225,7 @@ help:
 	@echo "... test_crypto_mtls"
 	@echo "... test_manager_soc_core"
 	@echo "... test_openvino_session"
+	@echo "... test_pki_rbac_automation"
 	@echo "... test_slab_vault_tamper"
 	@echo "... generated_proto/automation.grpc.pb.o"
 	@echo "... generated_proto/automation.grpc.pb.i"

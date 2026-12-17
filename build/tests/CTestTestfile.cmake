@@ -18,3 +18,5 @@ add_test([=[test_manager_soc_core]=] "/home/kami/sentinel-soc-enterprise/build/t
 set_tests_properties([=[test_manager_soc_core]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;26;add_test;/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;0;")
 add_test([=[test_qt6_studio_boot]=] "/usr/bin/cmake" "-E" "env" "QT_QPA_PLATFORM=offscreen" "/home/kami/sentinel-soc-enterprise/build/ui/qt6_command_center/sentinel-studio-qt" "--self-test")
 set_tests_properties([=[test_qt6_studio_boot]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;28;add_test;/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;0;")
+add_test([=[test_pki_rbac_automation]=] "/home/kami/sentinel-soc-enterprise/build/tests/test_pki_rbac_automation")
+set_tests_properties([=[test_pki_rbac_automation]=] PROPERTIES  _BACKTRACE_TRIPLES "/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;35;add_test;/home/kami/sentinel-soc-enterprise/tests/CMakeLists.txt;0;")
