@@ -10,9 +10,11 @@ manager/CMakeFiles/sentinel-managerd.dir/src/main.cpp.o
  /home/kami/sentinel-soc-enterprise/build/generated_proto/model_ota.pb.h
  /home/kami/sentinel-soc-enterprise/manager/include/manager/canary_ota_controller.hpp
  /home/kami/sentinel-soc-enterprise/manager/include/manager/compliance_audit_engine.hpp
+ /home/kami/sentinel-soc-enterprise/manager/include/manager/fleet_pki_authority.hpp
  /home/kami/sentinel-soc-enterprise/manager/include/manager/fleet_registry.hpp
  /home/kami/sentinel-soc-enterprise/manager/include/manager/killchain_correlator.hpp
  /home/kami/sentinel-soc-enterprise/manager/include/manager/manager_server.hpp
+ /home/kami/sentinel-soc-enterprise/manager/include/manager/rbac_auth_service.hpp
  /home/kami/sentinel-soc-enterprise/manager/include/manager/trism_copilot_service.hpp
  /home/kami/sentinel-soc-enterprise/shared/include/soc_common/criteria_ast.hpp
  /home/kami/sentinel-soc-enterprise/shared/include/soc_common/crypto_mtls.hpp

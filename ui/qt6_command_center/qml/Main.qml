@@ -8,8 +8,8 @@ import "components"
 
 ApplicationWindow {
     id: root
-    width: 1540
-    height: 940
+    width: 1360
+    height: 860
     visible: true
     title: "Blackbox Sentinel — Sovereign Cyber-Physical SOC (v4.0 Commercial ECharts)"
     color: "#050810"
@@ -129,6 +129,31 @@ ApplicationWindow {
             }
         }
 
+        QtObject {
+            id: webBridgeProxy
+            WebChannel.id: "studioBackend"
+            property string snapshotJson: studioBackend.snapshotJson
+            signal snapshotUpdated()
+            signal telemetrySampled(int tick, double latencyUs, double cbfMarginScaled)
+            function sendCopilotPrompt(prompt) { studioBackend.sendCopilotPrompt(prompt); }
+            function launchForgeFinetune(profile, epochs) { studioBackend.launchForgeFinetune(profile, epochs); }
+            function savePolicyYaml(yaml) { return studioBackend.savePolicyYaml(yaml); }
+            function pollManagerNow() { studioBackend.pollManagerNow(); }
+        }
+
+        Connections {
+            target: studioBackend
+            function onSnapshotUpdated() {
+                webBridgeProxy.snapshotJson = studioBackend.snapshotJson;
+                webBridgeProxy.snapshotUpdated();
+                socWebView.runJavaScript("if (window.applySnapshot) window.applySnapshot(" + studioBackend.snapshotJson + ");");
+            }
+            function onTelemetrySampled(tick, latUs, cbfPct) {
+                webBridgeProxy.telemetrySampled(tick, latUs, cbfPct);
+                socWebView.runJavaScript("if (window.pushLiveSample) window.pushLiveSample(" + latUs + "," + cbfPct + ");");
+            }
+        }
+
         WebEngineView {
             id: socWebView
             Layout.fillWidth: true
@@ -136,11 +161,14 @@ ApplicationWindow {
             backgroundColor: "#050810"
             url: "qrc:/sentinel/web/index.html?embedded=qt"
             webChannel: WebChannel {
-                registeredObjects: [studioBackend]
+                registeredObjects: [webBridgeProxy]
             }
             onLoadingChanged: function(loadRequest) {
                 if (loadRequest.status === WebEngineView.LoadSucceededStatus) {
-                    socWebView.runJavaScript("if (window.setActiveTab) window.setActiveTab(" + root.activeTab + ");");
+                    socWebView.runJavaScript(
+                        "if (window.setActiveTab) window.setActiveTab(" + root.activeTab + ");" +
+                        "if (window.applySnapshot) window.applySnapshot(" + studioBackend.snapshotJson + ");"
+                    );
                 }
             }
         }

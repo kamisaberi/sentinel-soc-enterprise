@@ -11,9 +11,11 @@ tests/CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.o: /ho
   generated_proto/model_ota.pb.h \
   /home/kami/sentinel-soc-enterprise/manager/include/manager/canary_ota_controller.hpp \
   /home/kami/sentinel-soc-enterprise/manager/include/manager/compliance_audit_engine.hpp \
+  /home/kami/sentinel-soc-enterprise/manager/include/manager/fleet_pki_authority.hpp \
   /home/kami/sentinel-soc-enterprise/manager/include/manager/fleet_registry.hpp \
   /home/kami/sentinel-soc-enterprise/manager/include/manager/killchain_correlator.hpp \
   /home/kami/sentinel-soc-enterprise/manager/include/manager/manager_server.hpp \
+  /home/kami/sentinel-soc-enterprise/manager/include/manager/rbac_auth_service.hpp \
   /home/kami/sentinel-soc-enterprise/manager/include/manager/trism_copilot_service.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/criteria_ast.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/crypto_mtls.hpp \
@@ -955,8 +957,6 @@ tests/test_manager_soc_core: libsentinel_soc_proto.a \
 
 shared/libsentinel_soc_common.a:
 
-manager/libsentinel_manager_core.a:
-
 libsentinel_soc_proto.a:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/syslimits.h:
@@ -1257,6 +1257,12 @@ libsentinel_soc_proto.a:
 
 /usr/include/openvino/core/core_visibility.hpp:
 
+/usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h:
+
+/usr/include/openvino/core/coordinate_diff.hpp:
+
+/usr/include/openvino/core/coordinate.hpp:
+
 /usr/include/c++/15/numeric:
 
 /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h:
@@ -1437,10 +1443,6 @@ generated_proto/copilot_trism.grpc.pb.h:
 
 /usr/include/math.h:
 
-/usr/include/c++/15/bits/stl_construct.h:
-
-/usr/include/c++/15/bits/ranges_algobase.h:
-
 /usr/include/c++/15/memory:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/stdarg.h:
@@ -1507,6 +1509,10 @@ generated_proto/copilot_trism.grpc.pb.h:
 
 /usr/include/google/protobuf/implicit_weak_message.h:
 
+/usr/include/c++/15/bits/stl_construct.h:
+
+/usr/include/c++/15/bits/ranges_algobase.h:
+
 /usr/include/c++/15/bits/ranges_cmp.h:
 
 /usr/include/c++/15/bits/unicode-data.h:
@@ -1539,23 +1545,9 @@ generated_proto/copilot_trism.grpc.pb.h:
 
 /usr/include/grpcpp/impl/rpc_service_method.h:
 
-/usr/include/c++/15/atomic:
+/usr/lib/x86_64-linux-gnu/libprotobuf.so:
 
-/usr/include/openvino/runtime/variable_state.hpp:
-
-/usr/include/c++/15/stdexcept:
-
-/usr/include/c++/15/bits/ranges_util.h:
-
-/usr/include/openvino/core/preprocess/preprocess_steps.hpp:
-
-/usr/include/c++/15/bits/ostream.h:
-
-/usr/include/c++/15/bits/stl_raw_storage_iter.h:
-
-/usr/include/x86_64-linux-gnu/bits/fp-logb.h:
-
-/usr/include/c++/15/array:
+/usr/include/c++/15/bits/node_handle.h:
 
 /usr/include/asm-generic/posix_types.h:
 
@@ -1635,12 +1627,6 @@ generated_proto/copilot_trism.pb.h:
 
 /usr/include/c++/15/bits/locale_facets_nonio.h:
 
-/usr/include/c++/15/bits/stl_map.h:
-
-/usr/include/c++/15/ratio:
-
-/usr/include/google/protobuf/stubs/stringpiece.h:
-
 /usr/include/c++/15/iosfwd:
 
 /usr/include/c++/15/bits/chrono_io.h:
@@ -1687,35 +1673,11 @@ generated_proto/model_ota.pb.h:
 
 /usr/include/grpcpp/security/tls_certificate_provider.h:
 
-/usr/include/c++/15/pstl/glue_memory_defs.h:
-
-/usr/include/grpc/support/cpu.h:
-
-/usr/include/nlohmann/detail/json_custom_base_class.hpp:
-
-/usr/lib/x86_64-linux-gnu/libprotobuf.so:
-
-/usr/include/c++/15/bits/node_handle.h:
-
 /usr/include/c++/15/bits/ostream_insert.h:
 
-/usr/include/absl/time/internal/cctz/include/cctz/civil_time_detail.h:
+manager/libsentinel_manager_core.a:
 
-/usr/include/alloca.h:
-
-/usr/include/c++/15/bits/atomic_timed_wait.h:
-
-/usr/include/x86_64-linux-gnu/bits/getopt_posix.h:
-
-/usr/include/google/protobuf/stubs/stl_util.h:
-
-/usr/include/c++/15/bits/charconv.h:
-
-/usr/include/google/protobuf/source_context.pb.h:
-
-/usr/include/c++/15/pstl/glue_algorithm_defs.h:
-
-/usr/include/c++/15/tr1/poly_laguerre.tcc:
+/home/kami/sentinel-soc-enterprise/manager/include/manager/fleet_pki_authority.hpp:
 
 /home/kami/sentinel-soc-enterprise/manager/include/manager/canary_ota_controller.hpp:
 
@@ -1753,6 +1715,18 @@ generated_proto/common.pb.h:
 
 /usr/include/asm-generic/errno-base.h:
 
+/usr/include/x86_64-linux-gnu/bits/getopt_posix.h:
+
+/usr/include/google/protobuf/stubs/stl_util.h:
+
+/usr/include/c++/15/bits/charconv.h:
+
+/usr/include/google/protobuf/source_context.pb.h:
+
+/usr/include/c++/15/pstl/glue_algorithm_defs.h:
+
+/usr/include/c++/15/tr1/poly_laguerre.tcc:
+
 /usr/include/c++/15/bits/range_access.h:
 
 /usr/include/grpcpp/impl/rpc_method.h:
@@ -1770,6 +1744,32 @@ generated_proto/common.pb.h:
 /usr/include/stdlib.h:
 
 /usr/include/c++/15/bits/locale_facets.tcc:
+
+/usr/include/absl/time/internal/cctz/include/cctz/civil_time_detail.h:
+
+/usr/include/alloca.h:
+
+/usr/include/c++/15/bits/atomic_timed_wait.h:
+
+/usr/lib/x86_64-linux-gnu/libabsl_borrowed_fixup_buffer.so:
+
+/usr/include/c++/15/bits/unique_lock.h:
+
+/usr/include/grpc/slice.h:
+
+/usr/include/nlohmann/detail/meta/is_sax.hpp:
+
+/usr/include/c++/15/bits/new_allocator.h:
+
+/usr/include/absl/base/macros.h:
+
+/usr/include/openvino/core/preprocess/preprocess_steps.hpp:
+
+/usr/include/c++/15/bits/ostream.h:
+
+/usr/include/c++/15/bits/stl_raw_storage_iter.h:
+
+/usr/include/c++/15/bits/ranges_util.h:
 
 /usr/include/assert.h:
 
@@ -1865,6 +1865,22 @@ generated_proto/common.pb.h:
 
 /usr/include/absl/base/log_severity.h:
 
+/usr/include/x86_64-linux-gnu/bits/fp-logb.h:
+
+/usr/include/c++/15/array:
+
+/usr/include/c++/15/atomic:
+
+/usr/include/c++/15/bits/stl_map.h:
+
+/usr/include/google/protobuf/stubs/stringpiece.h:
+
+/usr/include/c++/15/ratio:
+
+/usr/include/openvino/runtime/variable_state.hpp:
+
+/usr/include/c++/15/stdexcept:
+
 /home/kami/sentinel-soc-enterprise/manager/include/manager/trism_copilot_service.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/typesizes.h:
@@ -1880,6 +1896,10 @@ generated_proto/common.pb.h:
 /usr/include/c++/15/bits/fs_ops.h:
 
 /usr/include/c++/15/bits/concept_check.h:
+
+/usr/include/c++/15/bits/cpp_type_traits.h:
+
+/usr/include/grpc/impl/codegen/connectivity_state.h:
 
 /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
 
@@ -1914,18 +1934,6 @@ generated_proto/common.pb.h:
 /usr/include/c++/15/bits/functional_hash.h:
 
 /usr/include/c++/15/bits/basic_ios.h:
-
-/usr/include/c++/15/bits/cpp_type_traits.h:
-
-/usr/include/grpc/impl/codegen/connectivity_state.h:
-
-/usr/lib/x86_64-linux-gnu/libabsl_borrowed_fixup_buffer.so:
-
-/usr/include/c++/15/bits/unique_lock.h:
-
-/usr/include/grpc/slice.h:
-
-/usr/include/nlohmann/detail/meta/is_sax.hpp:
 
 /usr/include/x86_64-linux-gnu/c++/15/bits/c++allocator.h:
 
@@ -2031,9 +2039,11 @@ generated_proto/fleet.pb.h:
 
 /usr/include/grpcpp/support/slice.h:
 
-/usr/include/absl/base/macros.h:
+/usr/include/c++/15/pstl/glue_memory_defs.h:
 
-/usr/include/c++/15/bits/new_allocator.h:
+/usr/include/grpc/support/cpu.h:
+
+/usr/include/nlohmann/detail/json_custom_base_class.hpp:
 
 /usr/include/c++/15/bits/basic_ios.tcc:
 
@@ -2114,6 +2124,8 @@ generated_proto/fleet.pb.h:
 /usr/include/c++/15/tr1/riemann_zeta.tcc:
 
 /usr/lib/x86_64-linux-gnu/libabsl_cord.so:
+
+/home/kami/sentinel-soc-enterprise/manager/include/manager/rbac_auth_service.hpp:
 
 /usr/include/c++/15/tr1/special_function_util.h:
 
@@ -2459,6 +2471,10 @@ generated_proto/intelligence.pb.h:
 
 /usr/include/grpcpp/support/interceptor.h:
 
+/usr/include/nlohmann/detail/meta/identity_tag.hpp:
+
+/usr/include/grpcpp/support/method_handler.h:
+
 /usr/include/x86_64-linux-gnu/bits/unistd_ext.h:
 
 /usr/include/c++/15/bits/uniform_int_dist.h:
@@ -2551,10 +2567,6 @@ generated_proto/intelligence.pb.h:
 
 /usr/include/nlohmann/detail/meta/detected.hpp:
 
-/usr/include/grpcpp/support/method_handler.h:
-
-/usr/include/nlohmann/detail/meta/identity_tag.hpp:
-
 /usr/include/nlohmann/detail/meta/std_fs.hpp:
 
 /usr/include/nlohmann/detail/meta/type_traits.hpp:
@@ -2586,9 +2598,3 @@ generated_proto/intelligence.pb.h:
 /usr/include/openvino/core/axis_set.hpp:
 
 /usr/include/openvino/core/axis_vector.hpp:
-
-/usr/include/openvino/core/coordinate.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h:
-
-/usr/include/openvino/core/coordinate_diff.hpp:

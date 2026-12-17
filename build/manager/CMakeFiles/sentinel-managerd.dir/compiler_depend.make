@@ -9,9 +9,11 @@ manager/CMakeFiles/sentinel-managerd.dir/src/main.cpp.o: /home/kami/sentinel-soc
   generated_proto/model_ota.pb.h \
   /home/kami/sentinel-soc-enterprise/manager/include/manager/canary_ota_controller.hpp \
   /home/kami/sentinel-soc-enterprise/manager/include/manager/compliance_audit_engine.hpp \
+  /home/kami/sentinel-soc-enterprise/manager/include/manager/fleet_pki_authority.hpp \
   /home/kami/sentinel-soc-enterprise/manager/include/manager/fleet_registry.hpp \
   /home/kami/sentinel-soc-enterprise/manager/include/manager/killchain_correlator.hpp \
   /home/kami/sentinel-soc-enterprise/manager/include/manager/manager_server.hpp \
+  /home/kami/sentinel-soc-enterprise/manager/include/manager/rbac_auth_service.hpp \
   /home/kami/sentinel-soc-enterprise/manager/include/manager/trism_copilot_service.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/criteria_ast.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/crypto_mtls.hpp \
@@ -860,8 +862,6 @@ manager/sentinel-managerd: libsentinel_soc_proto.a \
   manager/libsentinel_manager_core.a
 
 
-manager/libsentinel_manager_core.a:
-
 manager/CMakeFiles/sentinel-managerd.dir/src/main.cpp.o:
 
 /usr/lib/x86_64-linux-gnu/libz.so:
@@ -1250,7 +1250,7 @@ libsentinel_soc_proto.a:
 
 /usr/include/openvino/core/preprocess/resize_algorithm.hpp:
 
-/usr/include/grpcpp/impl/codegen/sync.h:
+/usr/include/openvino/core/preprocess/postprocess_steps.hpp:
 
 /usr/include/c++/15/numeric:
 
@@ -1288,6 +1288,16 @@ libsentinel_soc_proto.a:
 
 /usr/include/c++/15/bits/exception_ptr.h:
 
+/usr/lib/x86_64-linux-gnu/libabsl_log_internal_message.so.20260107:
+
+/usr/lib/x86_64-linux-gnu/libc.so:
+
+/usr/lib/x86_64-linux-gnu/Scrt1.o:
+
+/usr/include/openvino/core/preprocess/output_tensor_info.hpp:
+
+/usr/include/c++/15/deque:
+
 /usr/include/c++/15/ctime:
 
 /usr/include/c++/15/stdlib.h:
@@ -1317,16 +1327,6 @@ libsentinel_soc_proto.a:
 /usr/include/c++/15/bits/valarray_array.h:
 
 /usr/include/c++/15/bits/utility.h:
-
-/usr/lib/x86_64-linux-gnu/libabsl_log_internal_message.so.20260107:
-
-/usr/lib/x86_64-linux-gnu/libc.so:
-
-/usr/lib/x86_64-linux-gnu/Scrt1.o:
-
-/usr/include/c++/15/deque:
-
-/usr/include/openvino/core/preprocess/output_tensor_info.hpp:
 
 /usr/include/google/protobuf/io/coded_stream.h:
 
@@ -1426,10 +1426,6 @@ libsentinel_soc_proto.a:
 
 /usr/include/math.h:
 
-/usr/include/c++/15/bits/stl_construct.h:
-
-/usr/include/c++/15/bits/ranges_algobase.h:
-
 /usr/include/c++/15/memory:
 
 /usr/include/google/protobuf/stubs/platform_macros.h:
@@ -1478,6 +1474,10 @@ libsentinel_soc_proto.a:
 
 /usr/include/c++/15/bits/this_thread_sleep.h:
 
+/usr/include/c++/15/bits/stl_construct.h:
+
+/usr/include/c++/15/bits/ranges_algobase.h:
+
 /usr/include/c++/15/bits/ranges_cmp.h:
 
 /usr/include/c++/15/bits/unicode-data.h:
@@ -1502,9 +1502,15 @@ libsentinel_soc_proto.a:
 
 /usr/include/c++/15/bits/ostream_insert.h:
 
-/usr/include/grpcpp/security/tls_certificate_provider.h:
+/usr/include/c++/15/bits/ostream.tcc:
 
-/usr/include/c++/15/bits/concept_check.h:
+/usr/include/grpcpp/impl/codegen/interceptor_common.h:
+
+/usr/include/google/protobuf/arenaz_sampler.h:
+
+/usr/include/x86_64-linux-gnu/c++/15/bits/atomic_word.h:
+
+/usr/include/grpcpp/impl/rpc_service_method.h:
 
 /usr/include/c++/15/atomic:
 
@@ -1513,6 +1519,12 @@ libsentinel_soc_proto.a:
 /usr/include/c++/15/stdexcept:
 
 /usr/include/c++/15/bits/ranges_util.h:
+
+/usr/include/openvino/core/preprocess/preprocess_steps.hpp:
+
+/usr/include/c++/15/bits/ostream.h:
+
+/usr/include/c++/15/bits/stl_raw_storage_iter.h:
 
 /usr/include/x86_64-linux-gnu/bits/fp-logb.h:
 
@@ -1527,12 +1539,6 @@ libsentinel_soc_proto.a:
 /usr/include/c++/15/concepts:
 
 /usr/include/google/protobuf/endian.h:
-
-/usr/lib/x86_64-linux-gnu/libabsl_strings_internal.so:
-
-/usr/lib/x86_64-linux-gnu/libabsl_log_severity.so:
-
-/usr/include/c++/15/bits/fs_ops.h:
 
 /usr/include/asm-generic/bitsperlong.h:
 
@@ -1630,19 +1636,11 @@ generated_proto/copilot_trism.pb.h:
 
 /usr/include/c++/15/iomanip:
 
-/home/kami/sentinel-soc-enterprise/manager/include/manager/trism_copilot_service.hpp:
+/usr/include/c++/15/bits/deque.tcc:
 
-/usr/include/x86_64-linux-gnu/bits/typesizes.h:
-
-/usr/include/nlohmann/detail/json_ref.hpp:
-
-/usr/include/grpcpp/support/channel_arguments.h:
+/usr/include/absl/base/options.h:
 
 /usr/include/absl/base/config.h:
-
-/usr/include/c++/15/bits/version.h:
-
-/home/kami/sentinel-soc-enterprise/manager/include/manager/compliance_audit_engine.hpp:
 
 /usr/include/openvino/core/descriptor/tensor.hpp:
 
@@ -1670,14 +1668,6 @@ generated_proto/model_ota.pb.h:
 
 /usr/include/grpcpp/impl/rpc_method.h:
 
-/usr/include/absl/synchronization/internal/create_thread_identity.h:
-
-/usr/include/openvino/core/preprocess/input_tensor_info.hpp:
-
-/usr/include/c++/15/bits/deque.tcc:
-
-/usr/include/absl/base/options.h:
-
 /usr/include/absl/time/internal/cctz/include/cctz/civil_time_detail.h:
 
 /usr/include/alloca.h:
@@ -1685,6 +1675,12 @@ generated_proto/model_ota.pb.h:
 /usr/include/x86_64-linux-gnu/bits/siginfo-arch.h:
 
 /usr/include/c++/15/bits/atomic_timed_wait.h:
+
+manager/libsentinel_manager_core.a:
+
+/home/kami/sentinel-soc-enterprise/manager/include/manager/fleet_pki_authority.hpp:
+
+/usr/include/nlohmann/detail/meta/identity_tag.hpp:
 
 /usr/lib/x86_64-linux-gnu/libabsl_demangle_rust.so:
 
@@ -1709,6 +1705,16 @@ generated_proto/common.pb.h:
 /usr/include/features.h:
 
 /usr/include/c++/15/bits/stl_iterator_base_types.h:
+
+/usr/include/openvino/core/preprocess/input_tensor_info.hpp:
+
+/usr/include/absl/synchronization/internal/create_thread_identity.h:
+
+/home/kami/sentinel-soc-enterprise/manager/include/manager/compliance_audit_engine.hpp:
+
+/usr/include/c++/15/bits/version.h:
+
+/usr/include/grpcpp/security/tls_certificate_provider.h:
 
 /usr/include/c++/15/pstl/glue_memory_defs.h:
 
@@ -1763,12 +1769,6 @@ generated_proto/common.pb.h:
 /usr/include/google/protobuf/generated_message_bases.h:
 
 /usr/include/c++/15/cmath:
-
-/usr/include/openvino/core/preprocess/preprocess_steps.hpp:
-
-/usr/include/c++/15/bits/stl_raw_storage_iter.h:
-
-/usr/include/c++/15/bits/ostream.h:
 
 /usr/include/c++/15/optional:
 
@@ -1846,6 +1846,38 @@ generated_proto/common.pb.h:
 
 /usr/include/absl/base/log_severity.h:
 
+/usr/lib/x86_64-linux-gnu/libabsl_borrowed_fixup_buffer.so:
+
+/usr/include/c++/15/bits/unique_lock.h:
+
+/usr/include/grpc/slice.h:
+
+/usr/include/nlohmann/detail/meta/is_sax.hpp:
+
+/usr/include/google/protobuf/implicit_weak_message.h:
+
+/usr/include/openvino/core/extension.hpp:
+
+/home/kami/sentinel-soc-enterprise/manager/include/manager/trism_copilot_service.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/typesizes.h:
+
+/usr/include/nlohmann/detail/json_ref.hpp:
+
+/usr/include/grpcpp/support/channel_arguments.h:
+
+/usr/lib/x86_64-linux-gnu/libabsl_strings_internal.so:
+
+/usr/lib/x86_64-linux-gnu/libabsl_log_severity.so:
+
+/usr/include/c++/15/bits/fs_ops.h:
+
+/usr/include/c++/15/bits/concept_check.h:
+
+/usr/include/c++/15/bits/cpp_type_traits.h:
+
+/usr/include/grpc/impl/codegen/connectivity_state.h:
+
 /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
 
 /usr/include/x86_64-linux-gnu/bits/semaphore.h:
@@ -1885,26 +1917,6 @@ generated_proto/common.pb.h:
 /usr/include/c++/15/bits/functional_hash.h:
 
 /usr/include/c++/15/bits/basic_ios.h:
-
-/usr/include/c++/15/pstl/pstl_config.h:
-
-/usr/include/c++/15/bits/basic_ios.tcc:
-
-/usr/include/c++/15/bits/cpp_type_traits.h:
-
-/usr/include/grpc/impl/codegen/connectivity_state.h:
-
-/usr/lib/x86_64-linux-gnu/libabsl_borrowed_fixup_buffer.so:
-
-/usr/include/c++/15/bits/unique_lock.h:
-
-/usr/include/grpc/slice.h:
-
-/usr/include/nlohmann/detail/meta/is_sax.hpp:
-
-/usr/include/google/protobuf/implicit_weak_message.h:
-
-/usr/include/openvino/core/extension.hpp:
 
 /usr/include/x86_64-linux-gnu/c++/15/bits/c++allocator.h:
 
@@ -2026,15 +2038,11 @@ generated_proto/fleet.pb.h:
 
 /usr/include/c++/15/bits/new_allocator.h:
 
-/usr/include/c++/15/bits/ostream.tcc:
+/usr/include/c++/15/bits/basic_ios.tcc:
 
-/usr/include/grpcpp/impl/codegen/interceptor_common.h:
+/usr/include/c++/15/pstl/pstl_config.h:
 
-/usr/include/google/protobuf/arenaz_sampler.h:
-
-/usr/include/x86_64-linux-gnu/c++/15/bits/atomic_word.h:
-
-/usr/include/grpcpp/impl/rpc_service_method.h:
+/usr/include/grpcpp/impl/codegen/sync.h:
 
 /usr/include/c++/15/ranges:
 
@@ -2105,6 +2113,8 @@ generated_proto/fleet.pb.h:
 /usr/include/c++/15/tr1/riemann_zeta.tcc:
 
 /usr/lib/x86_64-linux-gnu/libabsl_cord.so:
+
+/home/kami/sentinel-soc-enterprise/manager/include/manager/rbac_auth_service.hpp:
 
 /usr/include/c++/15/tr1/special_function_util.h:
 
@@ -2490,8 +2500,6 @@ generated_proto/fleet.pb.h:
 
 /usr/include/nlohmann/detail/meta/detected.hpp:
 
-/usr/include/nlohmann/detail/meta/identity_tag.hpp:
-
 /usr/include/nlohmann/detail/meta/std_fs.hpp:
 
 /usr/include/nlohmann/detail/meta/type_traits.hpp:
@@ -2569,5 +2577,3 @@ generated_proto/intelligence.pb.h:
 /usr/include/openvino/opsets/opset.hpp:
 
 /usr/include/openvino/core/preprocess/output_model_info.hpp:
-
-/usr/include/openvino/core/preprocess/postprocess_steps.hpp:

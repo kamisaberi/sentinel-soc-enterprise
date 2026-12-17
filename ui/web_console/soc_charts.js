@@ -26,7 +26,7 @@ let tickSeq = 0;
 const charts = {};
 function getChart(id) {
   const el = document.getElementById(id);
-  if (!el || !window.echarts) return null;
+  if (!el || !window.echarts || el.clientWidth < 10 || el.clientHeight < 10) return null;
   if (!charts[id]) charts[id] = echarts.init(el, null, { renderer: 'canvas' });
   return charts[id];
 }
@@ -43,43 +43,97 @@ window.addEventListener('resize', () => Object.values(charts).forEach(c => c && 
 function renderTopologyChart() {
   const c = getChart('chartTopology');
   if (!c) return;
-  const vm2 = state.fleetNodes.find(n => (n.nodeId || n.node_id || '').includes('vm2')) || {};
-  const vm3 = state.fleetNodes.find(n => (n.nodeId || n.node_id || '').includes('vm3')) || {};
-  const nodes = [
-    { name: 'VM-4 Kali\n10.50.0.40', x: 100, y: 150, symbolSize: 46, itemStyle: { color: '#3b0a18', borderColor: '#f43f5e', borderWidth: 2 }, detail: 'Adversary Campaign Host' },
-    { name: 'VM-2 Canary\n10.50.0.20', x: 350, y: 65, symbolSize: 50, itemStyle: { color: '#0c2742', borderColor: '#38bdf8', borderWidth: 2 }, detail: `W^X Kills: ${vm2.wxKills ?? state.totalWxKills} | XDP Drops: ${vm2.xdpDrops ?? state.totalXdpDrops} | ${vm2.modelVersion || 'v1.0.0'}` },
-    { name: 'VM-3 OT/CPS\n10.50.0.30', x: 350, y: 235, symbolSize: 50, itemStyle: { color: '#1b1538', borderColor: '#a78bfa', borderWidth: 2 }, detail: `CBF Blocks: ${vm3.cbfBlocks ?? state.totalCbfBlocks} | HoneyNet: ${vm3.honeynetLures ?? state.totalHoneynetLures} | ${vm3.modelVersion || 'v1.0.0'}` },
-    { name: 'VM-1 Manager\n10.50.0.10', x: 620, y: 150, symbolSize: 56, itemStyle: { color: '#063325', borderColor: '#10b981', borderWidth: 2.5 }, detail: `Seats: ${state.activeSeats}/${state.licensedSeats} | .slab Records: ${state.slabRecords}` }
-  ];
-  c.setOption({
-    tooltip: { backgroundColor: '#0b1222', borderColor: '#38bdf8', textStyle: { color: '#f8fafc', fontSize: 12 }, formatter: p => p.data.detail ? `<b>${p.name.replace('\n',' ')}</b><br/>${p.data.detail}` : p.name },
-    xAxis: { min: 0, max: 720, show: false },
-    yAxis: { min: 0, max: 300, show: false },
-    grid: { left: 10, right: 10, top: 10, bottom: 10 },
-    series: [
-      {
-        type: 'lines', coordinateSystem: 'cartesian2d', zlevel: 1,
-        effect: { show: true, period: 3.2, trailLength: 0.35, symbol: 'arrow', symbolSize: 7 },
-        lineStyle: { width: 2, opacity: 0.65, curveness: 0.12 },
-        data: [
-          { coords: [[100,150],[350,65]], lineStyle: { color: '#f43f5e', type: 'dashed' } },
-          { coords: [[100,150],[350,235]], lineStyle: { color: '#f43f5e', type: 'dashed' } },
-          { coords: [[350,65],[620,150]], lineStyle: { color: '#10b981' } },
-          { coords: [[350,235],[620,150]], lineStyle: { color: '#38bdf8' } }
-        ]
+
+  const fleet = state.fleetNodes || [];
+  const incs = state.incidents || [];
+
+  const nodes = [{
+    name: 'VM-1 Manager\n10.50.0.10',
+    x: 640, y: 150, symbolSize: 44,
+    itemStyle: { color: state.connected ? '#064e3b' : '#3b0a18', borderColor: state.connected ? '#10b981' : '#f43f5e', borderWidth: 2.5 },
+    detail: state.connected ? `ONLINE | Seats: ${state.activeSeats}/${state.licensedSeats} | .slab: ${state.slabRecords}` : 'Manager Disconnected'
+  }];
+  const links = [];
+
+  // Dynamically render ONLY actually enrolled Client nodes from fleetNodes
+  fleet.forEach((n, idx) => {
+    const nid = n.nodeId || n.node_id || ('node-' + idx);
+    const yPos = fleet.length === 1 ? 150 : (65 + idx * (170 / Math.max(1, fleet.length - 1)));
+    const isCanary = (n.cohort || '') === 'canary';
+    const online = n.online !== false;
+    nodes.push({
+      name: `${nid}\n(${n.cohort || 'prod'})`,
+      x: 360, y: yPos, symbolSize: 36,
+      itemStyle: {
+        color: !online ? '#1e293b' : (isCanary ? '#0c2742' : '#1b1538'),
+        borderColor: !online ? '#64748b' : (isCanary ? '#38bdf8' : '#a78bfa'),
+        borderWidth: 2.2
       },
-      {
-        type: 'graph', coordinateSystem: 'cartesian2d', zlevel: 2,
-        label: { show: true, position: 'bottom', color: '#e2e8f0', fontSize: 11, fontFamily: 'monospace' },
-        data: nodes
-      }
-    ]
-  }, false);
+      detail: `${online ? 'ONLINE' : 'OFFLINE'} | Model: ${n.modelVersion || n.model_version || 'v1.0.0'} | XDP: ${n.xdpDrops ?? n.ebpf_drops ?? 0} | W^X: ${n.wxKills ?? n.wx_sigkills ?? 0} | CBF: ${n.cbfBlocks ?? n.cbf_interventions ?? 0}`
+    });
+    links.push({
+      source: `${nid}\n(${n.cohort || 'prod'})`,
+      target: 'VM-1 Manager\n10.50.0.10',
+      lineStyle: { color: online ? (isCanary ? '#38bdf8' : '#10b981') : '#475569', width: 2.4, curveness: 0.12 }
+    });
+  });
+
+  // Dynamically render Adversary node(s) ONLY when real correlated incidents exist
+  incs.forEach((inc, idx) => {
+    const atkIp = inc.attackerIp || inc.attacker_ip || ('attacker-' + idx);
+    const atkLabel = `Attacker\n${atkIp}`;
+    const yAtk = incs.length === 1 ? 150 : (75 + idx * 140);
+    nodes.push({
+      name: atkLabel, x: 95, y: yAtk, symbolSize: 34,
+      itemStyle: { color: '#3b0a18', borderColor: '#f43f5e', borderWidth: 2.2 },
+      detail: `Incident ${inc.incidentId || inc.incident_id} | Raw Alerts: ${inc.rawAlerts ?? inc.raw_alerts} | Status: ${inc.status}`
+    });
+    fleet.forEach((n, fidx) => {
+      const nid = n.nodeId || n.node_id || ('node-' + fidx);
+      links.push({
+        source: atkLabel,
+        target: `${nid}\n(${n.cohort || 'prod'})`,
+        lineStyle: { color: '#f43f5e', type: 'dashed', width: 2, curveness: 0.15 }
+      });
+    });
+  });
+
+  c.setOption({
+    title: fleet.length === 0 ? {
+      text: 'No Client Nodes Enrolled — Start sentinel-agentd on VM-2 / VM-3',
+      left: 'center', bottom: 8, textStyle: { color: '#64748b', fontSize: 11, fontWeight: 'normal' }
+    } : { text: '' },
+    tooltip: {
+      backgroundColor: '#0b1222', borderColor: '#38bdf8', textStyle: { color: '#f8fafc', fontSize: 12 },
+      formatter: p => p.data && p.data.detail ? `<b>${p.name.replace('\n', ' ')}</b><br/>${p.data.detail}` : p.name
+    },
+    series: [{
+      type: 'graph',
+      layout: 'none',
+      roam: false,
+      left: 105, right: 105, top: 28, bottom: 44,
+      edgeSymbol: ['circle', 'arrow'],
+      edgeSymbolSize: [4, 9],
+      label: { show: true, position: 'bottom', distance: 6, color: '#e2e8f0', fontSize: 10.5, fontFamily: 'monospace' },
+      data: nodes,
+      links: links
+    }]
+  }, true);
 }
 
 function renderDonutChart() {
   const c = getChart('chartDonut');
   if (!c) return;
+  const total = state.totalXdpDrops + state.trismBlocked + state.totalCbfBlocks + state.totalWxKills + state.totalHoneynetLures;
+  const pieData = total > 0 ? [
+    { name: `eBPF/XDP (${state.totalXdpDrops})`, value: state.totalXdpDrops, itemStyle: { color: '#10b981' } },
+    { name: `TRiSM (${state.trismBlocked})`, value: state.trismBlocked, itemStyle: { color: '#a78bfa' } },
+    { name: `OT/CBF (${state.totalCbfBlocks})`, value: state.totalCbfBlocks, itemStyle: { color: '#f59e0b' } },
+    { name: `W^X (${state.totalWxKills})`, value: state.totalWxKills, itemStyle: { color: '#f43f5e' } },
+    { name: `HoneyNet (${state.totalHoneynetLures})`, value: state.totalHoneynetLures, itemStyle: { color: '#38bdf8' } }
+  ] : [
+    { name: 'Idle / Clean Baseline', value: 1, itemStyle: { color: '#1e293b' } }
+  ];
   c.setOption({
     tooltip: { trigger: 'item', backgroundColor: '#0b1222', borderColor: '#38bdf8', textStyle: { color: '#f8fafc' } },
     legend: { right: 8, top: 'center', orient: 'vertical', textStyle: { color: '#cbd5e1', fontSize: 11 } },
@@ -87,15 +141,9 @@ function renderDonutChart() {
       name: 'Enforcement', type: 'pie', radius: ['50%', '78%'], center: ['36%', '50%'],
       itemStyle: { borderRadius: 6, borderColor: '#0d1424', borderWidth: 2 },
       label: { show: false },
-      data: [
-        { name: 'eBPF/XDP Drops', value: state.totalXdpDrops, itemStyle: { color: '#10b981' } },
-        { name: 'TRiSM AI Blocks', value: state.trismBlocked, itemStyle: { color: '#a78bfa' } },
-        { name: 'OT/CBF Blocks', value: state.totalCbfBlocks, itemStyle: { color: '#f59e0b' } },
-        { name: 'W^X SIGKILL', value: state.totalWxKills, itemStyle: { color: '#f43f5e' } },
-        { name: 'HoneyNet Lures', value: state.totalHoneynetLures, itemStyle: { color: '#38bdf8' } }
-      ]
+      data: pieData
     }]
-  });
+  }, true);
 }
 
 function renderStreamChart() {
@@ -314,10 +362,12 @@ function pushSample(latUs, cbfPct) {
   if (streamTicks.length > 50) { streamTicks.shift(); streamLat.shift(); streamCbf.shift(); }
 }
 
-function applySnapshot(s) {
+for (let i = 0; i < 12; ++i) pushSample(8.5, 45.0);
+window.pushLiveSample = function(latUs, cbfPct) { pushSample(latUs, cbfPct); if (activeTab === 0) renderStreamChart(); };
+window.applySnapshot = function(s) {
   state = { ...state, ...s };
   renderAllCharts();
-}
+};
 
 function sendChat(overridePrompt) {
   const inp = document.getElementById('promptInput');
@@ -363,7 +413,7 @@ async function pollBrowser() {
     let xdp = 0, wx = 0, cbf = 0, hn = 0;
     nodes.forEach(n => { xdp += n.ebpf_drops || 0; wx += n.wx_sigkills || 0; cbf += n.cbf_interventions || 0; hn += n.honeynet_lures || 0; });
     pushSample(state.latestOpenVinoUs, state.latestCbfMargin * 100);
-    applySnapshot({
+    window.applySnapshot({
       activeSeats: h.active_nodes, licensedSeats: h.licensed_seats,
       slabIntact: h.slab_intact, slabRecords: h.slab_records, slabHead: sl.head, slabList: [...(sl.records || [])].reverse(),
       fleetNodes: nodes, incidents: inc.incidents || [], totalIncidents: (inc.incidents || []).length,
@@ -382,13 +432,13 @@ if (isQt && typeof qt !== 'undefined' && qt.webChannelTransport) {
   new QWebChannel(qt.webChannelTransport, channel => {
     qtBridge = channel.objects.studioBackend;
     qtBridge.snapshotUpdated.connect(() => {
-      try { applySnapshot(JSON.parse(qtBridge.snapshotJson)); } catch (e) {}
+      try { window.applySnapshot(JSON.parse(qtBridge.snapshotJson)); } catch (e) {}
     });
     qtBridge.telemetrySampled.connect((tick, latUs, cbfPct) => {
       pushSample(latUs, cbfPct);
       if (activeTab === 0) renderStreamChart();
     });
-    try { applySnapshot(JSON.parse(qtBridge.snapshotJson)); } catch (e) {}
+    try { window.applySnapshot(JSON.parse(qtBridge.snapshotJson)); } catch (e) {}
   });
 } else {
   pollBrowser();

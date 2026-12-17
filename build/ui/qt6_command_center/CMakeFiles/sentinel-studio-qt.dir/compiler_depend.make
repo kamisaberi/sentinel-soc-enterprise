@@ -2434,6 +2434,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
   /usr/include/x86_64-linux-gnu/c++/15/bits/time_members.h \
   /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
   /usr/include/x86_64-linux-gnu/gnu/stubs.h \
+  /usr/include/x86_64-linux-gnu/qt6/QtCore/QEventLoop \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QFile \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QFlags \
   /usr/include/x86_64-linux-gnu/qt6/QtCore/QIODevice \
@@ -3065,6 +3066,8 @@ shared/libsentinel_soc_common.a:
 libsentinel_soc_proto.a:
 
 /usr/include/x86_64-linux-gnu/qt6/QtCore/QFile:
+
+/usr/include/x86_64-linux-gnu/qt6/QtCore/QEventLoop:
 
 /usr/include/nlohmann/thirdparty/hedley/hedley_undef.hpp:
 
