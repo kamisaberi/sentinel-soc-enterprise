@@ -1,4 +1,4 @@
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Quick QuickControls2 Charts Svg Network)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Quick QuickControls2 WebEngineQuick WebChannel Svg Network)
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
@@ -21,7 +21,8 @@ target_link_libraries(sentinel-studio-qt PRIVATE
     Qt6::Widgets
     Qt6::Quick
     Qt6::QuickControls2
-    Qt6::Charts
+    Qt6::WebEngineQuick
+    Qt6::WebChannel
     Qt6::Svg
     Qt6::Network
 )

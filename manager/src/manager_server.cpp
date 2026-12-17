@@ -698,17 +698,26 @@ void ManagerServer::https_server_loop() {
 
                 std::string content_type = "application/json";
                 std::string payload;
+                auto serve_static = [&](const std::filesystem::path& fpath, const std::string& ctype) -> bool {
+                    if (!std::filesystem::exists(fpath)) return false;
+                    std::ifstream ifs(fpath, std::ios::binary);
+                    std::ostringstream ss;
+                    ss << ifs.rdbuf();
+                    payload = ss.str();
+                    content_type = ctype;
+                    return true;
+                };
+
                 if (path == "/" || path == "/index.html") {
-                    const auto idx = std::filesystem::path(cfg_.web_root_dir) / "index.html";
-                    if (std::filesystem::exists(idx)) {
-                        std::ifstream ifs(idx);
-                        std::ostringstream ss;
-                        ss << ifs.rdbuf();
-                        payload = ss.str();
-                        content_type = "text/html; charset=utf-8";
-                    } else {
+                    if (!serve_static(std::filesystem::path(cfg_.web_root_dir) / "index.html", "text/html; charset=utf-8")) {
                         payload = handle_http_request(method, "/api/v1/health", body);
                     }
+                } else if (path == "/vendor/echarts.min.js") {
+                    serve_static(std::filesystem::path(cfg_.web_root_dir) / "vendor/echarts.min.js", "application/javascript; charset=utf-8");
+                } else if (path == "/soc_charts.js") {
+                    serve_static(std::filesystem::path(cfg_.web_root_dir) / "soc_charts.js", "application/javascript; charset=utf-8");
+                } else if (path == "/soc_styles.css") {
+                    serve_static(std::filesystem::path(cfg_.web_root_dir) / "soc_styles.css", "text/css; charset=utf-8");
                 } else {
                     payload = handle_http_request(method, path, body);
                 }
@@ -721,7 +730,13 @@ void ManagerServer::https_server_loop() {
                      << "Connection: close\r\n\r\n"
                      << payload;
                 const auto resp_str = http.str();
-                (void)SSL_write(ssl, resp_str.data(), static_cast<int>(resp_str.size()));
+                std::size_t sent = 0;
+                while (sent < resp_str.size()) {
+                    const int chunk = static_cast<int>(std::min<std::size_t>(32768, resp_str.size() - sent));
+                    const int w = SSL_write(ssl, resp_str.data() + sent, chunk);
+                    if (w <= 0) break;
+                    sent += static_cast<std::size_t>(w);
+                }
             }
             SSL_shutdown(ssl);
         }

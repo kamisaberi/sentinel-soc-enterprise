@@ -12,7 +12,6 @@
         <file>qml/SentinelStyle/MenuBarItem.qml</file>
         <file>qml/SentinelStyle/Menu.qml</file>
         <file>qml/SentinelStyle/MenuItem.qml</file>
-        <file>qml/SentinelStyle/MenuSeparator.qml</file>
         <file>qml/SentinelStyle/TextField.qml</file>
         <file>qml/SentinelStyle/SpinBox.qml</file>
         <file>qml/SentinelStyle/ScrollBar.qml</file>
@@ -21,11 +20,11 @@
         <file>qml/Main.qml</file>
         <file>qml/components/GlassCard.qml</file>
         <file>qml/components/NavRailItem.qml</file>
-        <file>qml/views/MissionOverviewView.qml</file>
-        <file>qml/views/KillChainXaiView.qml</file>
-        <file>qml/views/ForgeOtaView.qml</file>
-        <file>qml/views/CopilotTrismView.qml</file>
-        <file>qml/views/SlabVaultView.qml</file>
-        <file>qml/views/ComplianceView.qml</file>
+    </qresource>
+    <qresource prefix="/sentinel/web">
+        <file alias="index.html">../web_console/index.html</file>
+        <file alias="soc_charts.js">../web_console/soc_charts.js</file>
+        <file alias="soc_styles.css">../web_console/soc_styles.css</file>
+        <file alias="vendor/echarts.min.js">../web_console/vendor/echarts.min.js</file>
     </qresource>
 </RCC>

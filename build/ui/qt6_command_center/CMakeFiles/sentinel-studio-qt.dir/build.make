@@ -71,6 +71,10 @@ include ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/flags.make
 
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/resources.qrc
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: ui/qt6_command_center/CMakeFiles/sentinel-studio-qt_autogen.dir/AutoRcc_resources_EWIEGA46WW_Info.json
+ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/web_console/soc_styles.css
+ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/web_console/soc_charts.js
+ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/web_console/index.html
+ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/web_console/vendor/echarts.min.js
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/Main.qml
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/ScrollBar.qml
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/TextField.qml
@@ -80,16 +84,9 @@ ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/MenuBarItem.qml
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/Menu.qml
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/ToolTip.qml
-ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/MenuSeparator.qml
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/qmldir
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/MenuItem.qml
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/Button.qml
-ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/views/MissionOverviewView.qml
-ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/views/SlabVaultView.qml
-ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/views/ComplianceView.qml
-ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/views/ForgeOtaView.qml
-ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/views/KillChainXaiView.qml
-ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/views/CopilotTrismView.qml
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/components/GlassCard.qml
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/components/NavRailItem.qml
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/icons/vault.svg
@@ -179,8 +176,9 @@ ui/qt6_command_center/sentinel-studio-qt: ui/qt6_command_center/CMakeFiles/senti
 ui/qt6_command_center/sentinel-studio-qt: ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/build.make
 ui/qt6_command_center/sentinel-studio-qt: ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/compiler_depend.ts
 ui/qt6_command_center/sentinel-studio-qt: shared/libsentinel_soc_common.a
+ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.10.2
 ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libQt6QuickControls2.so.6.10.2
-ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libQt6Charts.so.6.10.2
+ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libQt6WebEngineQuick.so.6.10.2
 ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libQt6Svg.so.6.10.2
 ui/qt6_command_center/sentinel-studio-qt: libsentinel_soc_proto.a
 ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libgrpc++.so
@@ -252,12 +250,14 @@ ui/qt6_command_center/sentinel-studio-qt: /usr/lib/libopenvino.so.2024.0.0
 ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libyaml-cpp.so
 ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libssl.so
 ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libcrypto.so
+ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libQt6WebEngineCore.so.6.10.2
 ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libQt6Quick.so.6.10.2
+ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libQt6OpenGL.so.6.10.2
+ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.10.2
+ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libQt6WebChannelQuick.so.6.10.2
+ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libQt6WebChannel.so.6.10.2
 ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libQt6Qml.so.6.10.2
 ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libQt6Network.so.6.10.2
-ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libQt6OpenGLWidgets.so.6.10.2
-ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.10.2
-ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libQt6OpenGL.so.6.10.2
 ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.10.2
 ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libGLX.so
 ui/qt6_command_center/sentinel-studio-qt: /usr/lib/x86_64-linux-gnu/libOpenGL.so

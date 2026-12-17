@@ -7,8 +7,9 @@ sentinel-studio-qt: \
   CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o \
   CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp.o \
   ../../shared/libsentinel_soc_common.a \
+  /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libQt6QuickControls2.so.6.10.2 \
-  /usr/lib/x86_64-linux-gnu/libQt6Charts.so.6.10.2 \
+  /usr/lib/x86_64-linux-gnu/libQt6WebEngineQuick.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libQt6Svg.so.6.10.2 \
   ../../libsentinel_soc_proto.a \
   /usr/lib/x86_64-linux-gnu/libgrpc++.so \
@@ -81,12 +82,14 @@ sentinel-studio-qt: \
   /usr/lib/x86_64-linux-gnu/libyaml-cpp.so \
   /usr/lib/x86_64-linux-gnu/libssl.so \
   /usr/lib/x86_64-linux-gnu/libcrypto.so \
+  /usr/lib/x86_64-linux-gnu/libQt6WebEngineCore.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libQt6Quick.so.6.10.2 \
+  /usr/lib/x86_64-linux-gnu/libQt6OpenGL.so.6.10.2 \
+  /usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.10.2 \
+  /usr/lib/x86_64-linux-gnu/libQt6WebChannelQuick.so.6.10.2 \
+  /usr/lib/x86_64-linux-gnu/libQt6WebChannel.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libQt6Qml.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libQt6Network.so.6.10.2 \
-  /usr/lib/x86_64-linux-gnu/libQt6OpenGLWidgets.so.6.10.2 \
-  /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.10.2 \
-  /usr/lib/x86_64-linux-gnu/libQt6OpenGL.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libGLX.so \
   /usr/lib/x86_64-linux-gnu/libOpenGL.so \
@@ -117,9 +120,11 @@ sentinel-studio-qt: \
   /usr/lib/gcc/x86_64-linux-gnu/15/libgcc.a \
   /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o \
+  /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libQt6QuickTemplates2.so.6 \
   /usr/lib/x86_64-linux-gnu/libQt6Quick.so.6.10.2 \
-  /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.10.2 \
+  /usr/lib/x86_64-linux-gnu/libQt6WebChannelQuick.so.6.10.2 \
+  /usr/lib/x86_64-linux-gnu/libQt6WebEngineCore.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libabsl_raw_hash_set.so \
   /usr/lib/x86_64-linux-gnu/libabsl_hash.so \
   /usr/lib/x86_64-linux-gnu/libabsl_strings.so \
@@ -164,9 +169,6 @@ sentinel-studio-qt: \
   /usr/lib/x86_64-linux-gnu/libdouble-conversion.so.3 \
   /usr/lib/x86_64-linux-gnu/libb2.so.1 \
   /usr/lib/x86_64-linux-gnu/libpcre2-16.so.0 \
-  /usr/lib/x86_64-linux-gnu/libQt6QmlModels.so.6 \
-  /usr/lib/x86_64-linux-gnu/libQt6QmlMeta.so.6 \
-  /usr/lib/x86_64-linux-gnu/libQt6OpenGL.so.6.10.2 \
   /usr/lib/x86_64-linux-gnu/libEGL.so.1 \
   /usr/lib/x86_64-linux-gnu/libfontconfig.so.1 \
   /usr/lib/x86_64-linux-gnu/libX11.so.6 \
@@ -178,6 +180,42 @@ sentinel-studio-qt: \
   /usr/lib/x86_64-linux-gnu/libharfbuzz.so.0 \
   /usr/lib/x86_64-linux-gnu/libmd4c.so.0 \
   /usr/lib/x86_64-linux-gnu/libfreetype.so.6 \
+  /usr/lib/x86_64-linux-gnu/libQt6QmlModels.so.6 \
+  /usr/lib/x86_64-linux-gnu/libQt6QmlMeta.so.6 \
+  /usr/lib/x86_64-linux-gnu/libQt6OpenGL.so.6.10.2 \
+  /usr/lib/x86_64-linux-gnu/libQt6WebChannel.so.6.10.2 \
+  /usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.10.2 \
+  /usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0 \
+  /usr/lib/x86_64-linux-gnu/libnss3.so \
+  /usr/lib/x86_64-linux-gnu/libnssutil3.so \
+  /usr/lib/x86_64-linux-gnu/libsmime3.so \
+  /usr/lib/x86_64-linux-gnu/libnspr4.so \
+  /usr/lib/x86_64-linux-gnu/libjpeg.so.8 \
+  /usr/lib/x86_64-linux-gnu/libopus.so.0 \
+  /usr/lib/x86_64-linux-gnu/libXcomposite.so.1 \
+  /usr/lib/x86_64-linux-gnu/libXdamage.so.1 \
+  /usr/lib/x86_64-linux-gnu/libXext.so.6 \
+  /usr/lib/x86_64-linux-gnu/libXfixes.so.3 \
+  /usr/lib/x86_64-linux-gnu/libXrandr.so.2 \
+  /usr/lib/x86_64-linux-gnu/libXtst.so.6 \
+  /usr/lib/x86_64-linux-gnu/libdbus-1.so.3 \
+  /usr/lib/x86_64-linux-gnu/libexpat.so.1 \
+  /usr/lib/x86_64-linux-gnu/libwebp.so.7 \
+  /usr/lib/x86_64-linux-gnu/libwebpmux.so.3 \
+  /usr/lib/x86_64-linux-gnu/libwebpdemux.so.2 \
+  /usr/lib/x86_64-linux-gnu/libharfbuzz-subset.so.0 \
+  /usr/lib/x86_64-linux-gnu/libxcb.so.1 \
+  /usr/lib/x86_64-linux-gnu/libasound.so.2 \
+  /usr/lib/x86_64-linux-gnu/libsnappy.so.1 \
+  /usr/lib/x86_64-linux-gnu/libudev.so.1 \
+  /usr/lib/x86_64-linux-gnu/libminizip.so.1 \
+  /usr/lib/x86_64-linux-gnu/libxml2.so.16 \
+  /usr/lib/x86_64-linux-gnu/libxslt.so.1 \
+  /usr/lib/x86_64-linux-gnu/libgbm.so.1 \
+  /usr/lib/x86_64-linux-gnu/liblcms2.so.2 \
+  /usr/lib/x86_64-linux-gnu/libopenjp2.so.7 \
+  /usr/lib/x86_64-linux-gnu/libtiff.so.6 \
+  /usr/lib/x86_64-linux-gnu/libxkbfile.so.1 \
   /usr/lib/x86_64-linux-gnu/libabsl_hashtablez_sampler.so \
   /usr/lib/x86_64-linux-gnu/libabsl_strings_internal.so \
   /usr/lib/x86_64-linux-gnu/libabsl_throw_delegate.so \
@@ -207,13 +245,22 @@ sentinel-studio-qt: \
   /usr/lib/gcc/x86_64-linux-gnu/15/libatomic.so \
   /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 \
   /usr/lib/x86_64-linux-gnu/libgomp.so.1 \
-  /usr/lib/x86_64-linux-gnu/libQt6QmlWorkerScript.so.6 \
   /usr/lib/x86_64-linux-gnu/libGLdispatch.so.0 \
-  /usr/lib/x86_64-linux-gnu/libexpat.so.1 \
-  /usr/lib/x86_64-linux-gnu/libxcb.so.1 \
-  /usr/lib/x86_64-linux-gnu/libdbus-1.so.3 \
   /usr/lib/x86_64-linux-gnu/libgraphite2.so.3 \
   /usr/lib/x86_64-linux-gnu/libbz2.so.1.0 \
+  /usr/lib/x86_64-linux-gnu/libQt6QmlWorkerScript.so.6 \
+  /usr/lib/x86_64-linux-gnu/libplc4.so \
+  /usr/lib/x86_64-linux-gnu/libplds4.so \
+  /usr/lib/x86_64-linux-gnu/libXrender.so.1 \
+  /usr/lib/x86_64-linux-gnu/libsystemd.so.0 \
+  /usr/lib/x86_64-linux-gnu/libsharpyuv.so.0 \
+  /usr/lib/x86_64-linux-gnu/libXau.so.6 \
+  /usr/lib/x86_64-linux-gnu/libXdmcp.so.6 \
+  /usr/lib/x86_64-linux-gnu/libdrm.so.2 \
+  /usr/lib/x86_64-linux-gnu/liblzma.so.5 \
+  /usr/lib/x86_64-linux-gnu/libLerc.so.4 \
+  /usr/lib/x86_64-linux-gnu/libjbig.so.0 \
+  /usr/lib/x86_64-linux-gnu/libdeflate.so.0 \
   /usr/lib/x86_64-linux-gnu/libabsl_examine_stack.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_internal_format.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_internal_nullguard.so.20260107 \
@@ -235,9 +282,6 @@ sentinel-studio-qt: \
   /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0 \
   /usr/lib/x86_64-linux-gnu/libduktape.so.207 \
   /usr/lib/x86_64-linux-gnu/libffi.so.8 \
-  /usr/lib/x86_64-linux-gnu/libXau.so.6 \
-  /usr/lib/x86_64-linux-gnu/libXdmcp.so.6 \
-  /usr/lib/x86_64-linux-gnu/libsystemd.so.0 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107 \
   /lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107 \
@@ -282,9 +326,11 @@ CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_reso
 
 ../../shared/libsentinel_soc_common.a:
 
+/usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.10.2:
+
 /usr/lib/x86_64-linux-gnu/libQt6QuickControls2.so.6.10.2:
 
-/usr/lib/x86_64-linux-gnu/libQt6Charts.so.6.10.2:
+/usr/lib/x86_64-linux-gnu/libQt6WebEngineQuick.so.6.10.2:
 
 /usr/lib/x86_64-linux-gnu/libQt6Svg.so.6.10.2:
 
@@ -430,17 +476,21 @@ CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_reso
 
 /usr/lib/x86_64-linux-gnu/libcrypto.so:
 
+/usr/lib/x86_64-linux-gnu/libQt6WebEngineCore.so.6.10.2:
+
 /usr/lib/x86_64-linux-gnu/libQt6Quick.so.6.10.2:
+
+/usr/lib/x86_64-linux-gnu/libQt6OpenGL.so.6.10.2:
+
+/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.10.2:
+
+/usr/lib/x86_64-linux-gnu/libQt6WebChannelQuick.so.6.10.2:
+
+/usr/lib/x86_64-linux-gnu/libQt6WebChannel.so.6.10.2:
 
 /usr/lib/x86_64-linux-gnu/libQt6Qml.so.6.10.2:
 
 /usr/lib/x86_64-linux-gnu/libQt6Network.so.6.10.2:
-
-/usr/lib/x86_64-linux-gnu/libQt6OpenGLWidgets.so.6.10.2:
-
-/usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.10.2:
-
-/usr/lib/x86_64-linux-gnu/libQt6OpenGL.so.6.10.2:
 
 /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.10.2:
 
@@ -502,11 +552,15 @@ CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_reso
 
 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o:
 
+/usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.10.2:
+
 /usr/lib/x86_64-linux-gnu/libQt6QuickTemplates2.so.6:
 
 /usr/lib/x86_64-linux-gnu/libQt6Quick.so.6.10.2:
 
-/usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.10.2:
+/usr/lib/x86_64-linux-gnu/libQt6WebChannelQuick.so.6.10.2:
+
+/usr/lib/x86_64-linux-gnu/libQt6WebEngineCore.so.6.10.2:
 
 /usr/lib/x86_64-linux-gnu/libabsl_raw_hash_set.so:
 
@@ -596,12 +650,6 @@ CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_reso
 
 /usr/lib/x86_64-linux-gnu/libpcre2-16.so.0:
 
-/usr/lib/x86_64-linux-gnu/libQt6QmlModels.so.6:
-
-/usr/lib/x86_64-linux-gnu/libQt6QmlMeta.so.6:
-
-/usr/lib/x86_64-linux-gnu/libQt6OpenGL.so.6.10.2:
-
 /usr/lib/x86_64-linux-gnu/libEGL.so.1:
 
 /usr/lib/x86_64-linux-gnu/libfontconfig.so.1:
@@ -623,6 +671,78 @@ CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_reso
 /usr/lib/x86_64-linux-gnu/libmd4c.so.0:
 
 /usr/lib/x86_64-linux-gnu/libfreetype.so.6:
+
+/usr/lib/x86_64-linux-gnu/libQt6QmlModels.so.6:
+
+/usr/lib/x86_64-linux-gnu/libQt6QmlMeta.so.6:
+
+/usr/lib/x86_64-linux-gnu/libQt6OpenGL.so.6.10.2:
+
+/usr/lib/x86_64-linux-gnu/libQt6WebChannel.so.6.10.2:
+
+/usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.10.2:
+
+/usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0:
+
+/usr/lib/x86_64-linux-gnu/libnss3.so:
+
+/usr/lib/x86_64-linux-gnu/libnssutil3.so:
+
+/usr/lib/x86_64-linux-gnu/libsmime3.so:
+
+/usr/lib/x86_64-linux-gnu/libnspr4.so:
+
+/usr/lib/x86_64-linux-gnu/libjpeg.so.8:
+
+/usr/lib/x86_64-linux-gnu/libopus.so.0:
+
+/usr/lib/x86_64-linux-gnu/libXcomposite.so.1:
+
+/usr/lib/x86_64-linux-gnu/libXdamage.so.1:
+
+/usr/lib/x86_64-linux-gnu/libXext.so.6:
+
+/usr/lib/x86_64-linux-gnu/libXfixes.so.3:
+
+/usr/lib/x86_64-linux-gnu/libXrandr.so.2:
+
+/usr/lib/x86_64-linux-gnu/libXtst.so.6:
+
+/usr/lib/x86_64-linux-gnu/libdbus-1.so.3:
+
+/usr/lib/x86_64-linux-gnu/libexpat.so.1:
+
+/usr/lib/x86_64-linux-gnu/libwebp.so.7:
+
+/usr/lib/x86_64-linux-gnu/libwebpmux.so.3:
+
+/usr/lib/x86_64-linux-gnu/libwebpdemux.so.2:
+
+/usr/lib/x86_64-linux-gnu/libharfbuzz-subset.so.0:
+
+/usr/lib/x86_64-linux-gnu/libxcb.so.1:
+
+/usr/lib/x86_64-linux-gnu/libasound.so.2:
+
+/usr/lib/x86_64-linux-gnu/libsnappy.so.1:
+
+/usr/lib/x86_64-linux-gnu/libudev.so.1:
+
+/usr/lib/x86_64-linux-gnu/libminizip.so.1:
+
+/usr/lib/x86_64-linux-gnu/libxml2.so.16:
+
+/usr/lib/x86_64-linux-gnu/libxslt.so.1:
+
+/usr/lib/x86_64-linux-gnu/libgbm.so.1:
+
+/usr/lib/x86_64-linux-gnu/liblcms2.so.2:
+
+/usr/lib/x86_64-linux-gnu/libopenjp2.so.7:
+
+/usr/lib/x86_64-linux-gnu/libtiff.so.6:
+
+/usr/lib/x86_64-linux-gnu/libxkbfile.so.1:
 
 /usr/lib/x86_64-linux-gnu/libabsl_hashtablez_sampler.so:
 
@@ -682,19 +802,37 @@ CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_reso
 
 /usr/lib/x86_64-linux-gnu/libgomp.so.1:
 
-/usr/lib/x86_64-linux-gnu/libQt6QmlWorkerScript.so.6:
-
 /usr/lib/x86_64-linux-gnu/libGLdispatch.so.0:
-
-/usr/lib/x86_64-linux-gnu/libexpat.so.1:
-
-/usr/lib/x86_64-linux-gnu/libxcb.so.1:
-
-/usr/lib/x86_64-linux-gnu/libdbus-1.so.3:
 
 /usr/lib/x86_64-linux-gnu/libgraphite2.so.3:
 
 /usr/lib/x86_64-linux-gnu/libbz2.so.1.0:
+
+/usr/lib/x86_64-linux-gnu/libQt6QmlWorkerScript.so.6:
+
+/usr/lib/x86_64-linux-gnu/libplc4.so:
+
+/usr/lib/x86_64-linux-gnu/libplds4.so:
+
+/usr/lib/x86_64-linux-gnu/libXrender.so.1:
+
+/usr/lib/x86_64-linux-gnu/libsystemd.so.0:
+
+/usr/lib/x86_64-linux-gnu/libsharpyuv.so.0:
+
+/usr/lib/x86_64-linux-gnu/libXau.so.6:
+
+/usr/lib/x86_64-linux-gnu/libXdmcp.so.6:
+
+/usr/lib/x86_64-linux-gnu/libdrm.so.2:
+
+/usr/lib/x86_64-linux-gnu/liblzma.so.5:
+
+/usr/lib/x86_64-linux-gnu/libLerc.so.4:
+
+/usr/lib/x86_64-linux-gnu/libjbig.so.0:
+
+/usr/lib/x86_64-linux-gnu/libdeflate.so.0:
 
 /usr/lib/x86_64-linux-gnu/libabsl_examine_stack.so.20260107:
 
@@ -737,12 +875,6 @@ CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_reso
 /usr/lib/x86_64-linux-gnu/libduktape.so.207:
 
 /usr/lib/x86_64-linux-gnu/libffi.so.8:
-
-/usr/lib/x86_64-linux-gnu/libXau.so.6:
-
-/usr/lib/x86_64-linux-gnu/libXdmcp.so.6:
-
-/usr/lib/x86_64-linux-gnu/libsystemd.so.0:
 
 /usr/lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107:
 

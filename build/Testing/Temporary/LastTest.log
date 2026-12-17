@@ -1,10 +1,10 @@
-Start testing: Dec 16 23:05 +0330
+Start testing: Dec 17 06:18 +0330
 ----------------------------------------------------------
 1/7 Testing: test_crypto_mtls
 1/7 Test: test_crypto_mtls
 Command: "/home/kami/sentinel-soc-enterprise/build/tests/test_crypto_mtls"
 Directory: /home/kami/sentinel-soc-enterprise/build/tests
-"test_crypto_mtls" start time: Dec 16 23:05 +0330
+"test_crypto_mtls" start time: Dec 17 06:18 +0330
 Output:
 ----------------------------------------------------------
 [PASS] test_crypto_mtls: Ed25519 signing & 1-byte tamper rejection verified.
@@ -12,7 +12,7 @@ Output:
 Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"test_crypto_mtls" end time: Dec 16 23:05 +0330
+"test_crypto_mtls" end time: Dec 17 06:18 +0330
 "test_crypto_mtls" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -20,7 +20,7 @@ Test Passed.
 2/7 Test: test_slab_vault_tamper
 Command: "/home/kami/sentinel-soc-enterprise/build/tests/test_slab_vault_tamper"
 Directory: /home/kami/sentinel-soc-enterprise/build/tests
-"test_slab_vault_tamper" start time: Dec 16 23:05 +0330
+"test_slab_vault_tamper" start time: Dec 17 06:18 +0330
 Output:
 ----------------------------------------------------------
 [PASS] test_slab_vault_tamper: 50-record SHA-256 chain & 1-byte tamper rejection verified.
@@ -28,7 +28,7 @@ Output:
 Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"test_slab_vault_tamper" end time: Dec 16 23:05 +0330
+"test_slab_vault_tamper" end time: Dec 17 06:18 +0330
 "test_slab_vault_tamper" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -36,7 +36,7 @@ Test Passed.
 3/7 Test: test_criteria_ast
 Command: "/home/kami/sentinel-soc-enterprise/build/tests/test_criteria_ast"
 Directory: /home/kami/sentinel-soc-enterprise/build/tests
-"test_criteria_ast" start time: Dec 16 23:05 +0330
+"test_criteria_ast" start time: Dec 17 06:18 +0330
 Output:
 ----------------------------------------------------------
 [PASS] test_criteria_ast: Declarative AST evaluation, priority ordering & cooldown gating verified.
@@ -44,7 +44,7 @@ Output:
 Test time =   0.00 sec
 ----------------------------------------------------------
 Test Passed.
-"test_criteria_ast" end time: Dec 16 23:05 +0330
+"test_criteria_ast" end time: Dec 17 06:18 +0330
 "test_criteria_ast" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -52,19 +52,19 @@ Test Passed.
 4/7 Test: test_openvino_session
 Command: "/home/kami/sentinel-soc-enterprise/build/tests/test_openvino_session"
 Directory: /home/kami/sentinel-soc-enterprise/build/tests
-"test_openvino_session" start time: Dec 16 23:05 +0330
+"test_openvino_session" start time: Dec 17 06:18 +0330
 Output:
 ----------------------------------------------------------
-[PASS] OpenVINO C++ [anomaly_bvae_ov/model.xml] artifact=/home/kami/sentinel-soc-enterprise/models/ir_registry/anomaly_bvae_ov/model.xml | mean=7.59 us | p99=11.89 us
-[PASS] OpenVINO C++ [neural_shapley_xai_ov/model.xml] artifact=/home/kami/sentinel-soc-enterprise/models/ir_registry/neural_shapley_xai_ov/model.xml | mean=7.98 us | p99=34.16 us
-[PASS] OpenVINO C++ [counterfactual_cbf_ov/model.xml] artifact=/home/kami/sentinel-soc-enterprise/models/ir_registry/counterfactual_cbf_ov/model.xml | mean=7.99 us | p99=34.72 us
-[PASS] OpenVINO C++ [trism_guardrail_ov/model.xml] artifact=/home/kami/sentinel-soc-enterprise/models/ir_registry/trism_guardrail_ov/model.xml | mean=7.24 us | p99=9.82 us
+[PASS] OpenVINO C++ [anomaly_bvae_ov/model.xml] artifact=/home/kami/sentinel-soc-enterprise/models/ir_registry/anomaly_bvae_ov/model.xml | mean=8.58 us | p99=34.35 us
+[PASS] OpenVINO C++ [neural_shapley_xai_ov/model.xml] artifact=/home/kami/sentinel-soc-enterprise/models/ir_registry/neural_shapley_xai_ov/model.xml | mean=7.92 us | p99=31.74 us
+[PASS] OpenVINO C++ [counterfactual_cbf_ov/model.xml] artifact=/home/kami/sentinel-soc-enterprise/models/ir_registry/counterfactual_cbf_ov/model.xml | mean=7.60 us | p99=15.75 us
+[PASS] OpenVINO C++ [trism_guardrail_ov/model.xml] artifact=/home/kami/sentinel-soc-enterprise/models/ir_registry/trism_guardrail_ov/model.xml | mean=7.49 us | p99=9.54 us
 [PASS] test_openvino_session: All 4 models + concurrent atomic hot-swap verified.
 <end of output>
 Test time =   0.13 sec
 ----------------------------------------------------------
 Test Passed.
-"test_openvino_session" end time: Dec 16 23:05 +0330
+"test_openvino_session" end time: Dec 17 06:18 +0330
 "test_openvino_session" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -72,19 +72,19 @@ Test Passed.
 5/7 Test: test_agent_guards_pipeline
 Command: "/home/kami/sentinel-soc-enterprise/build/tests/test_agent_guards_pipeline"
 Directory: /home/kami/sentinel-soc-enterprise/build/tests
-"test_agent_guards_pipeline" start time: Dec 16 23:05 +0330
+"test_agent_guards_pipeline" start time: Dec 17 06:18 +0330
 Output:
 ----------------------------------------------------------
 [PASS] eBPF CO-RE ELF verified: "/home/kami/sentinel-soc-enterprise/build/client/sentinel_xdp_guard.bpf.o" (13944 bytes)
-[PASS] 5-Guard Hub Invoked | modbus=0.499 us | iec104=0.039 us | ccsds=0.669 us | gtpu=0.457 us | ethercat=0.474 us | rtsp=0.996 us
-[PASS] Nagumo CBF Gate | safe_h=0.400 | breach_h=-0.046 (THERMAL_LIMIT_120C) | lat=0.066 us
-[PASS] OpenVINO AI+XAI+CF-CBF (731.139 us) -> Criteria -> Sync SOAR (3 actions) -> .slab Verified
-[PASS] Authentic Live W^X SIGKILL Verified | child_pid=182111 | region=752efc078000-752efc4f8000 | lat=154.367 us | 0.0% exploit survival
+[PASS] 5-Guard Hub Invoked | modbus=0.572 us | iec104=0.044 us | ccsds=0.900 us | gtpu=0.567 us | ethercat=0.577 us | rtsp=0.885 us
+[PASS] Nagumo CBF Gate | safe_h=0.400 | breach_h=-0.046 (THERMAL_LIMIT_120C) | lat=0.071 us
+[PASS] OpenVINO AI+XAI+CF-CBF (507.657 us) -> Criteria -> Sync SOAR (3 actions) -> .slab Verified
+[PASS] Authentic Live W^X SIGKILL Verified | child_pid=218546 | region=73235c1f8000-73235c678000 | lat=161.217 us | 0.0% exploit survival
 <end of output>
-Test time =   0.10 sec
+Test time =   0.09 sec
 ----------------------------------------------------------
 Test Passed.
-"test_agent_guards_pipeline" end time: Dec 16 23:05 +0330
+"test_agent_guards_pipeline" end time: Dec 17 06:18 +0330
 "test_agent_guards_pipeline" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -92,21 +92,21 @@ Test Passed.
 6/7 Test: test_manager_soc_core
 Command: "/home/kami/sentinel-soc-enterprise/build/tests/test_manager_soc_core"
 Directory: /home/kami/sentinel-soc-enterprise/build/tests
-"test_manager_soc_core" start time: Dec 16 23:05 +0330
+"test_manager_soc_core" start time: Dec 17 06:18 +0330
 Output:
 ----------------------------------------------------------
-[sentinel-managerd] Active | gRPC=127.0.0.1:50151 | HTTPS=https://0.0.0.0:0 | .slab_head=1ac9775b6c5dc026...
+[sentinel-managerd] Active | gRPC=127.0.0.1:50151 | HTTPS=https://0.0.0.0:0 | .slab_head=eda2c347838e36da...
 [OTA-AUTO-STAGE] Passed Promotion Gate detected -> Staged v2.0.0-int8-test to Canary Cohort (VM-2)
 [PASS] Live gRPC Fleet Enrollment Verified | active_seats=2/64
 [PASS] Cross-Host Kill-Chain Correlator | 2000 raw alerts -> 1 CRITICAL incident (2000x compression)
-[PASS] Sentinel_TRiSM_CBF Blocked Attack | reason=PROMPT_INJECTION_SYSTEM_OVERRIDE | risk=1.00 | lat=123.54 us
+[PASS] Sentinel_TRiSM_CBF Blocked Attack | reason=PROMPT_INJECTION_SYSTEM_OVERRIDE | risk=1.00 | lat=215.63 us
 [PASS] Canary OTA Controller | Auto-Promotion (v2.1.0-int8) & Regression Rollback Verified
 [PASS] 6-Framework Compliance Engine | overall_readiness=100.0% | frameworks=6
 <end of output>
 Test time =   0.54 sec
 ----------------------------------------------------------
 Test Passed.
-"test_manager_soc_core" end time: Dec 16 23:05 +0330
+"test_manager_soc_core" end time: Dec 17 06:18 +0330
 "test_manager_soc_core" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -114,20 +114,19 @@ Test Passed.
 7/7 Test: test_qt6_studio_boot
 Command: "/usr/bin/cmake" "-E" "env" "QT_QPA_PLATFORM=offscreen" "/home/kami/sentinel-soc-enterprise/build/ui/qt6_command_center/sentinel-studio-qt" "--self-test"
 Directory: /home/kami/sentinel-soc-enterprise/build/tests
-"test_qt6_studio_boot" start time: Dec 16 23:05 +0330
+"test_qt6_studio_boot" start time: Dec 17 06:18 +0330
 Output:
 ----------------------------------------------------------
-qrc:/sentinel/qml/Main.qml:178:5: QML FileDialog: Cannot set /tmp/sentinel_sovereign_dossier.json as a selected file because it doesn't exist
-qrc:/sentinel/qml/views/KillChainXaiView.qml:77: ReferenceError: activeInc is not defined
-qrc:/sentinel/qml/views/KillChainXaiView.qml:132: ReferenceError: activeInc is not defined
-qrc:/sentinel/qml/views/KillChainXaiView.qml:141: ReferenceError: activeInc is not defined
-[PASS] sentinel-studio-qt: Qt 6.10.2 SentinelStyle + QtCharts + StudioBackend v3.0 verified.
+QQmlApplicationEngine failed to load component
+qrc:/sentinel/qml/Main.qml:40:13: Type MenuSeparator unavailable
+qrc:/sentinel/qml/SentinelStyle/MenuSeparator.qml: No such file or directory
+[FAIL] Failed to load Main.qml (SentinelStyle + QtWebEngine + Apache ECharts 5)
 <end of output>
-Test time =   0.26 sec
+Test time =   0.07 sec
 ----------------------------------------------------------
-Test Passed.
-"test_qt6_studio_boot" end time: Dec 16 23:05 +0330
+Test Failed.
+"test_qt6_studio_boot" end time: Dec 17 06:18 +0330
 "test_qt6_studio_boot" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 16 23:05 +0330
+End testing: Dec 17 06:18 +0330
