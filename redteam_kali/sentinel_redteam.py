@@ -27,6 +27,14 @@ c5 = importlib.import_module("campaigns.05_genai_copilot_prompt_injection")
 c6 = importlib.import_module("campaigns.06_polymorphic_concept_drift_wave")
 
 
+def _check_local_ip(ip: str) -> bool:
+    import subprocess
+    try:
+        out = subprocess.check_output(["ip", "-o", "-4", "addr", "show"], text=True)
+        return ip in out
+    except Exception:
+        return False
+
 def _snapshot_fleet(vm1_ip: str, https_port: int) -> dict:
     try:
         return requests.get(f"https://{vm1_ip}:{https_port}/api/v1/fleet", verify=False, timeout=3).json()
@@ -53,13 +61,14 @@ def main() -> None:
     report = {}
     if args.campaign == "all":
         # Coordinated simultaneous multi-domain strike before XDP ban propagates across the 250ms tick
-        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-            f_hn = pool.submit(c4.run, args.vm2_ip, args.vm3_ip)
-            f_ot = pool.submit(c3.run, args.vm3_ip, 5020, 2404)
-            f_wx = pool.submit(c2.run, args.vm2_ip, 8080)
-            report["stage_1_honeynet_recon"] = f_hn.result()
-            report["stage_2_ot_multi_vector"] = f_ot.result()
-            report["stage_3_wx_exploit"] = f_wx.result()
+        # Use rotated IP aliases if available, otherwise default IP
+        ip_hn = "10.50.0.41" if _check_local_ip("10.50.0.41") else None
+        ip_ot = "10.50.0.42" if _check_local_ip("10.50.0.42") else None
+        ip_wx = "10.50.0.43" if _check_local_ip("10.50.0.43") else None
+
+        report["stage_1_honeynet_recon"] = c4.run(args.vm2_ip, args.vm3_ip, source_ip=ip_hn)
+        report["stage_2_ot_multi_vector"] = c3.run(args.vm3_ip, 5020, 2404, source_ip=ip_ot)
+        report["stage_3_wx_exploit"] = c2.run(args.vm2_ip, 8080, source_ip=ip_wx)
 
         report["stage_4_xdp_gtpu_flood"] = c1.run(args.vm2_ip, args.vm3_ip, packets=args.flood_packets)
         report["stage_5_genai_10_vector"] = c5.run(args.vm1_ip, args.https_port)

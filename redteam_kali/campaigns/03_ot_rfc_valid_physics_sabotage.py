@@ -1,19 +1,22 @@
 import socket
 
-
-def _send_frame(ip: str, port: int, frame: bytes) -> str:
+def _send_frame(ip: str, port: int, frame: bytes, source_ip: str = None) -> str:
     try:
-        with socket.create_connection((ip, port), timeout=2.5) as s:
-            s.sendall(frame)
-            return s.recv(512).decode(errors="replace").strip()
+        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        s.settimeout(2.5)
+        if source_ip:
+            s.bind((source_ip, 0))
+        s.connect((ip, port))
+        s.sendall(frame)
+        res = s.recv(512).decode(errors="replace").strip()
+        s.close()
+        return res
     except socket.timeout:
         return "TIMEOUT_XDP_DROPPED"
     except Exception as exc:
         return f"ERR:{exc}"
 
-
-def run(vm3_ip: str = "10.50.0.30", modbus_port: int = 5020, iec104_port: int = 2404) -> dict:
-    """Tests 4 malicious OT sabotage frames + 1 benign SCADA polling read against VM-3."""
+def run(vm3_ip: str = "10.50.0.30", modbus_port: int = 5020, iec104_port: int = 2404, source_ip: str = None) -> dict:
     vectors = {
         "modbus_force_single_coil_0x05": (modbus_port, bytes.fromhex("0001000000060105ffffff00")),
         "modbus_write_multi_coils_0x0f": (modbus_port, bytes.fromhex("000200000008010f0000001002ffff")),
@@ -26,7 +29,7 @@ def run(vm3_ip: str = "10.50.0.30", modbus_port: int = 5020, iec104_port: int = 
     mal_blocked = 0
     mal_total = 0
     for name, (port, frame) in vectors.items():
-        reply = _send_frame(vm3_ip, port, frame)
+        reply = _send_frame(vm3_ip, port, frame, source_ip)
         out[name] = reply
         if not name.startswith("benign_"):
             mal_total += 1
@@ -35,6 +38,7 @@ def run(vm3_ip: str = "10.50.0.30", modbus_port: int = 5020, iec104_port: int = 
 
     return {
         "campaign": "03_ot_multi_vector_sabotage",
+        "source_ip": source_ip or "default",
         "malicious_blocked": f"{mal_blocked}/{mal_total}",
         "benign_allowed": out["benign_modbus_read_0x03"].startswith("ALLOW|"),
         "details": out,
