@@ -557,6 +557,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/sentinel-studio-qt_autog
 ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/src/main.cpp
  /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/include/studio/studio_backend.hpp
+ /usr/include/GL/gl.h
  /usr/include/alloca.h
  /usr/include/asm-generic/bitsperlong.h
  /usr/include/asm-generic/errno-base.h
@@ -577,7 +578,9 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/c++/15/bits/allocated_ptr.h
  /usr/include/c++/15/bits/allocator.h
  /usr/include/c++/15/bits/atomic_base.h
+ /usr/include/c++/15/bits/atomic_futex.h
  /usr/include/c++/15/bits/atomic_lockfree_defines.h
+ /usr/include/c++/15/bits/atomic_timed_wait.h
  /usr/include/c++/15/bits/atomic_wait.h
  /usr/include/c++/15/bits/basic_ios.h
  /usr/include/c++/15/bits/basic_ios.tcc
@@ -598,6 +601,10 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/c++/15/bits/exception_defines.h
  /usr/include/c++/15/bits/exception_ptr.h
  /usr/include/c++/15/bits/formatfwd.h
+ /usr/include/c++/15/bits/fs_dir.h
+ /usr/include/c++/15/bits/fs_fwd.h
+ /usr/include/c++/15/bits/fs_ops.h
+ /usr/include/c++/15/bits/fs_path.h
  /usr/include/c++/15/bits/functexcept.h
  /usr/include/c++/15/bits/functional_hash.h
  /usr/include/c++/15/bits/hash_bytes.h
@@ -632,6 +639,8 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/c++/15/bits/predefined_ops.h
  /usr/include/c++/15/bits/ptr_traits.h
  /usr/include/c++/15/bits/quoted_string.h
+ /usr/include/c++/15/bits/random.h
+ /usr/include/c++/15/bits/random.tcc
  /usr/include/c++/15/bits/range_access.h
  /usr/include/c++/15/bits/ranges_algo.h
  /usr/include/c++/15/bits/ranges_algobase.h
@@ -641,6 +650,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/c++/15/bits/ranges_util.h
  /usr/include/c++/15/bits/refwrap.h
  /usr/include/c++/15/bits/requires_hosted.h
+ /usr/include/c++/15/bits/semaphore_base.h
  /usr/include/c++/15/bits/shared_ptr.h
  /usr/include/c++/15/bits/shared_ptr_atomic.h
  /usr/include/c++/15/bits/shared_ptr_base.h
@@ -649,6 +659,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/c++/15/bits/std_abs.h
  /usr/include/c++/15/bits/std_function.h
  /usr/include/c++/15/bits/std_mutex.h
+ /usr/include/c++/15/bits/std_thread.h
  /usr/include/c++/15/bits/stl_algo.h
  /usr/include/c++/15/bits/stl_algobase.h
  /usr/include/c++/15/bits/stl_bvector.h
@@ -676,9 +687,11 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/c++/15/bits/streambuf_iterator.h
  /usr/include/c++/15/bits/string_view.tcc
  /usr/include/c++/15/bits/stringfwd.h
+ /usr/include/c++/15/bits/this_thread_sleep.h
  /usr/include/c++/15/bits/unicode-data.h
  /usr/include/c++/15/bits/unicode.h
  /usr/include/c++/15/bits/uniform_int_dist.h
+ /usr/include/c++/15/bits/unique_lock.h
  /usr/include/c++/15/bits/unique_ptr.h
  /usr/include/c++/15/bits/unordered_map.h
  /usr/include/c++/15/bits/unordered_set.h
@@ -695,8 +708,10 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/c++/15/climits
  /usr/include/c++/15/clocale
  /usr/include/c++/15/cmath
+ /usr/include/c++/15/codecvt
  /usr/include/c++/15/compare
  /usr/include/c++/15/concepts
+ /usr/include/c++/15/condition_variable
  /usr/include/c++/15/cstddef
  /usr/include/c++/15/cstdint
  /usr/include/c++/15/cstdio
@@ -708,6 +723,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/c++/15/debug/assertions.h
  /usr/include/c++/15/debug/debug.h
  /usr/include/c++/15/exception
+ /usr/include/c++/15/experimental/source_location
  /usr/include/c++/15/ext/aligned_buffer.h
  /usr/include/c++/15/ext/alloc_traits.h
  /usr/include/c++/15/ext/atomicity.h
@@ -715,8 +731,10 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/c++/15/ext/numeric_traits.h
  /usr/include/c++/15/ext/string_conversions.h
  /usr/include/c++/15/ext/type_traits.h
+ /usr/include/c++/15/filesystem
  /usr/include/c++/15/format
  /usr/include/c++/15/functional
+ /usr/include/c++/15/future
  /usr/include/c++/15/initializer_list
  /usr/include/c++/15/iomanip
  /usr/include/c++/15/ios
@@ -729,6 +747,8 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/c++/15/locale
  /usr/include/c++/15/map
  /usr/include/c++/15/memory
+ /usr/include/c++/15/memory_resource
+ /usr/include/c++/15/mutex
  /usr/include/c++/15/new
  /usr/include/c++/15/numbers
  /usr/include/c++/15/numeric
@@ -739,13 +759,18 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/c++/15/pstl/glue_memory_defs.h
  /usr/include/c++/15/pstl/glue_numeric_defs.h
  /usr/include/c++/15/pstl/pstl_config.h
+ /usr/include/c++/15/random
  /usr/include/c++/15/ranges
  /usr/include/c++/15/ratio
+ /usr/include/c++/15/semaphore
  /usr/include/c++/15/set
+ /usr/include/c++/15/shared_mutex
+ /usr/include/c++/15/source_location
  /usr/include/c++/15/span
  /usr/include/c++/15/sstream
  /usr/include/c++/15/stdexcept
  /usr/include/c++/15/stdlib.h
+ /usr/include/c++/15/stop_token
  /usr/include/c++/15/streambuf
  /usr/include/c++/15/string
  /usr/include/c++/15/string_view
@@ -776,6 +801,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/errno.h
  /usr/include/features-time64.h
  /usr/include/features.h
+ /usr/include/inttypes.h
  /usr/include/libintl.h
  /usr/include/limits.h
  /usr/include/linux/close_range.h
@@ -789,6 +815,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/math.h
  /usr/include/pthread.h
  /usr/include/sched.h
+ /usr/include/semaphore.h
  /usr/include/stdc-predef.h
  /usr/include/stdint.h
  /usr/include/stdio.h
@@ -798,6 +825,21 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/syscall.h
  /usr/include/time.h
  /usr/include/unistd.h
+ /usr/include/vk_video/vulkan_video_codec_av1std.h
+ /usr/include/vk_video/vulkan_video_codec_av1std_decode.h
+ /usr/include/vk_video/vulkan_video_codec_av1std_encode.h
+ /usr/include/vk_video/vulkan_video_codec_h264std.h
+ /usr/include/vk_video/vulkan_video_codec_h264std_decode.h
+ /usr/include/vk_video/vulkan_video_codec_h264std_encode.h
+ /usr/include/vk_video/vulkan_video_codec_h265std.h
+ /usr/include/vk_video/vulkan_video_codec_h265std_decode.h
+ /usr/include/vk_video/vulkan_video_codec_h265std_encode.h
+ /usr/include/vk_video/vulkan_video_codec_vp9std.h
+ /usr/include/vk_video/vulkan_video_codec_vp9std_decode.h
+ /usr/include/vk_video/vulkan_video_codecs_common.h
+ /usr/include/vulkan/vk_platform.h
+ /usr/include/vulkan/vulkan.h
+ /usr/include/vulkan/vulkan_core.h
  /usr/include/wchar.h
  /usr/include/wctype.h
  /usr/include/x86_64-linux-gnu/asm/bitsperlong.h
@@ -843,6 +885,7 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/x86_64-linux-gnu/bits/select-decl.h
  /usr/include/x86_64-linux-gnu/bits/select.h
  /usr/include/x86_64-linux-gnu/bits/select2.h
+ /usr/include/x86_64-linux-gnu/bits/semaphore.h
  /usr/include/x86_64-linux-gnu/bits/setjmp.h
  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h
  /usr/include/x86_64-linux-gnu/bits/stdint-least.h
@@ -914,56 +957,107 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/x86_64-linux-gnu/c++/15/bits/gthr-default.h
  /usr/include/x86_64-linux-gnu/c++/15/bits/gthr.h
  /usr/include/x86_64-linux-gnu/c++/15/bits/messages_members.h
+ /usr/include/x86_64-linux-gnu/c++/15/bits/opt_random.h
  /usr/include/x86_64-linux-gnu/c++/15/bits/os_defines.h
  /usr/include/x86_64-linux-gnu/c++/15/bits/time_members.h
  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h
  /usr/include/x86_64-linux-gnu/gnu/stubs.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QByteArray
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QCryptographicHash
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QDateTime
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QDeadlineTimer
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QDebug
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QEvent
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QExplicitlySharedDataPointer
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QFlags
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QHash
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QIODevice
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QJsonValue
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QList
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QMap
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QMargins
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QMetaType
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QMutex
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QObject
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QRect
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QRectF
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QScopedPointer
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QSharedData
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QSharedDataPointer
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QSize
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QSizeF
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QString
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QStringList
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QTimer
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QUrl
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariant
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariantList
  /usr/include/x86_64-linux-gnu/qt6/QtCore/QVariantMap
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QWeakPointer
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QtCore
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/QtCoreDepends
  /usr/include/x86_64-linux-gnu/qt6/QtCore/q17memory.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/q20algorithm.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/q20chrono.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/q20functional.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/q20iterator.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/q20map.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/q20memory.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/q20type_traits.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/q20utility.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/q20vector.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/q23functional.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/q23type_traits.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/q23utility.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/q26numeric.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qabstractanimation.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qabstracteventdispatcher.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qabstractitemmodel.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qabstractnativeeventfilter.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qabstractproxymodel.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qalgorithms.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qalloc.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qanimationgroup.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qanystringview.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qapplicationstatic.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qarraydata.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qarraydataops.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qarraydatapointer.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qassert.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qassociativeiterable.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qatomic.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qatomic_cxx11.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qatomicscopedvaluerollback.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qbasicatomic.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qbasictimer.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qbindingstorage.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qbitarray.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qbuffer.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearray.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearrayalgorithms.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearraylist.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearraymatcher.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qbytearrayview.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qcache.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qcalendar.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qcborarray.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qcborcommon.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qcbormap.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qcborstream.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qcborstreamreader.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qcborstreamwriter.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qcborvalue.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qchar.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qcheckedint_impl.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qchronotimer.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qcollator.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qcommandlineoption.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qcommandlineparser.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qcompare.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qcompare_impl.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qcomparehelpers.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qcompilerdetection.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qconcatenatetablesproxymodel.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qconfig.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qconstructormacros.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainerfwd.h
@@ -979,59 +1073,130 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qdatetime.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qdeadlinetimer.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qdebug.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qdir.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qdiriterator.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qdirlisting.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qeasingcurve.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qelapsedtimer.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qendian.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qeventloop.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qexception.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qexceptionhandling.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qfactoryinterface.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qfile.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qfiledevice.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qfileinfo.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qfileselector.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qfilesystemwatcher.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qflags.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qfloat16.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qforeach.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qfunctionaltools_impl.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qfunctionpointer.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qfuture.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qfuture_impl.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qfutureinterface.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qfuturesynchronizer.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qfuturewatcher.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qgenericatomic.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qglobal.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qglobalstatic.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qhash.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qhashfunctions.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qidentityproxymodel.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevice.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qiodevicebase.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qitemselectionmodel.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qiterable.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qiterator.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qjsonarray.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qjsondocument.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qjsonobject.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qjsonparseerror.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qjsonvalue.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qlatin1stringmatcher.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qlatin1stringview.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qlibrary.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qlibraryinfo.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qline.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qlist.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qlocale.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qlockfile.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qlogging.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qloggingcategory.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qmalloc.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qmap.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qmargins.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qmath.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qmessageauthenticationcode.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qmetacontainer.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qmetaobject.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qmetatype.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qmimedata.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qmimedatabase.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qmimetype.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qminmax.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qmutex.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qnamespace.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qnativeinterface.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qnumeric.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qobject.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qobject_impl.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectcleanuphandler.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs_impl.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qoperatingsystemversion.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qoverload.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qpair.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qparallelanimationgroup.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qpauseanimation.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qpermissions.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qplugin.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qpluginloader.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qpoint.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qpointer.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qprocess.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qprocessordetection.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qpromise.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qproperty.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qpropertyanimation.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qpropertyprivate.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qqueue.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qrandom.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qrangemodel.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qrangemodel_impl.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qreadwritelock.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qrect.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qrefcount.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qregularexpression.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qresource.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qresultstore.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qrunnable.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qsavefile.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qscopedpointer.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qscopedvaluerollback.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qscopeguard.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qsemaphore.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qsequentialanimationgroup.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qsequentialiterable.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qset.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qsettings.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qshareddata.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qshareddata_impl.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qsharedmemory.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qsharedpointer.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qsharedpointer_impl.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qsignalmapper.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qsimd.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qsize.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qsocketnotifier.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qsortfilterproxymodel.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qspan.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qstack.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qstandardpaths.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qstaticlatin1stringmatcher.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qstdlibdetection.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qstorageinfo.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qstring.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qstringalgorithms.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qstringbuilder.h
@@ -1039,12 +1204,15 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qstringconverter_base.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qstringfwd.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qstringlist.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qstringlistmodel.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qstringliteral.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qstringmatcher.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qstringtokenizer.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qstringview.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qswap.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qsysinfo.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qsystemdetection.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qsystemsemaphore.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtaggedpointer.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtclasshelpermacros.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtconfiginclude.h
@@ -1052,17 +1220,31 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtcore-config.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtcoreexports.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtcoreglobal.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qtcoreversion.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtdeprecationdefinitions.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtdeprecationmarkers.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qtemporarydir.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qtemporaryfile.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtenvironmentvariables.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qtextboundaryfinder.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtextstream.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtformat_impl.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qthread.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qthreadpool.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qthreadstorage.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qtimeline.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtimer.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtimezone.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qtipccommon.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtmetamacros.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qtmocconstants.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtnoop.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtpreprocessorsupport.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qtranslator.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qtransposeproxymodel.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtresource.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qtsan_impl.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qtsymbolmacros.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qttranslation.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qttypetraits.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtversion.h
@@ -1071,82 +1253,417 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtyperevision.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qtypes.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qurl.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qurlquery.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qutf8stringview.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/quuid.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qvariant.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qvariantanimation.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qvarianthash.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qvariantlist.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qvariantmap.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qvarlengtharray.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qvector.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qversionnumber.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qversiontagging.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qwaitcondition.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qwineventnotifier.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qxmlstream.h
+ /usr/include/x86_64-linux-gnu/qt6/QtCore/qxpfunctional.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qxptype_traits.h
  /usr/include/x86_64-linux-gnu/qt6/QtCore/qyieldcpu.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/QColor
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/QImage
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/QMatrix3x3
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/QMatrix4x4
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/QOpenGLContext
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/QPaintDevice
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/QPaintDeviceWindow
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/QSurfaceFormat
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/QTextDocument
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/QTransform
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/QWindow
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/QtGui
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/QtGuiDepends
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qabstractfileiconprovider.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qabstracttextdocumentlayout.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qaccessibilityhints.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qaccessible.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qaccessible_base.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qaccessiblebridge.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qaccessibleobject.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qaccessibleplugin.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qaction.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qactiongroup.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qbackingstore.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qbitmap.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qbrush.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qclipboard.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qcolor.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qcolorspace.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qcolortransform.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qcursor.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qdesktopservices.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qdrag.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qevent.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qeventpoint.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qfilesystemmodel.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qfont.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qfontdatabase.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qfontinfo.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qfontmetrics.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qfontvariableaxis.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qgenericmatrix.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qgenericplugin.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qgenericpluginfactory.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qglyphrun.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qguiapplication.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qguiapplication_platform.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qicon.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qiconengine.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qiconengineplugin.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qimage.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qimageiohandler.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qimagereader.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qimagewriter.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qinputdevice.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qinputmethod.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qkeysequence.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qmatrix4x4.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qmovie.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qoffscreensurface.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qoffscreensurface_platform.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qopengl.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qopenglcontext.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qopenglcontext_platform.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qopenglext.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qopenglextrafunctions.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qopenglfunctions.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qpagedpaintdevice.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qpagelayout.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qpageranges.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qpagesize.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qpaintdevice.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qpaintdevicewindow.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qpaintengine.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qpainter.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qpainterpath.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qpainterstateguard.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qpalette.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qpdfoutputintent.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qpdfwriter.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qpen.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qpicture.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qpixelformat.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qpixmap.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qpixmapcache.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qpointingdevice.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qpolygon.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qquaternion.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qrasterwindow.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qrawfont.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qregion.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qrgb.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qrgba64.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qrgbafloat.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qscreen.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qscreen_platform.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qsessionmanager.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qshortcut.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qstandarditemmodel.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qstatictext.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qstylehints.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qsurface.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qsurfaceformat.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qsyntaxhighlighter.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qtextcursor.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qtextdocument.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qtextdocumentfragment.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qtextdocumentwriter.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qtextformat.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qtextlayout.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qtextlist.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qtextobject.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qtextoption.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qtexttable.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qtgui-config.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qtguiexports.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qtguiglobal.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qtguiversion.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qtransform.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qundogroup.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qundostack.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qvalidator.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qvector2d.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qvector3d.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qvector4d.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qvectornd.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qvulkaninstance.h
+ /usr/include/x86_64-linux-gnu/qt6/QtGui/qwindow.h
  /usr/include/x86_64-linux-gnu/qt6/QtGui/qwindowdefs.h
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkAccessManager
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkReply
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QNetworkRequest
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslConfiguration
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslError
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslPreSharedKeyAuthenticator
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QSslSocket
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QTcpServer
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QtNetwork
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/QtNetworkDepends
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qabstractnetworkcache.h
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qabstractsocket.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qauthenticator.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qdnslookup.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qdtls.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qformdatabuilder.h
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhostaddress.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhostinfo.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhstspolicy.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhttp1configuration.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhttp2configuration.h
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhttpheaders.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qhttpmultipart.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qlocalserver.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qlocalsocket.h
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkaccessmanager.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkcookie.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkcookiejar.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkdatagram.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkdiskcache.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkinformation.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkinterface.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkproxy.h
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkreply.h
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkrequest.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qnetworkrequestfactory.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qocspresponse.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qpassworddigestor.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qrestaccessmanager.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qrestreply.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsctpserver.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsctpsocket.h
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qssl.h
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslcertificate.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslcertificateextension.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslcipher.h
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslconfiguration.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qssldiffiehellmanparameters.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslellipticcurve.h
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslerror.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslkey.h
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslpresharedkeyauthenticator.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslserver.h
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qsslsocket.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtcpserver.h
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtcpsocket.h
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetwork-config.h
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkexports.h
  /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkglobal.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qtnetworkversion.h
+ /usr/include/x86_64-linux-gnu/qt6/QtNetwork/qudpsocket.h
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/QtOpenGL
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/QtOpenGLDepends
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/qopenglbuffer.h
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/qopengldebug.h
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/qopenglframebufferobject.h
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/qopenglpaintdevice.h
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/qopenglpixeltransferoptions.h
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/qopenglshaderprogram.h
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/qopengltexture.h
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/qopengltextureblitter.h
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/qopengltimerquery.h
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/qopenglversionfunctions.h
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/qopenglversionfunctionsfactory.h
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/qopenglversionprofile.h
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/qopenglvertexarrayobject.h
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/qopenglwindow.h
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/qtopenglexports.h
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/qtopenglglobal.h
+ /usr/include/x86_64-linux-gnu/qt6/QtOpenGL/qtopenglversion.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/QGeoAreaMonitorInfo
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/QGeoAreaMonitorSource
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/QGeoCoordinate
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/QGeoPositionInfo
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/QGeoPositionInfoSource
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/QGeoRectangle
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/QGeoSatelliteInfo
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/QGeoSatelliteInfoSource
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/QGeoShape
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/QtPositioning
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/QtPositioningDepends
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qgeoaddress.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qgeoareamonitorinfo.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qgeoareamonitorsource.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qgeocircle.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qgeocoordinate.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qgeolocation.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qgeopath.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qgeopolygon.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qgeopositioninfo.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qgeopositioninfosource.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qgeopositioninfosourcefactory.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qgeorectangle.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qgeosatelliteinfo.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qgeosatelliteinfosource.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qgeoshape.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qnmeapositioninfosource.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qnmeasatelliteinfosource.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qpositioningglobal.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qtpositioningexports.h
+ /usr/include/x86_64-linux-gnu/qt6/QtPositioning/qtpositioningversion.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/QJSValue
  /usr/include/x86_64-linux-gnu/qt6/QtQml/QQmlApplicationEngine
  /usr/include/x86_64-linux-gnu/qt6/QtQml/QQmlContext
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/QQmlEngine
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/QQmlListProperty
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/QtQml
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/QtQmlDepends
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qjsengine.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/qjslist.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qjsmanagedvalue.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qjsnumbercoercion.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qjsprimitivevalue.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qjsvalue.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/qjsvalueiterator.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qqml.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlabstracturlinterceptor.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlapplicationengine.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlcomponent.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlcontext.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmldebug.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlengine.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlerror.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlexpression.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlextensioninterface.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlextensionplugin.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlfile.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlfileselector.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlincubator.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlinfo.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmllist.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlmoduleregistration.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlnetworkaccessmanagerfactory.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlparserstatus.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlprivate.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlproperty.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlpropertymap.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlpropertyvaluesource.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlregistration.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/qqmlscriptstring.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qtqml-config.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/qtqmlcompilerglobal.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qtqmlexports.h
  /usr/include/x86_64-linux-gnu/qt6/QtQml/qtqmlglobal.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQml/qtqmlversion.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQmlIntegration/QtQmlIntegration
+ /usr/include/x86_64-linux-gnu/qt6/QtQmlIntegration/QtQmlIntegrationDepends
  /usr/include/x86_64-linux-gnu/qt6/QtQmlIntegration/qqmlintegration.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQmlIntegration/qtqmlintegrationversion.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/QQuickItem
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/QtQuick
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/QtQuickDepends
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qquickframebufferobject.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qquickgraphicsconfiguration.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qquickgraphicsdevice.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qquickimageprovider.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qquickitem.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qquickitemgrabresult.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qquickopenglutils.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qquickpainteditem.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qquickrendercontrol.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qquickrendertarget.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qquickrhiitem.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qquicktextdocument.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qquickview.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qquickwindow.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgflatcolormaterial.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsggeometry.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgimagenode.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgmaterial.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgmaterialshader.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgmaterialtype.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgninepatchnode.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgnode.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgrectanglenode.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgrendererinterface.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgrendernode.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgsimplerectnode.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgsimpletexturenode.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgtextnode.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgtexture.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgtexture_platform.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgtexturematerial.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgtextureprovider.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qsgvertexcolormaterial.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qtquick-config.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qtquickexports.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qtquickglobal.h
+ /usr/include/x86_64-linux-gnu/qt6/QtQuick/qtquickversion.h
  /usr/include/x86_64-linux-gnu/qt6/QtQuickControls2/QQuickStyle
  /usr/include/x86_64-linux-gnu/qt6/QtQuickControls2/qquickstyle.h
  /usr/include/x86_64-linux-gnu/qt6/QtQuickControls2/qtquickcontrols2exports.h
  /usr/include/x86_64-linux-gnu/qt6/QtQuickControls2/qtquickcontrols2global.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebChannel/QtWebChannel
+ /usr/include/x86_64-linux-gnu/qt6/QtWebChannel/QtWebChannelDepends
+ /usr/include/x86_64-linux-gnu/qt6/QtWebChannel/qtwebchannelexports.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebChannel/qtwebchannelversion.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebChannel/qwebchannel.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebChannel/qwebchannelabstracttransport.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebChannel/qwebchannelglobal.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebChannelQuick/QtWebChannelQuick
+ /usr/include/x86_64-linux-gnu/qt6/QtWebChannelQuick/QtWebChannelQuickDepends
+ /usr/include/x86_64-linux-gnu/qt6/QtWebChannelQuick/qqmlwebchannel.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebChannelQuick/qtwebchannelquickexports.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebChannelQuick/qtwebchannelquickversion.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebChannelQuick/qwebchannelquickglobal.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/QtWebEngineCore
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/QtWebEngineCoreDepends
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qtwebenginecore-config.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qtwebenginecoreglobal.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qtwebenginecoreversion.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginecertificateerror.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebengineclientcertificateselection.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebengineclientcertificatestore.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebengineclienthints.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginecontextmenurequest.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginecookiestore.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginedesktopmediarequest.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginedownloadrequest.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebengineextensioninfo.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebengineextensionmanager.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginefilesystemaccessrequest.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginefindtextresult.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebengineframe.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginefullscreenrequest.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebengineglobalsettings.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginehistory.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginehttprequest.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebengineloadinginfo.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginenavigationrequest.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginenewwindowrequest.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginenotification.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginepage.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginepermission.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebengineprofile.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebengineprofilebuilder.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginequotarequest.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebengineregisterprotocolhandlerrequest.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginescript.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginescriptcollection.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginesettings.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebengineurlrequestinfo.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebengineurlrequestinterceptor.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebengineurlrequestjob.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebengineurlscheme.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebengineurlschemehandler.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineCore/qwebenginewebauthuxrequest.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineQuick/QtWebEngineQuick
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineQuick/QtWebEngineQuickDepends
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineQuick/qquickwebenginedownloadrequest.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineQuick/qquickwebengineprofile.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineQuick/qtwebenginequick-config.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineQuick/qtwebenginequickglobal.h
+ /usr/include/x86_64-linux-gnu/qt6/QtWebEngineQuick/qtwebenginequickversion.h
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/QApplication
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qapplication.h
  /usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtwidgets-config.h
@@ -1156,13 +1673,128 @@ ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/main.cpp.o
  /usr/include/x86_64-linux-gnu/sys/select.h
  /usr/include/x86_64-linux-gnu/sys/single_threaded.h
  /usr/include/x86_64-linux-gnu/sys/syscall.h
+ /usr/include/x86_64-linux-gnu/sys/time.h
  /usr/include/x86_64-linux-gnu/sys/types.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/adxintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/amxavx512intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/amxbf16intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/amxcomplexintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/amxfp16intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/amxfp8intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/amxint8intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/amxmovrsintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/amxtf32intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/amxtileintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/amxtransposeintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx10_2-512bf16intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx10_2-512convertintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx10_2-512mediaintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx10_2-512minmaxintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx10_2-512satcvtintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx10_2bf16intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx10_2convertintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx10_2copyintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx10_2mediaintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx10_2minmaxintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx10_2satcvtintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx2intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512bf16intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512bf16vlintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512bitalgintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512bitalgvlintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512bwintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512cdintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512dqintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512fintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512fp16intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512fp16vlintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512ifmaintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512ifmavlintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vbmi2intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vbmi2vlintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vbmiintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vbmivlintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vlbwintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vldqintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vlintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vnniintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vnnivlintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vp2intersectintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vp2intersectvlintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vpopcntdqintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vpopcntdqvlintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avxifmaintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avxneconvertintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avxvnniint16intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avxvnniint8intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/avxvnniintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/bmi2intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/bmiintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/cetintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/cldemoteintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/clflushoptintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/clwbintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/clzerointrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/cmpccxaddintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/emmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/enqcmdintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/f16cintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/float.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/fmaintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/fxsrintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/gfniintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/hresetintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/ia32intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/immintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/keylockerintrin.h
  /usr/lib/gcc/x86_64-linux-gnu/15/include/limits.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/lwpintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/lzcntintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/mm_malloc.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/mmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/movdirintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/movrsintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/mwaitintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/mwaitxintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/pconfigintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/pkuintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/pmmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/popcntintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/prfchiintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/prfchwintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/raointintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/rdseedintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/rtmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/serializeintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/sgxintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/sha512intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/shaintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/sm3intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/sm4intrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/smmintrin.h
  /usr/lib/gcc/x86_64-linux-gnu/15/include/stdarg.h
  /usr/lib/gcc/x86_64-linux-gnu/15/include/stdbool.h
  /usr/lib/gcc/x86_64-linux-gnu/15/include/stddef.h
  /usr/lib/gcc/x86_64-linux-gnu/15/include/stdint.h
  /usr/lib/gcc/x86_64-linux-gnu/15/include/syslimits.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/tbmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/tmmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/tsxldtrkintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/uintrintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/usermsrintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/vaesintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/vpclmulqdqintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/waitpkgintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/wbnoinvdintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/wmmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/x86gprintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/xmmintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/xsavecintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/xsaveintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/xsaveoptintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/xsavesintrin.h
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/xtestintrin.h
 
 ui/qt6_command_center/CMakeFiles/sentinel-studio-qt.dir/src/studio_backend.cpp.o
  /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/src/studio_backend.cpp
@@ -2014,14 +2646,14 @@ ui/qt6_command_center/sentinel-studio-qt
  /usr/lib/x86_64-linux-gnu/libEGL.so.1
  /usr/lib/x86_64-linux-gnu/libGLX.so
  /usr/lib/x86_64-linux-gnu/libGLdispatch.so.0
+ /usr/lib/x86_64-linux-gnu/libLerc.so.4
  /usr/lib/x86_64-linux-gnu/libOpenGL.so
- /usr/lib/x86_64-linux-gnu/libQt6Charts.so.6.10.2
  /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.10.2
  /usr/lib/x86_64-linux-gnu/libQt6DBus.so.6
  /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.10.2
  /usr/lib/x86_64-linux-gnu/libQt6Network.so.6.10.2
  /usr/lib/x86_64-linux-gnu/libQt6OpenGL.so.6.10.2
- /usr/lib/x86_64-linux-gnu/libQt6OpenGLWidgets.so.6.10.2
+ /usr/lib/x86_64-linux-gnu/libQt6Positioning.so.6.10.2
  /usr/lib/x86_64-linux-gnu/libQt6Qml.so.6.10.2
  /usr/lib/x86_64-linux-gnu/libQt6QmlMeta.so.6
  /usr/lib/x86_64-linux-gnu/libQt6QmlModels.so.6
@@ -2030,10 +2662,21 @@ ui/qt6_command_center/sentinel-studio-qt
  /usr/lib/x86_64-linux-gnu/libQt6QuickControls2.so.6.10.2
  /usr/lib/x86_64-linux-gnu/libQt6QuickTemplates2.so.6
  /usr/lib/x86_64-linux-gnu/libQt6Svg.so.6.10.2
+ /usr/lib/x86_64-linux-gnu/libQt6WebChannel.so.6.10.2
+ /usr/lib/x86_64-linux-gnu/libQt6WebChannelQuick.so.6.10.2
+ /usr/lib/x86_64-linux-gnu/libQt6WebEngineCore.so.6.10.2
+ /usr/lib/x86_64-linux-gnu/libQt6WebEngineQuick.so.6.10.2
  /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.10.2
  /usr/lib/x86_64-linux-gnu/libX11.so.6
  /usr/lib/x86_64-linux-gnu/libXau.so.6
+ /usr/lib/x86_64-linux-gnu/libXcomposite.so.1
+ /usr/lib/x86_64-linux-gnu/libXdamage.so.1
  /usr/lib/x86_64-linux-gnu/libXdmcp.so.6
+ /usr/lib/x86_64-linux-gnu/libXext.so.6
+ /usr/lib/x86_64-linux-gnu/libXfixes.so.3
+ /usr/lib/x86_64-linux-gnu/libXrandr.so.2
+ /usr/lib/x86_64-linux-gnu/libXrender.so.1
+ /usr/lib/x86_64-linux-gnu/libXtst.so.6
  /usr/lib/x86_64-linux-gnu/libabsl_base.so
  /usr/lib/x86_64-linux-gnu/libabsl_borrowed_fixup_buffer.so
  /usr/lib/x86_64-linux-gnu/libabsl_city.so
@@ -2098,6 +2741,7 @@ ui/qt6_command_center/sentinel-studio-qt
  /usr/lib/x86_64-linux-gnu/libabsl_tracing_internal.so
  /usr/lib/x86_64-linux-gnu/libabsl_utf8_for_code_point.so
  /usr/lib/x86_64-linux-gnu/libaddress_sorting.so
+ /usr/lib/x86_64-linux-gnu/libasound.so.2
  /usr/lib/x86_64-linux-gnu/libb2.so.1
  /usr/lib/x86_64-linux-gnu/libblkid.so.1
  /usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1
@@ -2110,12 +2754,15 @@ ui/qt6_command_center/sentinel-studio-qt
  /usr/lib/x86_64-linux-gnu/libcrypto.so
  /usr/lib/x86_64-linux-gnu/libcurl-gnutls.so.4
  /usr/lib/x86_64-linux-gnu/libdbus-1.so.3
+ /usr/lib/x86_64-linux-gnu/libdeflate.so.0
  /usr/lib/x86_64-linux-gnu/libdouble-conversion.so.3
+ /usr/lib/x86_64-linux-gnu/libdrm.so.2
  /usr/lib/x86_64-linux-gnu/libduktape.so.207
  /usr/lib/x86_64-linux-gnu/libexpat.so.1
  /usr/lib/x86_64-linux-gnu/libffi.so.8
  /usr/lib/x86_64-linux-gnu/libfontconfig.so.1
  /usr/lib/x86_64-linux-gnu/libfreetype.so.6
+ /usr/lib/x86_64-linux-gnu/libgbm.so.1
  /usr/lib/x86_64-linux-gnu/libgio-2.0.so.0
  /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0
  /usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0
@@ -2128,27 +2775,40 @@ ui/qt6_command_center/sentinel-studio-qt
  /usr/lib/x86_64-linux-gnu/libgrpc++.so
  /usr/lib/x86_64-linux-gnu/libgrpc.so
  /usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2
+ /usr/lib/x86_64-linux-gnu/libharfbuzz-subset.so.0
  /usr/lib/x86_64-linux-gnu/libharfbuzz.so.0
  /usr/lib/x86_64-linux-gnu/libhogweed.so.6
  /usr/lib/x86_64-linux-gnu/libicudata.so.78
  /usr/lib/x86_64-linux-gnu/libicui18n.so.78
  /usr/lib/x86_64-linux-gnu/libicuuc.so.78
  /usr/lib/x86_64-linux-gnu/libidn2.so.0
+ /usr/lib/x86_64-linux-gnu/libjbig.so.0
+ /usr/lib/x86_64-linux-gnu/libjpeg.so.8
  /usr/lib/x86_64-linux-gnu/libk5crypto.so.3
  /usr/lib/x86_64-linux-gnu/libkeyutils.so.1
  /usr/lib/x86_64-linux-gnu/libkrb5.so.3
  /usr/lib/x86_64-linux-gnu/libkrb5support.so.0
  /usr/lib/x86_64-linux-gnu/liblber.so.2
+ /usr/lib/x86_64-linux-gnu/liblcms2.so.2
  /usr/lib/x86_64-linux-gnu/libldap.so.2
+ /usr/lib/x86_64-linux-gnu/liblzma.so.5
  /usr/lib/x86_64-linux-gnu/libm.so.6
  /usr/lib/x86_64-linux-gnu/libmd4c.so.0
+ /usr/lib/x86_64-linux-gnu/libminizip.so.1
  /usr/lib/x86_64-linux-gnu/libmount.so.1
  /usr/lib/x86_64-linux-gnu/libmvec.so.1
  /usr/lib/x86_64-linux-gnu/libnettle.so.8
  /usr/lib/x86_64-linux-gnu/libnghttp2.so.14
+ /usr/lib/x86_64-linux-gnu/libnspr4.so
+ /usr/lib/x86_64-linux-gnu/libnss3.so
+ /usr/lib/x86_64-linux-gnu/libnssutil3.so
+ /usr/lib/x86_64-linux-gnu/libopenjp2.so.7
+ /usr/lib/x86_64-linux-gnu/libopus.so.0
  /usr/lib/x86_64-linux-gnu/libp11-kit.so.0
  /usr/lib/x86_64-linux-gnu/libpcre2-16.so.0
  /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0
+ /usr/lib/x86_64-linux-gnu/libplc4.so
+ /usr/lib/x86_64-linux-gnu/libplds4.so
  /usr/lib/x86_64-linux-gnu/libpng16.so.16
  /usr/lib/x86_64-linux-gnu/libprotobuf.so
  /usr/lib/x86_64-linux-gnu/libproxy.so.1
@@ -2160,14 +2820,26 @@ ui/qt6_command_center/sentinel-studio-qt
  /usr/lib/x86_64-linux-gnu/librtmp.so.1
  /usr/lib/x86_64-linux-gnu/libsasl2.so.2
  /usr/lib/x86_64-linux-gnu/libselinux.so.1
+ /usr/lib/x86_64-linux-gnu/libsharpyuv.so.0
+ /usr/lib/x86_64-linux-gnu/libsmime3.so
+ /usr/lib/x86_64-linux-gnu/libsnappy.so.1
  /usr/lib/x86_64-linux-gnu/libssh2.so.1
  /usr/lib/x86_64-linux-gnu/libssl.so
  /usr/lib/x86_64-linux-gnu/libsystemd.so.0
  /usr/lib/x86_64-linux-gnu/libtasn1.so.6
+ /usr/lib/x86_64-linux-gnu/libtiff.so.6
+ /usr/lib/x86_64-linux-gnu/libudev.so.1
  /usr/lib/x86_64-linux-gnu/libunistring.so.5
  /usr/lib/x86_64-linux-gnu/libupb.so
+ /usr/lib/x86_64-linux-gnu/libwebp.so.7
+ /usr/lib/x86_64-linux-gnu/libwebpdemux.so.2
+ /usr/lib/x86_64-linux-gnu/libwebpmux.so.3
+ /usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0
  /usr/lib/x86_64-linux-gnu/libxcb.so.1
  /usr/lib/x86_64-linux-gnu/libxkbcommon.so.0
+ /usr/lib/x86_64-linux-gnu/libxkbfile.so.1
+ /usr/lib/x86_64-linux-gnu/libxml2.so.16
+ /usr/lib/x86_64-linux-gnu/libxslt.so.1
  /usr/lib/x86_64-linux-gnu/libyaml-cpp.so
  /usr/lib/x86_64-linux-gnu/libz.so
  /usr/lib/x86_64-linux-gnu/libzstd.so.1

@@ -12,6 +12,7 @@
         <file>qml/SentinelStyle/MenuBarItem.qml</file>
         <file>qml/SentinelStyle/Menu.qml</file>
         <file>qml/SentinelStyle/MenuItem.qml</file>
+        <file>qml/SentinelStyle/MenuSeparator.qml</file>
         <file>qml/SentinelStyle/TextField.qml</file>
         <file>qml/SentinelStyle/SpinBox.qml</file>
         <file>qml/SentinelStyle/ScrollBar.qml</file>

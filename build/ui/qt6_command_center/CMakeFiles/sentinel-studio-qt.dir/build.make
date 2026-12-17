@@ -84,6 +84,7 @@ ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/MenuBarItem.qml
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/Menu.qml
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/ToolTip.qml
+ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/MenuSeparator.qml
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/qmldir
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/MenuItem.qml
 ui/qt6_command_center/sentinel-studio-qt_autogen/EWIEGA46WW/qrc_resources.cpp: /home/kami/sentinel-soc-enterprise/ui/qt6_command_center/qml/SentinelStyle/Button.qml
