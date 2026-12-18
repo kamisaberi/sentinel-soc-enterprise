@@ -6,6 +6,7 @@ add_library(sentinel_manager_core STATIC
     src/killchain_correlator.cpp
     src/trism_copilot_service.cpp
     src/compliance_audit_engine.cpp
+    src/pdf_dossier_generator.cpp
     src/canary_ota_controller.cpp
     src/manager_server.cpp
 )

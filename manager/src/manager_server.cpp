@@ -1,4 +1,5 @@
 #include "manager/manager_server.hpp"
+#include "manager/pdf_dossier_generator.hpp"
 #include "soc_common/crypto_mtls.hpp"
 
 #include "automation.grpc.pb.h"
@@ -892,6 +893,50 @@ std::string ManagerServer::handle_http_request(const std::string& method,
             {"pqc_kem_ready", fstat.pqc_kem_ready}
         }).dump();
     }
+    if (path == "/api/v1/reports/regulatory.pdf") {
+        auto audit = vault_->verify_chain();
+        auto fstat = mesh_->status();
+        auto cstats = correlator_->stats();
+        auto incs = correlator_->list_incidents();
+        auto ota_st = ota_->state_for_slot("anomaly_bvae");
+        auto nodes = fleet_->snapshot(now_ns_sys());
+
+        uint32_t attested_cnt = 0;
+        uint32_t revoked_cnt = 0;
+        for (const auto& n : nodes) {
+            if (n.attested) ++attested_cnt;
+            if (n.attestation_revoked) ++revoked_cnt;
+        }
+
+        RegulatoryDossierInput in;
+        in.site_id = fstat.site_id;
+        in.federation_role = fstat.role;
+        in.pqc_tunnel_mode = fstat.tunnel_transport_mode;
+        in.pqc_kem_ready = fstat.pqc_kem_ready;
+        in.active_seats = fleet_->active_seats();
+        in.licensed_seats = fleet_->licensed_seats();
+        in.attested_nodes = attested_cnt;
+        in.revoked_nodes = revoked_cnt;
+        in.slab_intact = audit.intact;
+        in.slab_records_verified = audit.records_verified;
+        in.slab_head_sha256 = vault_->head_hash_hex();
+        in.active_fleet_model = ota_st.active_fleet_version;
+        in.trism_upar_pct = 0.0f;
+        in.total_raw_alerts = cstats.total_raw_alerts;
+        in.compression_ratio = cstats.compression_ratio;
+        in.compliance_json = ComplianceAuditEngine::evaluate_six_frameworks(LiveComplianceInputs{
+            audit.intact, audit.records_verified, fleet_->active_seats(), true, 0.0f, true, true
+        });
+        in.incidents = incs;
+        in.recent_slab_records = vault_->read_all(32);
+        in.signing_kp = fleet_->signing_keypair();
+
+        const std::string pdf_bytes = PdfDossierGenerator::build_dossier_pdf(in);
+        vault_->append("sentinel-manager", "REGULATORY_PDF_EXPORTED",
+                       nlohmann::json({{"bytes", pdf_bytes.size()},
+                                       {"records_verified", in.slab_records_verified}}).dump());
+        return pdf_bytes;
+    }
     if (path == "/api/v1/attestation/status") {
         auto nodes = fleet_->snapshot(now_ns_sys());
         nlohmann::json arr = nlohmann::json::array();
@@ -1324,13 +1369,19 @@ void ManagerServer::https_server_loop() {
                     serve_static(std::filesystem::path(cfg_.web_root_dir) / "soc_styles.css", "text/css; charset=utf-8");
                 } else {
                     payload = handle_http_request(method, path, body, auth_header, http_status);
+                    if (clean_path == "/api/v1/reports/regulatory.pdf") {
+                        content_type = "application/pdf";
+                    }
                 }
 
                 std::ostringstream http;
                 http << "HTTP/1.1 " << http_status << (http_status == 200 ? " OK" : " ERR") << "\r\n"
                      << "Content-Type: " << content_type << "\r\n"
-                     << "Access-Control-Allow-Origin: *\r\n"
-                     << "Content-Length: " << payload.size() << "\r\n"
+                     << "Access-Control-Allow-Origin: *\r\n";
+                if (content_type == "application/pdf") {
+                    http << "Content-Disposition: attachment; filename=\"sentinel_sovereign_audit_dossier.pdf\"\r\n";
+                }
+                http << "Content-Length: " << payload.size() << "\r\n"
                      << "Connection: close\r\n\r\n"
                      << payload;
                 const auto resp_str = http.str();

@@ -86,6 +86,7 @@ public:
     Q_INVOKABLE void sendCopilotPrompt(const QString& prompt);
     Q_INVOKABLE void launchForgeFinetune(const QString& profile, int epochs);
     Q_INVOKABLE QString exportForensicDossier(const QString& fileUrl);
+    Q_INVOKABLE QString exportRegulatoryPdf(const QString& fileUrl);
     Q_INVOKABLE QString savePolicyYaml(const QString& yamlText);
     Q_INVOKABLE QString loginOperator(const QString& user, const QString& pass);
 
