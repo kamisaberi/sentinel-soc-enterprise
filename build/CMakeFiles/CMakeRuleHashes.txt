@@ -29,6 +29,7 @@ f6e4d59c3ca0b4e590398e11f37be4cf CMakeFiles/NightlyCoverage
 da08d867a55ca7c46c41c1d9794d4e3d CMakeFiles/NightlyUpdate
 2ff77160aec4a3fcef13948bbea6822b client/CMakeFiles/sentinel_xdp_bpf
 b80159b3b07e64ce0bceceaeb8b9d1fb client/sentinel_lsm_wx.bpf.o
+42d7982a0d3fe3b8716bdb68aa367355 client/sentinel_syscall_prov.bpf.o
 c8de624082928c1cb7a63deb37d17041 client/sentinel_xdp_guard.bpf.o
 e831bf6720e3e953e6d033ede92d784f client/vmlinux.h
 47249d423a8308b10e38a9769ce7a9b6 generated_proto/automation.pb.cc

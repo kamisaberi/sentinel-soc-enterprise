@@ -210,7 +210,7 @@ CausalAncestryDag SyscallProvenanceMgr::backtrack_causal_dag(
                 });
             }
         }
-        if (!had_event) {
+        if (!had_event && std::filesystem::exists("/proc/" + std::to_string(p))) {
             raw_nodes.push_back(CausalProvenanceNode{
                 p, probe_proc_ppid(p), probe_proc_comm(p), "process_alive", "/proc/" + std::to_string(p), 0
             });
@@ -218,7 +218,10 @@ CausalAncestryDag SyscallProvenanceMgr::backtrack_causal_dag(
     }
 
     std::sort(raw_nodes.begin(), raw_nodes.end(), [](const auto& a, const auto& b) {
-        return a.timestamp_ns < b.timestamp_ns;
+        if (a.timestamp_ns != b.timestamp_ns) {
+            return a.timestamp_ns < b.timestamp_ns;
+        }
+        return a.pid < b.pid;
     });
 
     dag.nodes = std::move(raw_nodes);
@@ -232,8 +235,22 @@ CausalAncestryDag SyscallProvenanceMgr::backtrack_causal_dag(
     path_oss << " -> [TRIGGER:" << trigger_label << "]";
     dag.ancestry_path_str = path_oss.str();
 
-    std::string root_proc = dag.nodes.empty() ? probe_proc_comm(trigger_pid) : dag.nodes.front().comm;
-    std::string root_det = dag.nodes.empty() ? "" : dag.nodes.front().detail;
+    std::string root_proc = "unknown";
+    std::string root_det;
+    for (const auto& n : dag.nodes) {
+        if (n.action != "process_alive" && n.comm.rfind("pid:", 0) != 0) {
+            root_proc = n.comm;
+            root_det = n.detail;
+            break;
+        }
+    }
+    if (root_proc == "unknown" && !dag.nodes.empty()) {
+        root_proc = dag.nodes.front().comm;
+        root_det = dag.nodes.front().detail;
+    } else if (root_proc == "unknown") {
+        root_proc = probe_proc_comm(trigger_pid);
+    }
+
     dag.root_cause_summary = "Causal Root: " + root_proc +
                              (root_det.empty() ? "" : (" [" + root_det + "]")) +
                              (fallback_attacker_ip.empty() ? "" : (" <- Ingress " + fallback_attacker_ip));

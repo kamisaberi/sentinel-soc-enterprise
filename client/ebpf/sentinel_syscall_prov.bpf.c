@@ -3,6 +3,7 @@
 #include <bpf/bpf_helpers.h>
 #include <bpf/bpf_tracing.h>
 #include <bpf/bpf_core_read.h>
+#include <bpf/bpf_endian.h>
 
 #define PROV_OP_EXECVE  1U
 #define PROV_OP_CONNECT 2U
@@ -118,7 +119,7 @@ int tracepoint__syscalls__sys_enter_connect(struct sys_enter_connect_args *ctx) 
         return 0;
     }
 
-    struct sockaddr_in sin{};
+    struct sockaddr_in sin = {};
     if (bpf_probe_read_user(&sin, sizeof(sin), ctx->uservaddr) != 0) {
         return 0;
     }
@@ -140,7 +141,6 @@ int tracepoint__syscalls__sys_enter_connect(struct sys_enter_connect_args *ctx) 
 
     const __u32 s_ip = sin.sin_addr.s_addr;
     const unsigned char *b = (const unsigned char *)&s_ip;
-    // Format dotted IPv4 string: "b[0].b[1].b[2].b[3]"
     char *p = ev->target;
     for (int oct = 0; oct < 4 && p < ev->target + 48; ++oct) {
         unsigned char val = b[oct];
@@ -169,7 +169,6 @@ struct sys_enter_openat_args {
 
 SEC("tracepoint/syscalls/sys_enter_openat")
 int tracepoint__syscalls__sys_enter_openat(struct sys_enter_openat_args *ctx) {
-    // Only capture write/creation filesystem activity: O_WRONLY(1), O_RDWR(2), O_CREAT(64)
     if ((ctx->flags & 0x43) == 0) {
         return 0;
     }

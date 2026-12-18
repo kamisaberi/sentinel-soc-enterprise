@@ -51,6 +51,7 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
   /home/kami/sentinel-soc-enterprise/client/include/agent/honeynet_decoy_mgr.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/openvino_ai_pipeline.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/sync_soar_executor.hpp \
+  /home/kami/sentinel-soc-enterprise/client/include/agent/syscall_provenance_mgr.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/wx_edr_monitor.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/criteria_ast.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/openvino_session.hpp \
@@ -74,7 +75,6 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
   /usr/include/asm-generic/socket.h \
   /usr/include/asm-generic/sockios.h \
   /usr/include/asm-generic/types.h \
-  /usr/include/assert.h \
   /usr/include/c++/15/algorithm \
   /usr/include/c++/15/array \
   /usr/include/c++/15/atomic \
@@ -208,7 +208,6 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
   /usr/include/c++/15/bits/utility.h \
   /usr/include/c++/15/bits/vector.tcc \
   /usr/include/c++/15/bits/version.h \
-  /usr/include/c++/15/cassert \
   /usr/include/c++/15/cctype \
   /usr/include/c++/15/cerrno \
   /usr/include/c++/15/charconv \
@@ -1119,7 +1118,7 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
 
 /usr/include/x86_64-linux-gnu/bits/unistd.h:
 
-/usr/include/x86_64-linux-gnu/bits/uio_lim.h:
+/usr/include/c++/15/pstl/execution_defs.h:
 
 /usr/include/c++/15/bits/exception.h:
 
@@ -1236,6 +1235,8 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
 /usr/include/c++/15/bits/stl_tempbuf.h:
 
 /usr/include/c++/15/bits/deque.tcc:
+
+/usr/include/c++/15/bits/ranges_util.h:
 
 /usr/include/c++/15/bits/stl_numeric.h:
 
@@ -1369,8 +1370,6 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
 
 /usr/include/c++/15/bits/locale_facets_nonio.h:
 
-/home/kami/vision-guard/include/vision_guard/protocols/dms_gaze.hpp:
-
 /usr/include/x86_64-linux-gnu/bits/mathcalls-macros.h:
 
 /usr/include/openvino/runtime/tensor.hpp:
@@ -1431,9 +1430,9 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
 
 /home/kami/motion-guard/include/motion_guard/defense/motion_cbf_gate.hpp:
 
-/usr/include/c++/15/bits/fs_fwd.h:
-
 /usr/include/c++/15/cstddef:
+
+/usr/include/c++/15/bits/fs_fwd.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/mwaitxintrin.h:
 
@@ -1507,10 +1506,6 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
 
 /home/kami/net-guard/include/net_guard/core/types.hpp:
 
-/usr/lib/x86_64-linux-gnu/libabsl_tracing_internal.so:
-
-/home/kami/motion-guard/include/motion_guard/motion_guard.hpp:
-
 /usr/include/c++/15/bits/version.h:
 
 /usr/include/c++/15/bits/concept_check.h:
@@ -1549,6 +1544,12 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
 
 /home/kami/ics-guard/include/ics_guard/protocols/s7comm.hpp:
 
+/usr/lib/x86_64-linux-gnu/libabsl_tracing_internal.so:
+
+/home/kami/motion-guard/include/motion_guard/motion_guard.hpp:
+
+/home/kami/vision-guard/include/vision_guard/protocols/dms_gaze.hpp:
+
 /usr/include/x86_64-linux-gnu/sys/mman.h:
 
 /home/kami/net-guard/include/net_guard/core/tsc_clock.hpp:
@@ -1567,19 +1568,31 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
 
 /usr/include/asm-generic/int-ll64.h:
 
+/usr/include/c++/15/tr1/exp_integral.tcc:
+
+/usr/include/c++/15/bits/enable_special_members.h:
+
+/home/kami/net-guard/include/net_guard/protocols/itch_mdp.hpp:
+
+/usr/lib/x86_64-linux-gnu/libabsl_strings_internal.so:
+
+/usr/lib/x86_64-linux-gnu/libabsl_log_severity.so:
+
+/usr/include/c++/15/bits/fs_ops.h:
+
 /usr/include/c++/15/new:
 
 /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h:
 
 /usr/include/linux/errno.h:
 
-/usr/include/c++/15/cassert:
-
 /home/kami/ccsds-guard/include/ccsds_guard/ccsds/tc_frame.hpp:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vlintrin.h:
 
 /usr/include/c++/15/bits/atomic_lockfree_defines.h:
+
+/home/kami/sentinel-soc-enterprise/client/include/agent/syscall_provenance_mgr.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/select-decl.h:
 
@@ -1667,16 +1680,6 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
 
 /home/kami/ics-guard/include/ics_guard/core/tsc_clock.hpp:
 
-/usr/lib/x86_64-linux-gnu/libabsl_strings_internal.so:
-
-/usr/lib/x86_64-linux-gnu/libabsl_log_severity.so:
-
-/usr/include/c++/15/bits/fs_ops.h:
-
-/usr/include/c++/15/bits/enable_special_members.h:
-
-/home/kami/net-guard/include/net_guard/protocols/itch_mdp.hpp:
-
 /usr/include/c++/15/bits/localefwd.h:
 
 /usr/include/alloca.h:
@@ -1712,10 +1715,6 @@ guard_libs/libics_guard.so:
 /home/kami/sentinel-soc-enterprise/tests/unit/test_agent_guards_pipeline.cpp:
 
 /usr/include/asm-generic/errno-base.h:
-
-/usr/include/c++/15/bits/ranges_util.h:
-
-/usr/include/assert.h:
 
 /usr/include/c++/15/bits/range_access.h:
 
@@ -1766,6 +1765,8 @@ guard_libs/libvision_guard.so:
 /usr/include/x86_64-linux-gnu/bits/xopen_lim.h:
 
 /usr/include/c++/15/bits/atomic_wait.h:
+
+/usr/include/x86_64-linux-gnu/bits/uio_lim.h:
 
 /usr/include/c++/15/ext/type_traits.h:
 
@@ -1873,8 +1874,6 @@ guard_libs/libvision_guard.so:
 
 /usr/include/c++/15/bits/locale_classes.tcc:
 
-/usr/include/c++/15/pstl/execution_defs.h:
-
 /usr/include/c++/15/pstl/glue_memory_defs.h:
 
 /usr/include/openvino/core/preprocess/resize_algorithm.hpp:
@@ -1918,8 +1917,6 @@ guard_libs/libvision_guard.so:
 /usr/include/c++/15/tr1/beta_function.tcc:
 
 /usr/include/c++/15/unordered_set:
-
-/usr/include/c++/15/tr1/exp_integral.tcc:
 
 /usr/include/time.h:
 
@@ -2097,9 +2094,9 @@ guard_libs/libmotion_guard.so:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/mm3dnow.h:
 
-/usr/include/c++/15/bits/ostream.h:
-
 /usr/include/c++/15/bits/stl_raw_storage_iter.h:
+
+/usr/include/c++/15/bits/ostream.h:
 
 /usr/include/openvino/core/preprocess/preprocess_steps.hpp:
 

@@ -14,6 +14,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/kami/sentinel-soc-enterprise/client/src/honeynet_decoy_mgr.cpp" "client/CMakeFiles/sentinel_agent_core.dir/src/honeynet_decoy_mgr.cpp.o" "gcc" "client/CMakeFiles/sentinel_agent_core.dir/src/honeynet_decoy_mgr.cpp.o.d"
   "/home/kami/sentinel-soc-enterprise/client/src/openvino_ai_pipeline.cpp" "client/CMakeFiles/sentinel_agent_core.dir/src/openvino_ai_pipeline.cpp.o" "gcc" "client/CMakeFiles/sentinel_agent_core.dir/src/openvino_ai_pipeline.cpp.o.d"
   "/home/kami/sentinel-soc-enterprise/client/src/sync_soar_executor.cpp" "client/CMakeFiles/sentinel_agent_core.dir/src/sync_soar_executor.cpp.o" "gcc" "client/CMakeFiles/sentinel_agent_core.dir/src/sync_soar_executor.cpp.o.d"
+  "/home/kami/sentinel-soc-enterprise/client/src/syscall_provenance_mgr.cpp" "client/CMakeFiles/sentinel_agent_core.dir/src/syscall_provenance_mgr.cpp.o" "gcc" "client/CMakeFiles/sentinel_agent_core.dir/src/syscall_provenance_mgr.cpp.o.d"
   "/home/kami/sentinel-soc-enterprise/client/src/wx_edr_monitor.cpp" "client/CMakeFiles/sentinel_agent_core.dir/src/wx_edr_monitor.cpp.o" "gcc" "client/CMakeFiles/sentinel_agent_core.dir/src/wx_edr_monitor.cpp.o.d"
   )
 

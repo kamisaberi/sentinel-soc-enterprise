@@ -68,18 +68,24 @@ include client/CMakeFiles/sentinel_xdp_bpf.dir/progress.make
 
 client/CMakeFiles/sentinel_xdp_bpf: client/sentinel_xdp_guard.bpf.o
 client/CMakeFiles/sentinel_xdp_bpf: client/sentinel_lsm_wx.bpf.o
+client/CMakeFiles/sentinel_xdp_bpf: client/sentinel_syscall_prov.bpf.o
 
 client/sentinel_lsm_wx.bpf.o: /home/kami/sentinel-soc-enterprise/client/ebpf/sentinel_lsm_wx.bpf.c
 client/sentinel_lsm_wx.bpf.o: client/vmlinux.h
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Compiling Ubuntu 26.04 Kernel 7.0 BPF-LSM W^X object: sentinel_lsm_wx.bpf.o"
 	cd /home/kami/sentinel-soc-enterprise/build/client && /usr/bin/clang -g -O2 -target bpf -D__TARGET_ARCH_x86 -I"/home/kami/sentinel-soc-enterprise/build/client" -I/usr/include -I/usr/include/x86_64-linux-gnu -c /home/kami/sentinel-soc-enterprise/client/ebpf/sentinel_lsm_wx.bpf.c -o /home/kami/sentinel-soc-enterprise/build/client/sentinel_lsm_wx.bpf.o
 
+client/sentinel_syscall_prov.bpf.o: /home/kami/sentinel-soc-enterprise/client/ebpf/sentinel_syscall_prov.bpf.c
+client/sentinel_syscall_prov.bpf.o: client/vmlinux.h
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Compiling Ubuntu 26.04 Kernel 7.0 eBPF Syscall Provenance object: sentinel_syscall_prov.bpf.o"
+	cd /home/kami/sentinel-soc-enterprise/build/client && /usr/bin/clang -g -O2 -target bpf -D__TARGET_ARCH_x86 -I"/home/kami/sentinel-soc-enterprise/build/client" -I/usr/include -I/usr/include/x86_64-linux-gnu -c /home/kami/sentinel-soc-enterprise/client/ebpf/sentinel_syscall_prov.bpf.c -o /home/kami/sentinel-soc-enterprise/build/client/sentinel_syscall_prov.bpf.o
+
 client/sentinel_xdp_guard.bpf.o: /home/kami/sentinel-soc-enterprise/client/ebpf/sentinel_xdp_guard.bpf.c
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Compiling Ubuntu 26.04 Kernel 7.0 eBPF/XDP object: sentinel_xdp_guard.bpf.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Compiling Ubuntu 26.04 Kernel 7.0 eBPF/XDP object: sentinel_xdp_guard.bpf.o"
 	cd /home/kami/sentinel-soc-enterprise/build/client && /usr/bin/clang -g -O2 -target bpf -D__TARGET_ARCH_x86 -I/usr/include -I/usr/include/x86_64-linux-gnu -c /home/kami/sentinel-soc-enterprise/client/ebpf/sentinel_xdp_guard.bpf.c -o /home/kami/sentinel-soc-enterprise/build/client/sentinel_xdp_guard.bpf.o
 
 client/vmlinux.h: /sys/kernel/btf/vmlinux
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Generating Kernel 7.0 CO-RE BTF header: vmlinux.h"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Generating Kernel 7.0 CO-RE BTF header: vmlinux.h"
 	cd /home/kami/sentinel-soc-enterprise/build/client && /usr/sbin/bpftool btf dump file /sys/kernel/btf/vmlinux format c > /home/kami/sentinel-soc-enterprise/build/client/vmlinux.h
 
 client/CMakeFiles/sentinel_xdp_bpf.dir/codegen:
@@ -87,6 +93,7 @@ client/CMakeFiles/sentinel_xdp_bpf.dir/codegen:
 
 sentinel_xdp_bpf: client/CMakeFiles/sentinel_xdp_bpf
 sentinel_xdp_bpf: client/sentinel_lsm_wx.bpf.o
+sentinel_xdp_bpf: client/sentinel_syscall_prov.bpf.o
 sentinel_xdp_bpf: client/sentinel_xdp_guard.bpf.o
 sentinel_xdp_bpf: client/vmlinux.h
 sentinel_xdp_bpf: client/CMakeFiles/sentinel_xdp_bpf.dir/build.make

@@ -564,6 +564,7 @@ client/CMakeFiles/sentinel_agent_core.dir/src/agent_daemon.cpp.o: \
  /usr/include/c++/15/filesystem /usr/include/c++/15/bits/fs_fwd.h \
  /usr/include/c++/15/bits/fs_path.h /usr/include/c++/15/codecvt \
  /usr/include/c++/15/bits/fs_dir.h /usr/include/c++/15/bits/fs_ops.h \
+ /home/kami/sentinel-soc-enterprise/client/include/agent/syscall_provenance_mgr.hpp \
  /home/kami/sentinel-soc-enterprise/client/include/agent/wx_edr_monitor.hpp \
  /home/kami/sentinel-soc-enterprise/build/generated_proto/intelligence.pb.h \
  /usr/include/google/protobuf/port_def.inc \

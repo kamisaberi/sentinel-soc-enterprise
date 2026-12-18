@@ -54,6 +54,7 @@ client/CMakeFiles/sentinel-agentd.dir/src/main.cpp.o: /home/kami/sentinel-soc-en
   /home/kami/sentinel-soc-enterprise/client/include/agent/honeynet_decoy_mgr.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/openvino_ai_pipeline.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/sync_soar_executor.hpp \
+  /home/kami/sentinel-soc-enterprise/client/include/agent/syscall_provenance_mgr.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/wx_edr_monitor.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/criteria_ast.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/crypto_mtls.hpp \
@@ -1199,6 +1200,10 @@ shared/libsentinel_soc_common.a:
 
 /usr/include/x86_64-linux-gnu/bits/types/FILE.h:
 
+/usr/lib/gcc/x86_64-linux-gnu/15/include/clflushoptintrin.h:
+
+/usr/include/x86_64-linux-gnu/bits/timesize.h:
+
 /usr/include/c++/15/locale:
 
 /usr/include/x86_64-linux-gnu/bits/sigevent-consts.h:
@@ -1264,10 +1269,6 @@ shared/libsentinel_soc_common.a:
 /usr/include/openvino/core/preprocess/output_tensor_info.hpp:
 
 /usr/include/google/protobuf/io/coded_stream.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/15/include/clflushoptintrin.h:
-
-/usr/include/x86_64-linux-gnu/bits/timesize.h:
 
 /usr/lib/x86_64-linux-gnu/libabsl_borrowed_fixup_buffer.so:
 
@@ -1358,8 +1359,6 @@ shared/libsentinel_soc_common.a:
 /usr/include/c++/15/bits/ptr_traits.h:
 
 /home/kami/ics-guard/include/ics_guard/core/types.hpp:
-
-/usr/include/c++/15/memory:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/stdbool.h:
 
@@ -1595,8 +1594,6 @@ generated_proto/common.pb.h:
 
 /usr/include/c++/15/bits/sstream.tcc:
 
-/home/kami/vision-guard/include/vision_guard/core/tsc_clock.hpp:
-
 /usr/include/x86_64-linux-gnu/bits/types/stack_t.h:
 
 /usr/include/c++/15/iterator:
@@ -1661,6 +1658,18 @@ generated_proto/common.pb.h:
 
 /usr/include/asm-generic/int-ll64.h:
 
+/usr/include/c++/15/tr1/exp_integral.tcc:
+
+/usr/include/c++/15/bits/enable_special_members.h:
+
+/home/kami/net-guard/include/net_guard/protocols/itch_mdp.hpp:
+
+/usr/lib/x86_64-linux-gnu/libabsl_strings_internal.so:
+
+/usr/lib/x86_64-linux-gnu/libabsl_log_severity.so:
+
+/usr/include/c++/15/bits/fs_ops.h:
+
 /usr/include/c++/15/cassert:
 
 /home/kami/ccsds-guard/include/ccsds_guard/ccsds/tc_frame.hpp:
@@ -1672,6 +1681,8 @@ generated_proto/common.pb.h:
 /usr/lib/x86_64-linux-gnu/libabsl_time_zone.so:
 
 /usr/include/google/protobuf/generated_enum_util.h:
+
+/home/kami/sentinel-soc-enterprise/client/include/agent/syscall_provenance_mgr.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/select-decl.h:
 
@@ -1761,6 +1772,8 @@ generated_proto/intelligence.pb.h:
 
 /usr/include/openvino/runtime/profiling_info.hpp:
 
+/home/kami/vision-guard/include/vision_guard/core/tsc_clock.hpp:
+
 /home/kami/vision-guard/include/vision_guard/defense/privacy_airgap.hpp:
 
 /home/kami/vision-guard/include/vision_guard/protocols/gige_vision.hpp:
@@ -1784,16 +1797,6 @@ generated_proto/intelligence.pb.h:
 /usr/include/c++/15/ext/atomicity.h:
 
 /home/kami/ics-guard/include/ics_guard/core/tsc_clock.hpp:
-
-/usr/lib/x86_64-linux-gnu/libabsl_strings_internal.so:
-
-/usr/lib/x86_64-linux-gnu/libabsl_log_severity.so:
-
-/usr/include/c++/15/bits/fs_ops.h:
-
-/usr/include/c++/15/bits/enable_special_members.h:
-
-/home/kami/net-guard/include/net_guard/protocols/itch_mdp.hpp:
 
 /usr/include/c++/15/bits/localefwd.h:
 
@@ -1841,9 +1844,9 @@ generated_proto/intelligence.pb.h:
 
 /usr/include/x86_64-linux-gnu/sys/syscall.h:
 
-/usr/include/x86_64-linux-gnu/bits/ss_flags.h:
-
 /usr/include/openvino/core/node_vector.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/ss_flags.h:
 
 /usr/include/c++/15/bits/align.h:
 
@@ -1983,6 +1986,10 @@ guard_libs/libics_guard.so:
 
 /usr/include/c++/15/bits/iterator_concepts.h:
 
+/usr/include/google/protobuf/stubs/macros.h:
+
+/usr/include/c++/15/bits/locale_classes.tcc:
+
 /home/kami/ccsds-guard/include/ccsds_guard/pipeline/guard_engine.hpp:
 
 /usr/include/c++/15/bits/uses_allocator.h:
@@ -1997,9 +2004,7 @@ guard_libs/libics_guard.so:
 
 /usr/include/openvino/core/enum_names.hpp:
 
-/usr/include/google/protobuf/stubs/macros.h:
-
-/usr/include/c++/15/bits/locale_classes.tcc:
+/usr/include/c++/15/memory:
 
 /usr/include/c++/15/mutex:
 
@@ -2072,8 +2077,6 @@ guard_libs/libics_guard.so:
 /usr/include/x86_64-linux-gnu/sys/single_threaded.h:
 
 /usr/include/google/protobuf/repeated_ptr_field.h:
-
-/usr/include/c++/15/tr1/exp_integral.tcc:
 
 /usr/include/time.h:
 

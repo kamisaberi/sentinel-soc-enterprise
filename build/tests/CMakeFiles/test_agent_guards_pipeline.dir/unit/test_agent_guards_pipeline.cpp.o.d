@@ -563,6 +563,7 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
  /usr/include/c++/15/filesystem /usr/include/c++/15/bits/fs_fwd.h \
  /usr/include/c++/15/bits/fs_path.h /usr/include/c++/15/codecvt \
  /usr/include/c++/15/bits/fs_dir.h /usr/include/c++/15/bits/fs_ops.h \
+ /home/kami/sentinel-soc-enterprise/client/include/agent/syscall_provenance_mgr.hpp \
  /home/kami/sentinel-soc-enterprise/client/include/agent/wx_edr_monitor.hpp \
  /usr/include/arpa/inet.h /usr/include/netinet/in.h \
  /usr/include/x86_64-linux-gnu/sys/socket.h \

@@ -470,6 +470,30 @@ src/sync_soar_executor.cpp.s:
 	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_agent_core.dir/build.make client/CMakeFiles/sentinel_agent_core.dir/src/sync_soar_executor.cpp.s
 .PHONY : src/sync_soar_executor.cpp.s
 
+src/syscall_provenance_mgr.o: src/syscall_provenance_mgr.cpp.o
+.PHONY : src/syscall_provenance_mgr.o
+
+# target to build an object file
+src/syscall_provenance_mgr.cpp.o:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_agent_core.dir/build.make client/CMakeFiles/sentinel_agent_core.dir/src/syscall_provenance_mgr.cpp.o
+.PHONY : src/syscall_provenance_mgr.cpp.o
+
+src/syscall_provenance_mgr.i: src/syscall_provenance_mgr.cpp.i
+.PHONY : src/syscall_provenance_mgr.i
+
+# target to preprocess a source file
+src/syscall_provenance_mgr.cpp.i:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_agent_core.dir/build.make client/CMakeFiles/sentinel_agent_core.dir/src/syscall_provenance_mgr.cpp.i
+.PHONY : src/syscall_provenance_mgr.cpp.i
+
+src/syscall_provenance_mgr.s: src/syscall_provenance_mgr.cpp.s
+.PHONY : src/syscall_provenance_mgr.s
+
+# target to generate assembly for a file
+src/syscall_provenance_mgr.cpp.s:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_agent_core.dir/build.make client/CMakeFiles/sentinel_agent_core.dir/src/syscall_provenance_mgr.cpp.s
+.PHONY : src/syscall_provenance_mgr.cpp.s
+
 src/wx_edr_monitor.o: src/wx_edr_monitor.cpp.o
 .PHONY : src/wx_edr_monitor.o
 
@@ -541,6 +565,9 @@ help:
 	@echo "... src/sync_soar_executor.o"
 	@echo "... src/sync_soar_executor.i"
 	@echo "... src/sync_soar_executor.s"
+	@echo "... src/syscall_provenance_mgr.o"
+	@echo "... src/syscall_provenance_mgr.i"
+	@echo "... src/syscall_provenance_mgr.s"
 	@echo "... src/wx_edr_monitor.o"
 	@echo "... src/wx_edr_monitor.i"
 	@echo "... src/wx_edr_monitor.s"

@@ -1,6 +1,7 @@
 file(REMOVE_RECURSE
   "CMakeFiles/sentinel_xdp_bpf"
   "sentinel_lsm_wx.bpf.o"
+  "sentinel_syscall_prov.bpf.o"
   "sentinel_xdp_guard.bpf.o"
   "vmlinux.h"
 )
