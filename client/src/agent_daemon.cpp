@@ -257,9 +257,9 @@ void AgentDaemon::wx_lsm_event_loop() {
 void AgentDaemon::start() {
     running_.store(true, std::memory_order_release);
 
-    const bool xdp_ok = xdp_->attach(cfg_.nic_interface, cfg_.bpf_object_path);
+    const bool xdp_ok = xdp_->attach(cfg_.nic_interface, cfg_.bpf_object_path, cfg_.xdp_prefer_hw_tcam);
     const auto xsnap = xdp_->read_stats();
-
+    
     std::string lsm_path = cfg_.lsm_bpf_object_path;
     if (lsm_path.empty()) {
         lsm_path = (std::filesystem::path(cfg_.bpf_object_path).parent_path() / "sentinel_lsm_wx.bpf.o").string();

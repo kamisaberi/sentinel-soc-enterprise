@@ -1,4 +1,5 @@
 #include "agent/cps_guard_hub.hpp"
+#include "agent/ebpf_xdp_controller.hpp"
 #include "agent/openvino_ai_pipeline.hpp"
 #include "soc_common/slab_envelope.hpp"
 
@@ -8,7 +9,7 @@
 
 int main(int argc, char** argv) {
     if (argc < 2) {
-        std::cout << "Usage: sentinel-agent-ctl <verify-slab <path> | self-test <ir_registry_dir>>\n";
+        std::cout << "Usage: sentinel-agent-ctl <verify-slab <path> | self-test <ir_registry_dir> | xdp-probe <nic>>\n";
         return 1;
     }
     const std::string cmd = argv[1];
@@ -32,6 +33,18 @@ int main(int argc, char** argv) {
                   << " | xai_drivers=" << d.top_xai_drivers.size()
                   << " | cf_setpoints=" << d.safe_setpoints.size() << "\n";
         return 0;
+    }
+    if (cmd == "xdp-probe" && argc >= 3) {
+        const auto caps = sentinel_agent::EbpfXdpController::probe_nic_capabilities(argv[2]);
+        std::cout << "NIC=" << caps.nic_name
+                  << " ifindex=" << caps.ifindex
+                  << " driver=" << caps.driver_name
+                  << " bus=" << (caps.bus_info.empty() ? "n/a" : caps.bus_info)
+                  << " hw_tc_offload=" << (caps.hw_tc_offload ? "on" : "off")
+                  << " ntuple=" << (caps.ntuple_filters ? "on" : "off")
+                  << " XDP_FLAGS_HW_MODE=" << (caps.xdp_hw_mode_eligible ? "ELIGIBLE" : "FALLBACK_TO_DRV_SKB")
+                  << "\n";
+        return caps.ifindex > 0 ? 0 : 2;
     }
     std::cerr << "Unknown command: " << cmd << "\n";
     return 1;
