@@ -92,6 +92,7 @@ private:
     std::atomic<double> latest_ov_us_{8.0};
     std::string canary_observing_version_;
     int canary_reports_sent_ = 0;
+    bool xdp_prefer_hw_tcam = true;
 };
 
 } // namespace sentinel_agent
