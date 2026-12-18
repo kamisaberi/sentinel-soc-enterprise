@@ -5,6 +5,7 @@
 #include "agent/honeynet_decoy_mgr.hpp"
 #include "agent/openvino_ai_pipeline.hpp"
 #include "agent/sync_soar_executor.hpp"
+#include "agent/syscall_provenance_mgr.hpp"
 #include "agent/wx_edr_monitor.hpp"
 #include "intelligence.pb.h"
 #include "soc_common/criteria_ast.hpp"
@@ -29,7 +30,8 @@ struct AgentConfig {
     std::string manager_grpc_addr = "10.50.0.10:50051";
     std::string nic_interface = "ens33";
     std::string bpf_object_path = "/home/kami/sentinel-soc-enterprise/build/client/sentinel_xdp_guard.bpf.o";
-    std::string lsm_bpf_object_path; // Auto-resolved beside bpf_object_path if empty
+    std::string lsm_bpf_object_path;
+    std::string prov_bpf_object_path;
     std::string ir_registry_dir = "/home/kami/sentinel-soc-enterprise/models/ir_registry";
     std::string slab_vault_path = "/tmp/sentinel_agent_spool.slab";
     std::string criteria_yaml_path = "/home/kami/sentinel-soc-enterprise/client/configs/local_criteria_defaults.yaml";
@@ -56,6 +58,7 @@ private:
     void telemetry_and_uplink_loop();
     void local_ipc_listener_loop();
     void wx_lsm_event_loop();
+    void syscall_prov_event_loop();
     void enroll_with_attestation_once();
     void send_heartbeat_once();
     void sync_collective_immunity_once();
@@ -69,7 +72,8 @@ private:
                                  double mitigation_us,
                                  const std::vector<float>& features_32,
                                  const std::vector<float>& plant_8,
-                                 float pre_cbf_margin);
+                                 float pre_cbf_margin,
+                                 pid_t culprit_pid = 0);
 
     AgentConfig cfg_;
     std::atomic<bool> running_{false};
@@ -77,6 +81,7 @@ private:
     std::unique_ptr<soc_common::CriteriaEngine> criteria_;
     std::unique_ptr<EbpfXdpController> xdp_;
     std::unique_ptr<WxEdrMonitor> wx_edr_;
+    std::unique_ptr<SyscallProvenanceMgr> prov_;
     std::unique_ptr<CpsGuardHub> guards_;
     std::unique_ptr<OpenVinoAiPipeline> ai_;
     std::unique_ptr<HoneyNetDecoyMgr> honeynet_;
@@ -91,6 +96,7 @@ private:
     std::queue<sentinel::nexus::ThreatIndicator> threat_queue_;
     std::thread ipc_thread_;
     std::thread wx_lsm_thread_;
+    std::thread prov_thread_;
     int ipc_fd_ = -1;
 
     std::atomic<uint64_t> wx_kills_{0};

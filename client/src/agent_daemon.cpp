@@ -91,6 +91,7 @@ AgentConfig AgentDaemon::load_config(const std::string& yaml_path) {
     if (y["nic_interface"]) cfg.nic_interface = y["nic_interface"].as<std::string>();
     if (y["bpf_object_path"]) cfg.bpf_object_path = y["bpf_object_path"].as<std::string>();
     if (y["lsm_bpf_object_path"]) cfg.lsm_bpf_object_path = y["lsm_bpf_object_path"].as<std::string>();
+    if (y["prov_bpf_object_path"]) cfg.prov_bpf_object_path = y["prov_bpf_object_path"].as<std::string>();
     if (y["ir_registry_dir"]) cfg.ir_registry_dir = y["ir_registry_dir"].as<std::string>();
     if (y["slab_vault_path"]) cfg.slab_vault_path = y["slab_vault_path"].as<std::string>();
     if (y["criteria_yaml_path"]) cfg.criteria_yaml_path = y["criteria_yaml_path"].as<std::string>();
@@ -118,6 +119,7 @@ AgentDaemon::AgentDaemon(AgentConfig cfg)
     criteria_->load_from_yaml_file(cfg_.criteria_yaml_path);
     xdp_ = std::make_unique<EbpfXdpController>();
     wx_edr_ = std::make_unique<WxEdrMonitor>();
+    prov_ = std::make_unique<SyscallProvenanceMgr>();
     guards_ = std::make_unique<CpsGuardHub>();
     ai_ = std::make_unique<OpenVinoAiPipeline>(cfg_.ir_registry_dir, "CPU");
     honeynet_ = std::make_unique<HoneyNetDecoyMgr>();
@@ -160,17 +162,30 @@ void AgentDaemon::enqueue_threat_with_xai(const std::string& attacker_ip,
                                           double mitigation_us,
                                           const std::vector<float>& features_32,
                                           const std::vector<float>& plant_8,
-                                          float pre_cbf_margin) {
+                                          float pre_cbf_margin,
+                                          pid_t culprit_pid) {
     const auto dec = [&]() {
         std::lock_guard<std::mutex> ai_lock(ai_mu_);
         return ai_->analyze(features_32, plant_8, 0.0f);
     }();
     latest_ov_us_.store(dec.total_openvino_us, std::memory_order_relaxed);
 
+    // Feature 2.2: Automated Causal Kill-Chain Backtracking
+    CausalAncestryDag dag = prov_->backtrack_causal_dag(
+        culprit_pid > 0 ? culprit_pid : static_cast<pid_t>(::getpid()),
+        mitre_id + ":" + domain,
+        attacker_ip);
+
     std::string slab_head;
     {
         std::lock_guard<std::mutex> v_lock(vault_mu_);
         slab_head = vault_->head_hash_hex();
+        vault_->append(cfg_.node_id, "CAUSAL_PROVENANCE_DAG",
+                       nlohmann::json({{"attacker_ip", attacker_ip},
+                                       {"trigger", dag.trigger_label},
+                                       {"root_cause", dag.root_cause_summary},
+                                       {"path", dag.ancestry_path_str},
+                                       {"nodes", dag.nodes.size()}}).dump());
     }
 
     sentinel::nexus::ThreatIndicator ind;
@@ -187,12 +202,16 @@ void AgentDaemon::enqueue_threat_with_xai(const std::string& attacker_ip,
     ind.set_soar_action_taken(soar_action);
     ind.set_mitigation_latency_us(static_cast<float>(mitigation_us));
 
-    for (const auto& d : dec.top_xai_drivers) {
+    for (std::size_t i = 0; i < dec.top_xai_drivers.size(); ++i) {
+        const auto& d = dec.top_xai_drivers[i];
         auto* attr = ind.add_attributions();
         attr->set_feature_index(d.index);
         attr->set_feature_name(d.feature_name);
         attr->set_contribution_percentage(d.shapley_pct);
         attr->set_observed_value(std::to_string(d.observed_value));
+        if (i == 0) {
+            attr->set_audit_summary(dag.root_cause_summary + " | " + dag.ancestry_path_str);
+        }
     }
     if (dec.counterfactual_generated) {
         auto* rec = ind.mutable_recovery();
@@ -274,8 +293,14 @@ void AgentDaemon::wx_lsm_event_loop() {
             enqueue_threat_with_xai(
                 "10.50.0.40", 8080, sentinel::nexus::THREAT_WX_MEMORY_VIOLATION,
                 "T1055", "kernel-bpf-lsm", "BPF_LSM_EACCES_0US", 0.0,
-                f, std::vector<float>(8, 0.2f), 0.45f);
+                f, std::vector<float>(8, 0.2f), 0.45f, h.pid);
         }
+    }
+}
+
+void AgentDaemon::syscall_prov_event_loop() {
+    while (running_.load(std::memory_order_acquire)) {
+        prov_->poll_ringbuf(50);
     }
 }
 
@@ -293,12 +318,19 @@ void AgentDaemon::start() {
         lsm_path, cfg_.wx_watched_prefixes, cfg_.wx_lsm_global_enforce, cfg_.wx_lsm_block_w_to_x);
     const auto lsnap = wx_edr_->read_lsm_stats();
 
+    std::string prov_path = cfg_.prov_bpf_object_path;
+    if (prov_path.empty()) {
+        prov_path = (std::filesystem::path(cfg_.bpf_object_path).parent_path() / "sentinel_syscall_prov.bpf.o").string();
+    }
+    const bool prov_ok = prov_->attach_ebpf_provenance(prov_path);
+
     std::cout << "[sentinel-agentd] node=" << cfg_.node_id
               << " role=" << cfg_.role
               << " cohort=" << cfg_.cohort
               << " xdp=" << xsnap.mode << "[" << xsnap.driver_name
               << (xsnap.hw_offload_active ? ",TCAM-ASIC" : "") << "]" << (xdp_ok ? " (ACTIVE)" : " (FALLBACK)")
               << " wx_edr=" << lsnap.mode << (lsm_ok ? " (ACTIVE)" : " (FALLBACK)")
+              << " prov_tracepoints=" << (prov_ok ? "eBPF-RING" : "procfs-fallback")
               << " openvino_model=" << ai_->anomaly_version()
               << " criteria_rules=" << criteria_->rule_count() << "\n";
 
@@ -345,6 +377,7 @@ void AgentDaemon::start() {
                                        {"hw_tc_offload", xsnap.hw_tc_offload_capable},
                                        {"hw_offload_active", xsnap.hw_offload_active},
                                        {"wx_edr_mode", lsnap.mode},
+                                       {"prov_mode", prov_ok ? "eBPF-RING" : "procfs-fallback"},
                                        {"cohort", cfg_.cohort}}).dump());
     }
 
@@ -353,6 +386,9 @@ void AgentDaemon::start() {
     ipc_thread_ = std::thread(&AgentDaemon::local_ipc_listener_loop, this);
     if (lsm_ok) {
         wx_lsm_thread_ = std::thread(&AgentDaemon::wx_lsm_event_loop, this);
+    }
+    if (prov_ok) {
+        prov_thread_ = std::thread(&AgentDaemon::syscall_prov_event_loop, this);
     }
     telemetry_and_uplink_loop();
 }
@@ -366,6 +402,8 @@ void AgentDaemon::stop() {
     }
     if (ipc_thread_.joinable()) ipc_thread_.join();
     if (wx_lsm_thread_.joinable()) wx_lsm_thread_.join();
+    if (prov_thread_.joinable()) prov_thread_.join();
+    if (prov_) prov_->detach_ebpf_provenance();
     if (wx_edr_) wx_edr_->detach_bpf_lsm();
     if (honeynet_) honeynet_->stop_all();
     if (xdp_) xdp_->detach();
@@ -551,7 +589,7 @@ void AgentDaemon::telemetry_and_uplink_loop() {
                 enqueue_threat_with_xai(
                     "10.50.0.40", 8080, sentinel::nexus::THREAT_WX_MEMORY_VIOLATION,
                     "T1055", "kernel-wx-edr", "SYNC_SIGKILL", h.mitigation_latency_us,
-                    f, std::vector<float>(8, 0.2f), 0.45f);
+                    f, std::vector<float>(8, 0.2f), 0.45f, h.pid);
             }
         }
 
