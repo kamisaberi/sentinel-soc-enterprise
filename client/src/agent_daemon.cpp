@@ -106,6 +106,7 @@ AgentConfig AgentDaemon::load_config(const std::string& yaml_path) {
             cfg.wx_watched_prefixes.push_back(item.as<std::string>());
         }
     }
+    if (y["xdp_prefer_hw_tcam"]) cfg.xdp_prefer_hw_tcam = y["xdp_prefer_hw_tcam"].as<bool>();
     return cfg;
 }
 
