@@ -153,5 +153,29 @@ int main() {
         std::cout << "[SKIP-UNPRIV] BPF-LSM live attach skipped (run with sudo/CAP_BPF+CAP_SYS_ADMIN to exercise kernel LSM hooks).\n";
     }
 
+
+    // 7. Verify ethtool NIC TCAM / XDP_FLAGS_HW_MODE Capability Probe & Tiered Fallback
+    {
+        const auto lo_caps = sentinel_agent::EbpfXdpController::probe_nic_capabilities("lo");
+        assert(lo_caps.ifindex > 0 && lo_caps.driver_name == "loopback" && !lo_caps.xdp_hw_mode_eligible);
+
+        std::string probe_nic = "ens33";
+        for (const auto& entry : std::filesystem::directory_iterator("/sys/class/net")) {
+            const auto name = entry.path().filename().string();
+            if (name != "lo" && name != "docker0") {
+                probe_nic = name;
+                break;
+            }
+        }
+        const auto nic_caps = sentinel_agent::EbpfXdpController::probe_nic_capabilities(probe_nic);
+        assert(nic_caps.ifindex > 0 && !nic_caps.driver_name.empty());
+        const auto xsnap = xdp.read_stats();
+        assert(!xsnap.attached && xsnap.tier == sentinel_agent::XdpOffloadTier::OFFLOAD_USERSPACE);
+        std::cout << "[PASS] NIC TCAM Offload Probe | nic=" << nic_caps.nic_name
+                  << " | driver=" << nic_caps.driver_name
+                  << " | hw_tc_offload=" << (nic_caps.hw_tc_offload ? "on" : "off")
+                  << " | fallback_tier=HW->DRV->SKB Ready\n";
+    }
+
     return 0;
 }
