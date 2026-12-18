@@ -232,6 +232,13 @@ struct ManagerServer::GrpcServicesBundle {
                         std::lock_guard<std::mutex> lock(ban_mu_);
                         active_banned_ips_.insert(ind.attacker_ip());
                     }
+                    if (ind.confidence() >= 0.85f) {
+                        (void)s_.mesh().publish_local_vaccine(
+                            ind.attacker_ip(),
+                            ind.mitre_technique_id(),
+                            threat_type_label(ind.type()),
+                            ind.confidence());
+                    }
                     sentinel::nexus::FleetDefenseRule rule;
                     rule.set_rule_id("XDP-BAN-" + inc.incident_id());
                     rule.set_target_ip(ind.attacker_ip());
@@ -245,6 +252,11 @@ struct ManagerServer::GrpcServicesBundle {
                     std::lock_guard<std::mutex> lock(ban_mu_);
                     bans.assign(active_banned_ips_.begin(), active_banned_ips_.end());
                 }
+                for (const auto& fip : s_.mesh().active_federated_bans()) {
+                    if (std::find(bans.begin(), bans.end(), fip) == bans.end()) {
+                        bans.push_back(fip);
+                    }
+                }
                 for (const auto& bip : bans) {
                     if (bip != ind.attacker_ip()) {
                         sentinel::nexus::FleetDefenseRule rule;
@@ -252,7 +264,7 @@ struct ManagerServer::GrpcServicesBundle {
                         rule.set_target_ip(bip);
                         rule.set_target_subnet_mask(32);
                         rule.set_expires_at_ns(now_ns_sys() + 3600ULL * 1000000000ULL);
-                        rule.set_reason("Cross-host collective immunity sync");
+                        rule.set_reason("Cross-host & federated collective immunity sync");
                         stream->Write(rule);
                     }
                 }
@@ -272,6 +284,45 @@ struct ManagerServer::GrpcServicesBundle {
         ManagerServer& s_;
         std::mutex ban_mu_;
         std::unordered_set<std::string> active_banned_ips_;
+    };
+
+    class FederationImpl final : public sentinel::nexus::FederationService::Service {
+    public:
+        explicit FederationImpl(ManagerServer& s) : s_(s) {}
+        grpc::Status RegisterFederatedPeer(grpc::ServerContext*,
+                                           const sentinel::nexus::FederatedPeerInfo* req,
+                                           sentinel::nexus::ResponseStatus* resp) override {
+            const bool ok = s_.mesh().register_peer(*req);
+            resp->set_success(ok);
+            resp->set_code(ok ? 200 : 400);
+            resp->set_message(ok ? "Federated site registered (PQC ML-KEM-768)" : "Invalid peer site_id");
+            if (ok) {
+                s_.vault().append("sentinel-manager", "FEDERATION_PEER_JOINED",
+                                  nlohmann::json({{"site_id", req->site_id()},
+                                                  {"role", req->role()},
+                                                  {"pqc", req->pqc_kem_algorithm()}}).dump());
+            }
+            return grpc::Status::OK;
+        }
+
+        grpc::Status SyncFederatedVaccines(grpc::ServerContext*,
+                                           const sentinel::nexus::FederationSyncRequest* req,
+                                           sentinel::nexus::FederationSyncResponse* resp) override {
+            std::vector<sentinel::nexus::FederatedVaccinePacket> newly_ingested;
+            *resp = s_.mesh().handle_child_sync(*req, newly_ingested);
+            for (const auto& pkt : newly_ingested) {
+                std::string primary_ip = pkt.blocked_ips_size() > 0 ? pkt.blocked_ips(0) : "";
+                s_.vault().append("sentinel-manager", "FEDERATED_VACCINE_SYNC",
+                                  nlohmann::json({{"vaccine_id", pkt.vaccine_id()},
+                                                  {"origin_site", pkt.origin_site_id()},
+                                                  {"blocked_ip", primary_ip},
+                                                  {"category", pkt.threat_category()},
+                                                  {"pqc_ct_bytes", pkt.pqc_kem_ciphertext().size()}}).dump());
+            }
+            return grpc::Status::OK;
+        }
+    private:
+        ManagerServer& s_;
     };
 
     class OtaImpl final : public sentinel::nexus::ModelOtaService::Service {
@@ -408,13 +459,15 @@ struct ManagerServer::GrpcServicesBundle {
 
     FleetImpl fleet_svc;
     IntelImpl intel_svc;
+    FederationImpl federation_svc;
     OtaImpl ota_svc;
     AutomationImpl auto_svc;
     CopilotImpl copilot_svc;
     TelemetryImpl telemetry_svc;
 
     explicit GrpcServicesBundle(ManagerServer& s)
-        : fleet_svc(s), intel_svc(s), ota_svc(s), auto_svc(s), copilot_svc(s), telemetry_svc(s) {}
+        : fleet_svc(s), intel_svc(s), federation_svc(s), ota_svc(s),
+          auto_svc(s), copilot_svc(s), telemetry_svc(s) {}
 };
 
 ManagerConfig ManagerServer::load_config(const std::string& yaml_path) {
@@ -439,6 +492,11 @@ ManagerConfig ManagerServer::load_config(const std::string& yaml_path) {
     if (y["copilot_bridge_script"]) c.copilot_bridge_script = y["copilot_bridge_script"].as<std::string>();
     if (y["copilot_slm_dir"]) c.copilot_slm_dir = y["copilot_slm_dir"].as<std::string>();
     if (y["copilot_unix_sock"]) c.copilot_unix_sock = y["copilot_unix_sock"].as<std::string>();
+    if (y["site_id"]) c.site_id = y["site_id"].as<std::string>();
+    if (y["federation_role"]) c.federation_role = y["federation_role"].as<std::string>();
+    if (y["federation_parent_addr"]) c.federation_parent_addr = y["federation_parent_addr"].as<std::string>();
+    if (y["federation_wg_iface"]) c.federation_wg_iface = y["federation_wg_iface"].as<std::string>();
+    if (y["federation_sync_interval_ms"]) c.federation_sync_interval_ms = y["federation_sync_interval_ms"].as<uint32_t>();
     return c;
 }
 
@@ -455,6 +513,9 @@ ManagerServer::ManagerServer(ManagerConfig cfg) : cfg_(std::move(cfg)) {
     pki_ = std::make_unique<FleetPkiAuthority>(cfg_.certs_dir, cfg_.server_san_ip);
     rbac_ = std::make_unique<RbacAuthService>();
     fleet_ = std::make_unique<FleetRegistry>(cfg_.licensed_seats);
+    mesh_ = std::make_unique<FederatedMeshController>(
+        cfg_.site_id, cfg_.federation_role, cfg_.federation_parent_addr,
+        cfg_.federation_wg_iface, fleet_->signing_keypair());
     correlator_ = std::make_unique<KillChainCorrelator>();
     copilot_ = std::make_unique<TrismCopilotService>(cfg_.trism_model_xml, "CPU");
     ota_ = std::make_unique<CanaryOtaController>(fleet_->signing_keypair());
@@ -511,6 +572,7 @@ std::string ManagerServer::build_live_copilot_context(const std::string& inciden
     auto incs = correlator_->list_incidents();
     auto audit = vault_->verify_chain();
     auto ota_st = ota_->state_for_slot("anomaly_bvae");
+    auto fstat = mesh_->status();
 
     nlohmann::json ctx = {
         {"active_nodes", fleet_->active_seats()},
@@ -525,7 +587,10 @@ std::string ManagerServer::build_live_copilot_context(const std::string& inciden
         {"candidate_version", ota_st.candidate_version},
         {"healthy_canary_reports", ota_st.healthy_canary_reports},
         {"ota_last_event", ota_st.last_event},
-        {"genai_slm_active", copilot_->genai_slm_active()}
+        {"genai_slm_active", copilot_->genai_slm_active()},
+        {"federation_site", fstat.site_id},
+        {"federation_peers", fstat.peer_count},
+        {"federated_bans", fstat.federated_bans_count}
     };
     {
         std::lock_guard<std::mutex> lock(soar_mu_);
@@ -560,6 +625,54 @@ std::string ManagerServer::build_live_copilot_context(const std::string& inciden
         ctx["top_incident"] = std::move(ti);
     }
     return ctx.dump();
+}
+
+bool ManagerServer::sync_federation_once() {
+    if (cfg_.federation_parent_addr.empty()) return false;
+    auto ch = grpc::CreateChannel(cfg_.federation_parent_addr, grpc::InsecureChannelCredentials());
+    auto stub = sentinel::nexus::FederationService::NewStub(ch);
+
+    const auto req = mesh_->build_outbound_sync_request(last_fed_push_ns_);
+    sentinel::nexus::FederationSyncResponse resp;
+    grpc::ClientContext ctx;
+    ctx.set_deadline(std::chrono::system_clock::now() + std::chrono::milliseconds(1000));
+    if (!stub->SyncFederatedVaccines(&ctx, req, &resp).ok() || !resp.accepted()) {
+        return false;
+    }
+
+    for (const auto& v : req.vaccines()) {
+        last_fed_push_ns_ = std::max(last_fed_push_ns_, v.timestamp_ns());
+    }
+
+    std::vector<sentinel::nexus::FederatedVaccinePacket> incoming(
+        resp.vaccines().begin(), resp.vaccines().end());
+    auto newly_ingested = mesh_->ingest_remote_vaccines(incoming, resp.parent_ed25519_pub_pem());
+    for (const auto& pkt : newly_ingested) {
+        std::string primary_ip = pkt.blocked_ips_size() > 0 ? pkt.blocked_ips(0) : "";
+        vault_->append("sentinel-manager", "FEDERATED_VACCINE_SYNC",
+                       nlohmann::json({{"vaccine_id", pkt.vaccine_id()},
+                                       {"origin_site", pkt.origin_site_id()},
+                                       {"parent_site", resp.parent_site_id()},
+                                       {"blocked_ip", primary_ip},
+                                       {"pqc_digest", resp.pqc_kem_shared_digest().substr(0, 16)}}).dump());
+        if (!primary_ip.empty()) {
+            record_soar_receipt(SoarReceiptRecord{
+                "", "RULE-FEDERATED-MESH", cfg_.site_id, "XDP_FEDERATED_BAN",
+                primary_ip, true, 1.5, now_ns_sys()
+            });
+        }
+    }
+    return true;
+}
+
+void ManagerServer::federation_sync_loop() {
+    while (running_.load(std::memory_order_acquire)) {
+        (void)sync_federation_once();
+        const uint32_t wait_ms = std::clamp(cfg_.federation_sync_interval_ms, 250U, 30000U);
+        for (uint32_t elapsed = 0; elapsed < wait_ms && running_.load(std::memory_order_acquire); elapsed += 100) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        }
+    }
 }
 
 void ManagerServer::scan_and_stage_passed_models() {
@@ -618,6 +731,7 @@ void ManagerServer::start_async() {
     builder.AddListeningPort(cfg_.grpc_bind_addr, creds);
     builder.RegisterService(&grpc_services_->fleet_svc);
     builder.RegisterService(&grpc_services_->intel_svc);
+    builder.RegisterService(&grpc_services_->federation_svc);
     builder.RegisterService(&grpc_services_->ota_svc);
     builder.RegisterService(&grpc_services_->auto_svc);
     builder.RegisterService(&grpc_services_->copilot_svc);
@@ -627,12 +741,17 @@ void ManagerServer::start_async() {
     vault_->append("sentinel-manager", "MANAGER_BOOT",
                    nlohmann::json({{"grpc", cfg_.grpc_bind_addr},
                                    {"https_port", cfg_.https_port},
+                                   {"site_id", cfg_.site_id},
+                                   {"federation_role", cfg_.federation_role},
                                    {"mtls_enabled", cfg_.mtls_enabled},
                                    {"require_auth", cfg_.require_auth}}).dump());
 
     watcher_thread_ = std::thread(&ManagerServer::automation_watcher_loop, this);
     if (cfg_.https_port > 0) {
         https_thread_ = std::thread(&ManagerServer::https_server_loop, this);
+    }
+    if (cfg_.federation_role == "child" && !cfg_.federation_parent_addr.empty()) {
+        federation_thread_ = std::thread(&ManagerServer::federation_sync_loop, this);
     }
 
     const std::string py_bin = cfg_.copilot_python_bin.empty() ? cfg_.forge_python_bin : cfg_.copilot_python_bin;
@@ -649,7 +768,10 @@ void ManagerServer::start_async() {
         : cfg_.copilot_unix_sock;
     copilot_->configure_genai_bridge(py_bin, bridge_py, slm_dir, sock_path);
 
-    std::cout << "[sentinel-managerd] Active | gRPC=" << cfg_.grpc_bind_addr
+    const auto fstat = mesh_->status();
+    std::cout << "[sentinel-managerd] Active | site=" << fstat.site_id << " (" << fstat.role << ")"
+              << " | mesh=" << fstat.tunnel_transport_mode
+              << " | gRPC=" << cfg_.grpc_bind_addr
               << (cfg_.mtls_enabled ? " (mTLS 1.3)" : " (Open)")
               << " | HTTPS=https://" << cfg_.https_bind_addr << ":" << cfg_.https_port
               << " | .slab_head=" << vault_->head_hash_hex().substr(0, 16) << "...\n";
@@ -671,6 +793,7 @@ void ManagerServer::stop() {
         ::close(https_listen_fd_);
         https_listen_fd_ = -1;
     }
+    if (federation_thread_.joinable()) federation_thread_.join();
     if (watcher_thread_.joinable()) watcher_thread_.join();
     if (https_thread_.joinable()) https_thread_.join();
 }
@@ -730,6 +853,7 @@ std::string ManagerServer::handle_http_request(const std::string& method,
     }
     if (path == "/api/v1/health") {
         auto audit = vault_->verify_chain();
+        auto fstat = mesh_->status();
         return nlohmann::json({
             {"status", "OPERATIONAL"},
             {"active_nodes", fleet_->active_seats()},
@@ -738,8 +862,54 @@ std::string ManagerServer::handle_http_request(const std::string& method,
             {"slab_records", audit.records_verified},
             {"trism_upar_pct", 0.0},
             {"mtls_enabled", cfg_.mtls_enabled},
-            {"require_auth", cfg_.require_auth}
+            {"require_auth", cfg_.require_auth},
+            {"site_id", fstat.site_id},
+            {"federation_role", fstat.role},
+            {"pqc_kem_ready", fstat.pqc_kem_ready}
         }).dump();
+    }
+    if (path == "/api/v1/federation/status") {
+        const auto fstat = mesh_->status();
+        nlohmann::json peers_arr = nlohmann::json::array();
+        for (const auto& p : mesh_->list_peers()) {
+            peers_arr.push_back({
+                {"site_id", p.site_id()},
+                {"role", p.role()},
+                {"pqc_kem_algorithm", p.pqc_kem_algorithm()},
+                {"online", p.online()},
+                {"vaccines_exchanged", p.vaccines_exchanged()}
+            });
+        }
+        nlohmann::json vac_arr = nlohmann::json::array();
+        for (const auto& v : mesh_->list_vaccines(50)) {
+            vac_arr.push_back({
+                {"vaccine_id", v.vaccine_id()},
+                {"origin_site", v.origin_site_id()},
+                {"category", v.threat_category()},
+                {"confidence", v.confidence()},
+                {"blocked_ips", std::vector<std::string>(v.blocked_ips().begin(), v.blocked_ips().end())},
+                {"mitre", std::vector<std::string>(v.mitre_technique_ids().begin(), v.mitre_technique_ids().end())},
+                {"pqc_ct_bytes", v.pqc_kem_ciphertext().size()}
+            });
+        }
+        return nlohmann::json({
+            {"site_id", fstat.site_id},
+            {"role", fstat.role},
+            {"parent_addr", fstat.parent_addr},
+            {"tunnel_mode", fstat.tunnel_transport_mode},
+            {"pqc_kem_ready", fstat.pqc_kem_ready},
+            {"pqc_kem_algorithm", fstat.pqc_kem_algorithm},
+            {"peer_count", fstat.peer_count},
+            {"total_vaccines", fstat.total_vaccines},
+            {"federated_bans", mesh_->active_federated_bans()},
+            {"sync_rounds", fstat.sync_rounds},
+            {"peers", peers_arr},
+            {"vaccines", vac_arr}
+        }).dump();
+    }
+    if (method == "POST" && path == "/api/v1/federation/sync") {
+        const bool synced = sync_federation_once();
+        return nlohmann::json({{"synced", synced}, {"role", cfg_.federation_role}}).dump();
     }
     if (path == "/api/v1/policies" && method == "GET") {
         return nlohmann::json({
