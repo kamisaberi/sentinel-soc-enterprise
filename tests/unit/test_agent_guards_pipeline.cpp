@@ -1,15 +1,20 @@
 #include "agent/cps_guard_hub.hpp"
 #include "agent/ebpf_xdp_controller.hpp"
+#include "agent/honeynet_decoy_mgr.hpp"
 #include "agent/openvino_ai_pipeline.hpp"
 #include "agent/sync_soar_executor.hpp"
 #include "agent/wx_edr_monitor.hpp"
 #include "soc_common/criteria_ast.hpp"
 #include "soc_common/slab_envelope.hpp"
 
+#include <arpa/inet.h>
+#include <netinet/in.h>
 #include <sys/mman.h>
+#include <sys/socket.h>
 #include <sys/wait.h>
 #include <unistd.h>
 
+#include <atomic>
 #include <cassert>
 #include <cerrno>
 #include <cstring>
@@ -95,7 +100,7 @@ int main() {
         ::sleep(5);
         _exit(0);
     }
-    ::usleep(50000); // Allow child mmap(PROT_EXEC|PROT_WRITE) to complete
+    ::usleep(50000);
     sentinel_agent::WxEdrMonitor edr;
     auto wx_hits = edr.inspect_pid(child, true);
     int wstatus = 0;
@@ -109,7 +114,6 @@ int main() {
     // 6. Verify Privileged BPF-LSM Pre-Execution -EACCES Blocking (mmap_file & file_mprotect)
     const bool lsm_attached = edr.attach_bpf_lsm(lsm_obj.string(), {"test_agent_guar"}, false, true);
     if (lsm_attached) {
-        // 6a. Test lsm/mmap_file pre-execution -EACCES
         pid_t c_mmap = ::fork();
         assert(c_mmap >= 0);
         if (c_mmap == 0) {
@@ -123,7 +127,6 @@ int main() {
         ::waitpid(c_mmap, &st_mmap, 0);
         assert(WIFEXITED(st_mmap) && WEXITSTATUS(st_mmap) == 0);
 
-        // 6b. Test lsm/file_mprotect pre-execution -EACCES (RW -> RWX)
         pid_t c_mprot = ::fork();
         assert(c_mprot >= 0);
         if (c_mprot == 0) {
@@ -153,7 +156,6 @@ int main() {
         std::cout << "[SKIP-UNPRIV] BPF-LSM live attach skipped (run with sudo/CAP_BPF+CAP_SYS_ADMIN to exercise kernel LSM hooks).\n";
     }
 
-
     // 7. Verify ethtool NIC TCAM / XDP_FLAGS_HW_MODE Capability Probe & Tiered Fallback
     {
         const auto lo_caps = sentinel_agent::EbpfXdpController::probe_nic_capabilities("lo");
@@ -175,6 +177,58 @@ int main() {
                   << " | driver=" << nic_caps.driver_name
                   << " | hw_tc_offload=" << (nic_caps.hw_tc_offload ? "on" : "off")
                   << " | fallback_tier=HW->DRV->SKB Ready\n";
+    }
+
+    // 8. Verify Generative Physics-Compliant Honeypot (Multi-Turn RK4 Digital Twin Decoy)
+    {
+        sentinel_agent::HoneyNetDecoyMgr hn;
+        std::atomic<bool> got_hit{false};
+        sentinel_agent::HoneyNetHit captured;
+        assert(hn.start_decoy(15030, "decoy-modbus-plc", "", [&](const sentinel_agent::HoneyNetHit& h) {
+            captured = h;
+            got_hit.store(true);
+        }));
+
+        int s = ::socket(AF_INET, SOCK_STREAM, 0);
+        assert(s >= 0);
+        sockaddr_in dst{};
+        dst.sin_family = AF_INET;
+        dst.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+        dst.sin_port = htons(15030);
+        assert(::connect(s, reinterpret_cast<sockaddr*>(&dst), sizeof(dst)) == 0);
+
+        // Turn 1: Read baseline registers (0x03)
+        const uint8_t read_req[12] = {0x00, 0x01, 0x00, 0x00, 0x00, 0x06, 0x01, 0x03, 0x00, 0x00, 0x00, 0x03};
+        uint8_t rbuf1[64]{};
+        assert(::send(s, read_req, sizeof(read_req), 0) == sizeof(read_req));
+        const ssize_t rn1 = ::recv(s, rbuf1, sizeof(rbuf1), 0);
+        assert(rn1 >= 15 && rbuf1[7] == 0x03 && rbuf1[8] == 6);
+        const double pre_temp = static_cast<double>((static_cast<uint16_t>(rbuf1[9]) << 8) | rbuf1[10]) / 10.0;
+
+        // Turn 2: Adversary forces heater power to 160% via 0x06 Write Single Register
+        const uint8_t write_req[12] = {0x00, 0x02, 0x00, 0x00, 0x00, 0x06, 0x01, 0x06, 0x00, 0x00, 0x00, 0xA0};
+        uint8_t wbuf[64]{};
+        assert(::send(s, write_req, sizeof(write_req), 0) == sizeof(write_req));
+        const ssize_t wn = ::recv(s, wbuf, sizeof(wbuf), 0);
+        assert(wn == 12 && wbuf[7] == 0x06);
+
+        // Turn 3: Re-read registers (0x03) and verify RK4 thermal rise in virtual twin
+        const uint8_t read_req2[12] = {0x00, 0x03, 0x00, 0x00, 0x00, 0x06, 0x01, 0x03, 0x00, 0x00, 0x00, 0x03};
+        uint8_t rbuf2[64]{};
+        assert(::send(s, read_req2, sizeof(read_req2), 0) == sizeof(read_req2));
+        const ssize_t rn2 = ::recv(s, rbuf2, sizeof(rbuf2), 0);
+        assert(rn2 >= 15 && rbuf2[7] == 0x03);
+        const double post_temp = static_cast<double>((static_cast<uint16_t>(rbuf2[9]) << 8) | rbuf2[10]) / 10.0;
+        ::close(s);
+
+        for (int i = 0; i < 40 && !got_hit.load(); ++i) ::usleep(25000);
+        hn.stop_all();
+        assert(got_hit.load());
+        assert(captured.turns_entrapped >= 3);
+        assert(post_temp > pre_temp + 5.0);
+        std::cout << std::fixed << std::setprecision(2)
+                  << "[PASS] Physics-Compliant RK4 Honeypot | turns=" << captured.turns_entrapped
+                  << " | virtual_T=" << pre_temp << "C -> " << post_temp << "C (100% physical plant isolated)\n";
     }
 
     return 0;
