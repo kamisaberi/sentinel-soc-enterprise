@@ -80,6 +80,9 @@ cp "$BUILD/client/sentinel-agent-ctl" "$C/opt/sentinel-soc/bin/"
 cp "$BUILD/client/sentinel-vm2-it-target" "$C/opt/sentinel-soc/bin/"
 cp "$BUILD/client/sentinel-vm3-ot-plant" "$C/opt/sentinel-soc/bin/"
 cp "$BUILD/client/sentinel_xdp_guard.bpf.o" "$C/opt/sentinel-soc/ebpf/"
+cp "$BUILD/client/sentinel_lsm_wx.bpf.o" "$C/opt/sentinel-soc/ebpf/"
+
+
 cp -L "$BUILD/guard_libs/"*.so "$C/opt/sentinel-soc/lib/"
 cp -L /usr/local/lib/libblackbox.so.1 "$C/opt/sentinel-soc/lib/"
 cp -L /usr/local/lib/libxinfer.so.1 "$C/opt/sentinel-soc/lib/"
