@@ -305,18 +305,31 @@ void AgentDaemon::start() {
     auto on_honeynet = [this](const HoneyNetHit& hit) {
         std::cout << "[HONEYNET-LURE] attacker=" << hit.attacker_ip
                   << " decoy=" << hit.decoy_service << ":" << hit.decoy_port
-                  << " H=" << hit.shannon_entropy << "\n";
+                  << " H=" << hit.shannon_entropy
+                  << " turns=" << hit.turns_entrapped
+                  << " twin_T=" << hit.virtual_temp_c << "C\n";
         auto matches = criteria_->evaluate({{"honeynet_hit", 1.0}, {"ood_entropy", hit.shannon_entropy}}, now_ms());
         {
             std::lock_guard<std::mutex> v_lock(vault_mu_);
+            vault_->append(cfg_.node_id, "HONEYNET_TWIN_ENTRAPMENT",
+                           nlohmann::json({{"attacker_ip", hit.attacker_ip},
+                                           {"decoy", hit.decoy_service},
+                                           {"turns", hit.turns_entrapped},
+                                           {"modbus_fc", hit.modbus_fc},
+                                           {"virtual_temp_c", hit.virtual_temp_c},
+                                           {"virtual_pressure_psi", hit.virtual_pressure_psi},
+                                           {"virtual_vibration_rpm", hit.virtual_vibration_rpm}}).dump());
             (void)soar_->execute_matches(matches, hit.attacker_ip, hit.decoy_service);
         }
         std::vector<float> f(32, 0.2f);
-        f[4] = 1.7f; f[22] = 2.0f;
+        f[4] = 1.7f;
+        f[13] = static_cast<float>(hit.virtual_temp_c / 80.0);
+        f[14] = static_cast<float>(hit.virtual_pressure_psi / 100.0);
+        f[22] = 2.0f;
         enqueue_threat_with_xai(
             hit.attacker_ip, hit.decoy_port,
             sentinel::nexus::THREAT_HONEYNET_INTERACTION, "T1046",
-            hit.decoy_service, "HONEYNET_LURE+XDP_BAN", 4.2,
+            hit.decoy_service + ":ode-twin", "HONEYNET_TWIN_ENTRAP+XDP_BAN", 4.2,
             f, std::vector<float>(8, 0.3f), 0.45f);
     };
 
