@@ -361,12 +361,8 @@ struct ManagerServer::GrpcServicesBundle {
         }
         grpc::Status QueryCopilot(grpc::ServerContext*, const sentinel::nexus::CopilotPromptRequest* req,
                                   grpc::ServerWriter<sentinel::nexus::CopilotTokenResponse>* writer) override {
-            auto st = s_.correlator().stats();
-            std::string summary = "Active fleet nodes=" + std::to_string(s_.fleet().active_seats()) +
-                                  ", correlated_incidents=" + std::to_string(st.total_incidents) +
-                                  " (compression=" + std::to_string(st.compression_ratio) + "x), .slab head=" +
-                                  s_.vault().head_hash_hex().substr(0, 16) + "...";
-            writer->Write(s_.copilot().answer_soc_prompt(*req, summary));
+            const std::string ctx_json = s_.build_live_copilot_context(req->context_incident_id());
+            writer->Write(s_.copilot().answer_soc_prompt(*req, ctx_json));
             return grpc::Status::OK;
         }
         grpc::Status GetTrismStats(grpc::ServerContext*, const sentinel::nexus::TrismStatsRequest*,
@@ -439,6 +435,10 @@ ManagerConfig ManagerServer::load_config(const std::string& yaml_path) {
     if (y["forge_python_bin"]) c.forge_python_bin = y["forge_python_bin"].as<std::string>();
     if (y["forge_script_path"]) c.forge_script_path = y["forge_script_path"].as<std::string>();
     if (y["adapted_models_dir"]) c.adapted_models_dir = y["adapted_models_dir"].as<std::string>();
+    if (y["copilot_python_bin"]) c.copilot_python_bin = y["copilot_python_bin"].as<std::string>();
+    if (y["copilot_bridge_script"]) c.copilot_bridge_script = y["copilot_bridge_script"].as<std::string>();
+    if (y["copilot_slm_dir"]) c.copilot_slm_dir = y["copilot_slm_dir"].as<std::string>();
+    if (y["copilot_unix_sock"]) c.copilot_unix_sock = y["copilot_unix_sock"].as<std::string>();
     return c;
 }
 
@@ -504,6 +504,62 @@ void ManagerServer::record_soar_receipt(SoarReceiptRecord rec) {
     if (rec.timestamp_ns == 0) rec.timestamp_ns = now_ns_sys();
     soar_receipts_.push_front(std::move(rec));
     while (soar_receipts_.size() > 64) soar_receipts_.pop_back();
+}
+
+std::string ManagerServer::build_live_copilot_context(const std::string& incident_id_filter) const {
+    auto cstats = correlator_->stats();
+    auto incs = correlator_->list_incidents();
+    auto audit = vault_->verify_chain();
+    auto ota_st = ota_->state_for_slot("anomaly_bvae");
+
+    nlohmann::json ctx = {
+        {"active_nodes", fleet_->active_seats()},
+        {"licensed_seats", fleet_->licensed_seats()},
+        {"total_incidents", cstats.total_incidents},
+        {"total_raw_alerts", cstats.total_raw_alerts},
+        {"compression_ratio", cstats.compression_ratio},
+        {"slab_intact", audit.intact},
+        {"slab_records", audit.records_verified},
+        {"slab_head", vault_->head_hash_hex()},
+        {"active_fleet_version", ota_st.active_fleet_version},
+        {"candidate_version", ota_st.candidate_version},
+        {"healthy_canary_reports", ota_st.healthy_canary_reports},
+        {"ota_last_event", ota_st.last_event},
+        {"genai_slm_active", copilot_->genai_slm_active()}
+    };
+    {
+        std::lock_guard<std::mutex> lock(soar_mu_);
+        ctx["soar_count"] = soar_receipts_.size();
+    }
+
+    const sentinel::nexus::KillChainIncident* chosen = nullptr;
+    for (const auto& inc : incs) {
+        if (!incident_id_filter.empty() && inc.incident_id() == incident_id_filter) {
+            chosen = &inc;
+            break;
+        }
+    }
+    if (!chosen && !incs.empty()) {
+        chosen = &incs.front();
+    }
+    if (chosen) {
+        nlohmann::json ti = {
+            {"incident_id", chosen->incident_id()},
+            {"attacker_ip", chosen->attacker_ip()},
+            {"stages", chosen->stages_size()},
+            {"raw_alerts", chosen->total_raw_alerts()},
+            {"status", chosen->case_status()}
+        };
+        if (chosen->top_xai_drivers_size() > 0) {
+            ti["top_xai_driver"] = chosen->top_xai_drivers(0).feature_name();
+            ti["top_xai_pct"] = chosen->top_xai_drivers(0).contribution_percentage();
+        }
+        if (chosen->has_latest_recovery()) {
+            ti["cbf_post_margin"] = chosen->latest_recovery().post_cbf_margin();
+        }
+        ctx["top_incident"] = std::move(ti);
+    }
+    return ctx.dump();
 }
 
 void ManagerServer::scan_and_stage_passed_models() {
@@ -578,6 +634,21 @@ void ManagerServer::start_async() {
     if (cfg_.https_port > 0) {
         https_thread_ = std::thread(&ManagerServer::https_server_loop, this);
     }
+
+    const std::string py_bin = cfg_.copilot_python_bin.empty() ? cfg_.forge_python_bin : cfg_.copilot_python_bin;
+    const std::string bridge_py = cfg_.copilot_bridge_script.empty()
+        ? (std::filesystem::path(cfg_.forge_script_path).parent_path() / "copilot_openvino_bridge.py").string()
+        : cfg_.copilot_bridge_script;
+    std::string slm_dir = cfg_.copilot_slm_dir;
+    if (slm_dir.empty()) {
+        const auto ir_root = std::filesystem::path(cfg_.trism_model_xml).parent_path().parent_path();
+        slm_dir = (ir_root / "copilot_slm_int4_ov").string();
+    }
+    const std::string sock_path = cfg_.copilot_unix_sock.empty()
+        ? ("/tmp/sentinel_copilot_genai_" + std::to_string(::getpid()) + ".sock")
+        : cfg_.copilot_unix_sock;
+    copilot_->configure_genai_bridge(py_bin, bridge_py, slm_dir, sock_path);
+
     std::cout << "[sentinel-managerd] Active | gRPC=" << cfg_.grpc_bind_addr
               << (cfg_.mtls_enabled ? " (mTLS 1.3)" : " (Open)")
               << " | HTTPS=https://" << cfg_.https_bind_addr << ":" << cfg_.https_port
@@ -590,6 +661,7 @@ void ManagerServer::wait() {
 
 void ManagerServer::stop() {
     running_.store(false, std::memory_order_release);
+    if (copilot_) copilot_->shutdown_genai_bridge();
     if (grpc_server_) {
         grpc_server_->Shutdown();
         grpc_server_.reset();
@@ -845,7 +917,8 @@ std::string ManagerServer::handle_http_request(const std::string& method,
             {"blocked_injections", ts.blocked_injections()},
             {"blocked_physical_violations", ts.blocked_physical_violations()},
             {"upar_pct", ts.unauthorized_physical_action_rate_pct()},
-            {"avg_latency_us", ts.avg_guardrail_latency_us()}
+            {"avg_latency_us", ts.avg_guardrail_latency_us()},
+            {"genai_slm_active", copilot_->genai_slm_active()}
         }).dump();
     }
     if (path == "/api/v1/forge/telemetry") {
@@ -886,21 +959,22 @@ std::string ManagerServer::handle_http_request(const std::string& method,
     }
     if (method == "POST" && path == "/api/v1/copilot/query") {
         std::string prompt = body;
+        std::string inc_id;
         try {
             auto j = nlohmann::json::parse(body);
             if (j.contains("prompt")) prompt = j["prompt"].get<std::string>();
+            if (j.contains("incident_id")) inc_id = j["incident_id"].get<std::string>();
         } catch (...) {}
         sentinel::nexus::CopilotPromptRequest preq;
         preq.set_prompt_text(prompt);
-        auto st = correlator_->stats();
-        auto resp = copilot_->answer_soc_prompt(
-            preq, "Fleet=" + std::to_string(fleet_->active_seats()) +
-                  " nodes | Incidents=" + std::to_string(st.total_incidents));
+        preq.set_context_incident_id(inc_id);
+        auto resp = copilot_->answer_soc_prompt(preq, build_live_copilot_context(inc_id));
         return nlohmann::json({
             {"blocked", resp.blocked_by_trism()},
             {"verdict", resp.guardrail_verdict()},
             {"risk_score", resp.trism_risk_score()},
             {"latency_us", resp.guardrail_latency_us()},
+            {"engine", copilot_->genai_slm_active() ? "openvino_genai_int4" : "trism_grounded_cpp"},
             {"reply", resp.token_chunk()}
         }).dump();
     }
