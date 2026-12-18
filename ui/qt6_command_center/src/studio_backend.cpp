@@ -661,9 +661,9 @@ void StudioBackend::reconstructReplaySnapshot(double progress01) {
         const double t_sample = cursor_ms - (static_cast<double>(k) / 49.0) * win_ms;
         double lat = 8.2 + 0.6 * std::sin(t_sample * 0.006);
         double cbf = 45.8 + 0.8 * std::cos(t_sample * 0.004);
-        for (const auto* r : replay_timeline_) {
-            if (r->event_type == "THREAT_INDICATOR") {
-                const double dt = t_sample - r->t_visual_ms;
+        for (const auto& r : replay_timeline_) {
+            if (r.event_type == "THREAT_INDICATOR") {
+                const double dt = t_sample - r.t_visual_ms;
                 if (std::abs(dt) < 350.0) {
                     const double bell = std::exp(-(dt * dt) / (2.0 * 110.0 * 110.0));
                     lat += 18.0 * bell;

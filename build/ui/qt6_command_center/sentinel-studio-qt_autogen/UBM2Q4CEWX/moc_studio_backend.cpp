@@ -47,8 +47,10 @@ template <> constexpr inline auto sentinel_studio::StudioBackend::qt_create_meta
         "tick",
         "latencyUs",
         "cbfMarginScaled",
+        "replayStateChanged",
         "onTelemetryTick",
         "onSlowPollTick",
+        "onReplayTick",
         "pollManagerNow",
         "sendCopilotPrompt",
         "prompt",
@@ -62,6 +64,16 @@ template <> constexpr inline auto sentinel_studio::StudioBackend::qt_create_meta
         "loginOperator",
         "user",
         "pass",
+        "enterReplayMode",
+        "exitReplayMode",
+        "toggleReplayPlay",
+        "setReplaySpeed",
+        "speed",
+        "seekReplayProgress",
+        "progress01",
+        "stepReplayEvent",
+        "delta",
+        "jumpToFirstIncident",
         "managerAddr",
         "connected",
         "activeSeats",
@@ -73,7 +85,16 @@ template <> constexpr inline auto sentinel_studio::StudioBackend::qt_create_meta
         "activeModelVersion",
         "statusBanner",
         "activeRoleLabel",
-        "snapshotJson"
+        "snapshotJson",
+        "replayMode",
+        "replayPlaying",
+        "replayProgress",
+        "replaySpeed",
+        "replayCursorSeq",
+        "replayTotalEvents",
+        "replayTimeLabel",
+        "replayEventLabel",
+        "replayMarkersJson"
     };
 
     QtMocHelpers::UintData qt_methods {
@@ -85,58 +106,100 @@ template <> constexpr inline auto sentinel_studio::StudioBackend::qt_create_meta
         QtMocHelpers::SignalData<void(int, double, double)>(4, 2, QMC::AccessPublic, QMetaType::Void, {{
             { QMetaType::Int, 5 }, { QMetaType::Double, 6 }, { QMetaType::Double, 7 },
         }}),
+        // Signal 'replayStateChanged'
+        QtMocHelpers::SignalData<void()>(8, 2, QMC::AccessPublic, QMetaType::Void),
         // Slot 'onTelemetryTick'
-        QtMocHelpers::SlotData<void()>(8, 2, QMC::AccessPrivate, QMetaType::Void),
-        // Slot 'onSlowPollTick'
         QtMocHelpers::SlotData<void()>(9, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onSlowPollTick'
+        QtMocHelpers::SlotData<void()>(10, 2, QMC::AccessPrivate, QMetaType::Void),
+        // Slot 'onReplayTick'
+        QtMocHelpers::SlotData<void()>(11, 2, QMC::AccessPrivate, QMetaType::Void),
         // Method 'pollManagerNow'
-        QtMocHelpers::MethodData<void()>(10, 2, QMC::AccessPublic, QMetaType::Void),
+        QtMocHelpers::MethodData<void()>(12, 2, QMC::AccessPublic, QMetaType::Void),
         // Method 'sendCopilotPrompt'
-        QtMocHelpers::MethodData<void(const QString &)>(11, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 12 },
+        QtMocHelpers::MethodData<void(const QString &)>(13, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 14 },
         }}),
         // Method 'launchForgeFinetune'
-        QtMocHelpers::MethodData<void(const QString &, int)>(13, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { QMetaType::QString, 14 }, { QMetaType::Int, 15 },
+        QtMocHelpers::MethodData<void(const QString &, int)>(15, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::QString, 16 }, { QMetaType::Int, 17 },
         }}),
         // Method 'exportForensicDossier'
-        QtMocHelpers::MethodData<QString(const QString &)>(16, 2, QMC::AccessPublic, QMetaType::QString, {{
-            { QMetaType::QString, 17 },
-        }}),
-        // Method 'savePolicyYaml'
         QtMocHelpers::MethodData<QString(const QString &)>(18, 2, QMC::AccessPublic, QMetaType::QString, {{
             { QMetaType::QString, 19 },
         }}),
-        // Method 'loginOperator'
-        QtMocHelpers::MethodData<QString(const QString &, const QString &)>(20, 2, QMC::AccessPublic, QMetaType::QString, {{
-            { QMetaType::QString, 21 }, { QMetaType::QString, 22 },
+        // Method 'savePolicyYaml'
+        QtMocHelpers::MethodData<QString(const QString &)>(20, 2, QMC::AccessPublic, QMetaType::QString, {{
+            { QMetaType::QString, 21 },
         }}),
+        // Method 'loginOperator'
+        QtMocHelpers::MethodData<QString(const QString &, const QString &)>(22, 2, QMC::AccessPublic, QMetaType::QString, {{
+            { QMetaType::QString, 23 }, { QMetaType::QString, 24 },
+        }}),
+        // Method 'enterReplayMode'
+        QtMocHelpers::MethodData<void()>(25, 2, QMC::AccessPublic, QMetaType::Void),
+        // Method 'exitReplayMode'
+        QtMocHelpers::MethodData<void()>(26, 2, QMC::AccessPublic, QMetaType::Void),
+        // Method 'toggleReplayPlay'
+        QtMocHelpers::MethodData<void()>(27, 2, QMC::AccessPublic, QMetaType::Void),
+        // Method 'setReplaySpeed'
+        QtMocHelpers::MethodData<void(double)>(28, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Double, 29 },
+        }}),
+        // Method 'seekReplayProgress'
+        QtMocHelpers::MethodData<void(double)>(30, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Double, 31 },
+        }}),
+        // Method 'stepReplayEvent'
+        QtMocHelpers::MethodData<void(int)>(32, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 33 },
+        }}),
+        // Method 'jumpToFirstIncident'
+        QtMocHelpers::MethodData<void()>(34, 2, QMC::AccessPublic, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
         // property 'managerAddr'
-        QtMocHelpers::PropertyData<QString>(23, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 0),
+        QtMocHelpers::PropertyData<QString>(35, QMetaType::QString, QMC::DefaultPropertyFlags | QMC::Writable | QMC::StdCppSet, 0),
         // property 'connected'
-        QtMocHelpers::PropertyData<bool>(24, QMetaType::Bool, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<bool>(36, QMetaType::Bool, QMC::DefaultPropertyFlags, 1),
         // property 'activeSeats'
-        QtMocHelpers::PropertyData<int>(25, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<int>(37, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
         // property 'totalIncidents'
-        QtMocHelpers::PropertyData<int>(26, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<int>(38, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
         // property 'trismBlocked'
-        QtMocHelpers::PropertyData<int>(27, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<int>(39, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
         // property 'trismUparPct'
-        QtMocHelpers::PropertyData<double>(28, QMetaType::Double, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<double>(40, QMetaType::Double, QMC::DefaultPropertyFlags, 1),
         // property 'slabRecords'
-        QtMocHelpers::PropertyData<int>(29, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<int>(41, QMetaType::Int, QMC::DefaultPropertyFlags, 1),
         // property 'slabHead'
-        QtMocHelpers::PropertyData<QString>(30, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<QString>(42, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
         // property 'activeModelVersion'
-        QtMocHelpers::PropertyData<QString>(31, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<QString>(43, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
         // property 'statusBanner'
-        QtMocHelpers::PropertyData<QString>(32, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<QString>(44, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
         // property 'activeRoleLabel'
-        QtMocHelpers::PropertyData<QString>(33, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<QString>(45, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
         // property 'snapshotJson'
-        QtMocHelpers::PropertyData<QString>(34, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
+        QtMocHelpers::PropertyData<QString>(46, QMetaType::QString, QMC::DefaultPropertyFlags, 1),
+        // property 'replayMode'
+        QtMocHelpers::PropertyData<bool>(47, QMetaType::Bool, QMC::DefaultPropertyFlags, 3),
+        // property 'replayPlaying'
+        QtMocHelpers::PropertyData<bool>(48, QMetaType::Bool, QMC::DefaultPropertyFlags, 3),
+        // property 'replayProgress'
+        QtMocHelpers::PropertyData<double>(49, QMetaType::Double, QMC::DefaultPropertyFlags, 3),
+        // property 'replaySpeed'
+        QtMocHelpers::PropertyData<double>(50, QMetaType::Double, QMC::DefaultPropertyFlags, 3),
+        // property 'replayCursorSeq'
+        QtMocHelpers::PropertyData<int>(51, QMetaType::Int, QMC::DefaultPropertyFlags, 3),
+        // property 'replayTotalEvents'
+        QtMocHelpers::PropertyData<int>(52, QMetaType::Int, QMC::DefaultPropertyFlags, 3),
+        // property 'replayTimeLabel'
+        QtMocHelpers::PropertyData<QString>(53, QMetaType::QString, QMC::DefaultPropertyFlags, 3),
+        // property 'replayEventLabel'
+        QtMocHelpers::PropertyData<QString>(54, QMetaType::QString, QMC::DefaultPropertyFlags, 3),
+        // property 'replayMarkersJson'
+        QtMocHelpers::PropertyData<QString>(55, QMetaType::QString, QMC::DefaultPropertyFlags, 3),
     };
     QtMocHelpers::UintData qt_enums {
     };
@@ -161,17 +224,26 @@ void sentinel_studio::StudioBackend::qt_static_metacall(QObject *_o, QMetaObject
         case 0: _t->managerAddrChanged(); break;
         case 1: _t->snapshotUpdated(); break;
         case 2: _t->telemetrySampled((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<double>>(_a[3]))); break;
-        case 3: _t->onTelemetryTick(); break;
-        case 4: _t->onSlowPollTick(); break;
-        case 5: _t->pollManagerNow(); break;
-        case 6: _t->sendCopilotPrompt((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
-        case 7: _t->launchForgeFinetune((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[2]))); break;
-        case 8: { QString _r = _t->exportForensicDossier((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
+        case 3: _t->replayStateChanged(); break;
+        case 4: _t->onTelemetryTick(); break;
+        case 5: _t->onSlowPollTick(); break;
+        case 6: _t->onReplayTick(); break;
+        case 7: _t->pollManagerNow(); break;
+        case 8: _t->sendCopilotPrompt((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 9: _t->launchForgeFinetune((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[2]))); break;
+        case 10: { QString _r = _t->exportForensicDossier((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
             if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
-        case 9: { QString _r = _t->savePolicyYaml((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
+        case 11: { QString _r = _t->savePolicyYaml((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
             if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
-        case 10: { QString _r = _t->loginOperator((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])));
+        case 12: { QString _r = _t->loginOperator((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])));
             if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
+        case 13: _t->enterReplayMode(); break;
+        case 14: _t->exitReplayMode(); break;
+        case 15: _t->toggleReplayPlay(); break;
+        case 16: _t->setReplaySpeed((*reinterpret_cast<std::add_pointer_t<double>>(_a[1]))); break;
+        case 17: _t->seekReplayProgress((*reinterpret_cast<std::add_pointer_t<double>>(_a[1]))); break;
+        case 18: _t->stepReplayEvent((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 19: _t->jumpToFirstIncident(); break;
         default: ;
         }
     }
@@ -181,6 +253,8 @@ void sentinel_studio::StudioBackend::qt_static_metacall(QObject *_o, QMetaObject
         if (QtMocHelpers::indexOfMethod<void (StudioBackend::*)()>(_a, &StudioBackend::snapshotUpdated, 1))
             return;
         if (QtMocHelpers::indexOfMethod<void (StudioBackend::*)(int , double , double )>(_a, &StudioBackend::telemetrySampled, 2))
+            return;
+        if (QtMocHelpers::indexOfMethod<void (StudioBackend::*)()>(_a, &StudioBackend::replayStateChanged, 3))
             return;
     }
     if (_c == QMetaObject::ReadProperty) {
@@ -198,6 +272,15 @@ void sentinel_studio::StudioBackend::qt_static_metacall(QObject *_o, QMetaObject
         case 9: *reinterpret_cast<QString*>(_v) = _t->statusBanner(); break;
         case 10: *reinterpret_cast<QString*>(_v) = _t->activeRoleLabel(); break;
         case 11: *reinterpret_cast<QString*>(_v) = _t->snapshotJson(); break;
+        case 12: *reinterpret_cast<bool*>(_v) = _t->replayMode(); break;
+        case 13: *reinterpret_cast<bool*>(_v) = _t->replayPlaying(); break;
+        case 14: *reinterpret_cast<double*>(_v) = _t->replayProgress(); break;
+        case 15: *reinterpret_cast<double*>(_v) = _t->replaySpeed(); break;
+        case 16: *reinterpret_cast<int*>(_v) = _t->replayCursorSeq(); break;
+        case 17: *reinterpret_cast<int*>(_v) = _t->replayTotalEvents(); break;
+        case 18: *reinterpret_cast<QString*>(_v) = _t->replayTimeLabel(); break;
+        case 19: *reinterpret_cast<QString*>(_v) = _t->replayEventLabel(); break;
+        case 20: *reinterpret_cast<QString*>(_v) = _t->replayMarkersJson(); break;
         default: break;
         }
     }
@@ -229,20 +312,20 @@ int sentinel_studio::StudioBackend::qt_metacall(QMetaObject::Call _c, int _id, v
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 11)
+        if (_id < 20)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 11;
+        _id -= 20;
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 11)
+        if (_id < 20)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
-        _id -= 11;
+        _id -= 20;
     }
     if (_c == QMetaObject::ReadProperty || _c == QMetaObject::WriteProperty
             || _c == QMetaObject::ResetProperty || _c == QMetaObject::BindableProperty
             || _c == QMetaObject::RegisterPropertyMetaType) {
         qt_static_metacall(this, _c, _id, _a);
-        _id -= 12;
+        _id -= 21;
     }
     return _id;
 }
@@ -263,5 +346,11 @@ void sentinel_studio::StudioBackend::snapshotUpdated()
 void sentinel_studio::StudioBackend::telemetrySampled(int _t1, double _t2, double _t3)
 {
     QMetaObject::activate<void>(this, &staticMetaObject, 2, nullptr, _t1, _t2, _t3);
+}
+
+// SIGNAL 3
+void sentinel_studio::StudioBackend::replayStateChanged()
+{
+    QMetaObject::activate(this, &staticMetaObject, 3, nullptr);
 }
 QT_WARNING_POP
