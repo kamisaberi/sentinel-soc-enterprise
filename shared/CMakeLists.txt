@@ -4,6 +4,7 @@ add_library(sentinel_soc_common STATIC
     src/openvino_session.cpp
     src/criteria_ast.cpp
     src/mitre_catalog.cpp
+    src/tpm_ima_attestation.cpp
 )
 
 target_include_directories(sentinel_soc_common PUBLIC

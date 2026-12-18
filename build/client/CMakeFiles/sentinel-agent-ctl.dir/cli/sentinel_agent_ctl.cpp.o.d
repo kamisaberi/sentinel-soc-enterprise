@@ -360,6 +360,23 @@ client/CMakeFiles/sentinel-agent-ctl.dir/cli/sentinel_agent_ctl.cpp.o: \
  /home/kami/vision-guard/include/vision_guard/defense/privacy_airgap.hpp \
  /home/kami/vision-guard/include/vision_guard/pipeline/guard_engine.hpp \
  /home/kami/vision-guard/include/vision_guard/protocols/dms_gaze.hpp \
+ /home/kami/sentinel-soc-enterprise/client/include/agent/ebpf_xdp_controller.hpp \
+ /usr/include/c++/15/mutex /usr/include/c++/15/bits/chrono.h \
+ /usr/include/c++/15/ratio /usr/include/c++/15/limits \
+ /usr/include/c++/15/ctime /usr/include/c++/15/bits/parse_numbers.h \
+ /usr/include/c++/15/bits/unique_lock.h \
+ /usr/include/x86_64-linux-gnu/c++/15/bits/error_constants.h \
+ /usr/include/c++/15/ext/atomicity.h \
+ /usr/include/x86_64-linux-gnu/c++/15/bits/atomic_word.h \
+ /usr/include/x86_64-linux-gnu/sys/single_threaded.h \
+ /usr/include/c++/15/unordered_map \
+ /usr/include/c++/15/bits/unordered_map.h \
+ /usr/include/c++/15/bits/hashtable.h \
+ /usr/include/c++/15/bits/hashtable_policy.h \
+ /usr/include/c++/15/ext/aligned_buffer.h \
+ /usr/include/c++/15/bits/enable_special_members.h \
+ /usr/include/c++/15/bits/node_handle.h \
+ /usr/include/c++/15/bits/erase_if.h \
  /home/kami/sentinel-soc-enterprise/client/include/agent/openvino_ai_pipeline.hpp \
  /home/kami/sentinel-soc-enterprise/shared/include/soc_common/openvino_session.hpp \
  /usr/include/c++/15/memory /usr/include/c++/15/bits/stl_tempbuf.h \
@@ -369,15 +386,11 @@ client/CMakeFiles/sentinel-agent-ctl.dir/cli/sentinel_agent_ctl.cpp.o: \
  /usr/include/c++/15/exception /usr/include/c++/15/bits/exception_ptr.h \
  /usr/include/c++/15/bits/cxxabi_init_exception.h \
  /usr/include/c++/15/typeinfo /usr/include/c++/15/bits/nested_exception.h \
- /usr/include/c++/15/bits/ios_base.h /usr/include/c++/15/ext/atomicity.h \
- /usr/include/x86_64-linux-gnu/c++/15/bits/atomic_word.h \
- /usr/include/x86_64-linux-gnu/sys/single_threaded.h \
+ /usr/include/c++/15/bits/ios_base.h \
  /usr/include/c++/15/bits/locale_classes.h \
  /usr/include/c++/15/bits/locale_classes.tcc \
- /usr/include/c++/15/system_error \
- /usr/include/x86_64-linux-gnu/c++/15/bits/error_constants.h \
- /usr/include/c++/15/stdexcept /usr/include/c++/15/streambuf \
- /usr/include/c++/15/bits/streambuf.tcc \
+ /usr/include/c++/15/system_error /usr/include/c++/15/stdexcept \
+ /usr/include/c++/15/streambuf /usr/include/c++/15/bits/streambuf.tcc \
  /usr/include/c++/15/bits/basic_ios.h \
  /usr/include/c++/15/bits/locale_facets.h /usr/include/c++/15/cwctype \
  /usr/include/wctype.h /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
@@ -389,7 +402,6 @@ client/CMakeFiles/sentinel-agent-ctl.dir/cli/sentinel_agent_ctl.cpp.o: \
  /usr/include/c++/15/bits/shared_ptr.h \
  /usr/include/c++/15/bits/shared_ptr_base.h \
  /usr/include/c++/15/bits/allocated_ptr.h \
- /usr/include/c++/15/ext/aligned_buffer.h \
  /usr/include/c++/15/ext/concurrence.h \
  /usr/include/c++/15/bits/shared_ptr_atomic.h \
  /usr/include/c++/15/backward/auto_ptr.h \
@@ -397,23 +409,14 @@ client/CMakeFiles/sentinel-agent-ctl.dir/cli/sentinel_agent_ctl.cpp.o: \
  /usr/include/c++/15/bits/ranges_algobase.h \
  /usr/include/c++/15/pstl/glue_memory_defs.h \
  /usr/include/c++/15/pstl/execution_defs.h \
- /usr/include/c++/15/shared_mutex /usr/include/c++/15/bits/chrono.h \
- /usr/include/c++/15/ratio /usr/include/c++/15/limits \
- /usr/include/c++/15/ctime /usr/include/c++/15/bits/parse_numbers.h \
- /usr/include/openvino/openvino.hpp /usr/include/openvino/core/core.hpp \
+ /usr/include/c++/15/shared_mutex /usr/include/openvino/openvino.hpp \
+ /usr/include/openvino/core/core.hpp \
  /usr/include/openvino/core/attribute_adapter.hpp /usr/include/c++/15/set \
- /usr/include/c++/15/bits/stl_tree.h \
- /usr/include/c++/15/bits/node_handle.h \
- /usr/include/c++/15/bits/stl_set.h \
+ /usr/include/c++/15/bits/stl_tree.h /usr/include/c++/15/bits/stl_set.h \
  /usr/include/c++/15/bits/stl_multiset.h \
- /usr/include/c++/15/bits/erase_if.h /usr/include/openvino/core/any.hpp \
- /usr/include/c++/15/map /usr/include/c++/15/bits/stl_map.h \
+ /usr/include/openvino/core/any.hpp /usr/include/c++/15/map \
+ /usr/include/c++/15/bits/stl_map.h \
  /usr/include/c++/15/bits/stl_multimap.h /usr/include/c++/15/typeindex \
- /usr/include/c++/15/unordered_map \
- /usr/include/c++/15/bits/unordered_map.h \
- /usr/include/c++/15/bits/hashtable.h \
- /usr/include/c++/15/bits/hashtable_policy.h \
- /usr/include/c++/15/bits/enable_special_members.h \
  /usr/include/c++/15/utility /usr/include/c++/15/bits/stl_relops.h \
  /usr/include/openvino/core/attribute_visitor.hpp \
  /usr/include/openvino/core/type.hpp /usr/include/c++/15/cstring \
@@ -455,9 +458,7 @@ client/CMakeFiles/sentinel-agent-ctl.dir/cli/sentinel_agent_ctl.cpp.o: \
  /usr/include/c++/15/bits/list.tcc /usr/include/c++/15/stack \
  /usr/include/c++/15/bits/stl_stack.h /usr/include/c++/15/unordered_set \
  /usr/include/c++/15/bits/unordered_set.h \
- /usr/include/openvino/core/model.hpp /usr/include/c++/15/mutex \
- /usr/include/c++/15/bits/unique_lock.h \
- /usr/include/openvino/core/node.hpp \
+ /usr/include/openvino/core/model.hpp /usr/include/openvino/core/node.hpp \
  /usr/include/openvino/core/descriptor/input.hpp \
  /usr/include/openvino/core/descriptor/tensor.hpp \
  /usr/include/openvino/core/partial_shape.hpp \
