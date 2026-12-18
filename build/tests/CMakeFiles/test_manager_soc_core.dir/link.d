@@ -102,7 +102,6 @@ test_manager_soc_core: \
   /usr/lib/gcc/x86_64-linux-gnu/15/libgcc.a \
   /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o \
-  /usr/lib/x86_64-linux-gnu/libgrpc.so \
   /usr/lib/x86_64-linux-gnu/libabsl_raw_hash_set.so \
   /usr/lib/x86_64-linux-gnu/libabsl_hash.so \
   /usr/lib/x86_64-linux-gnu/libabsl_strings.so \
@@ -111,11 +110,21 @@ test_manager_soc_core: \
   /usr/lib/x86_64-linux-gnu/libabsl_statusor.so \
   /usr/lib/x86_64-linux-gnu/libabsl_status.so \
   /lib64/ld-linux-x86-64.so.2 \
+  /usr/lib/x86_64-linux-gnu/libz.so \
+  /usr/lib/x86_64-linux-gnu/libcares.so \
+  /usr/lib/x86_64-linux-gnu/libaddress_sorting.so \
+  /usr/lib/x86_64-linux-gnu/libre2.so \
+  /usr/lib/x86_64-linux-gnu/libabsl_cord.so \
+  /usr/lib/x86_64-linux-gnu/libabsl_cordz_info.so \
+  /usr/lib/x86_64-linux-gnu/libabsl_str_format_internal.so \
   /usr/lib/x86_64-linux-gnu/libabsl_kernel_timeout_internal.so \
   /usr/lib/x86_64-linux-gnu/libabsl_time.so \
-  /usr/lib/x86_64-linux-gnu/libabsl_str_format_internal.so \
+  /usr/lib/x86_64-linux-gnu/libabsl_time_zone.so \
+  /usr/lib/x86_64-linux-gnu/libabsl_random_internal_entropy_pool.so \
+  /usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen.so \
+  /usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_hwaes_impl.so \
+  /usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_slow.so \
   /usr/lib/x86_64-linux-gnu/libabsl_spinlock_wait.so \
-  /usr/lib/x86_64-linux-gnu/libz.so \
   /usr/lib/x86_64-linux-gnu/libzstd.so.1 \
   /usr/lib/x86_64-linux-gnu/libabsl_graphcycles_internal.so \
   /usr/lib/x86_64-linux-gnu/libabsl_stacktrace.so \
@@ -124,35 +133,24 @@ test_manager_soc_core: \
   /usr/lib/x86_64-linux-gnu/libabsl_malloc_internal.so \
   /usr/lib/x86_64-linux-gnu/libabsl_base.so \
   /usr/lib/x86_64-linux-gnu/libtbb.so.12 \
-  /usr/lib/x86_64-linux-gnu/libcares.so \
-  /usr/lib/x86_64-linux-gnu/libaddress_sorting.so \
-  /usr/lib/x86_64-linux-gnu/libre2.so \
-  /usr/lib/x86_64-linux-gnu/libabsl_cord.so \
-  /usr/lib/x86_64-linux-gnu/libabsl_cordz_info.so \
-  /usr/lib/x86_64-linux-gnu/libabsl_time_zone.so \
-  /usr/lib/x86_64-linux-gnu/libabsl_random_internal_entropy_pool.so \
-  /usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen.so \
-  /usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_hwaes_impl.so \
-  /usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_slow.so \
   /usr/lib/x86_64-linux-gnu/libabsl_hashtablez_sampler.so \
   /usr/lib/x86_64-linux-gnu/libabsl_strings_internal.so \
   /usr/lib/x86_64-linux-gnu/libabsl_throw_delegate.so \
   /usr/lib/x86_64-linux-gnu/libabsl_leak_check.so \
   /usr/lib/x86_64-linux-gnu/libabsl_strerror.so \
-  /usr/lib/x86_64-linux-gnu/libabsl_int128.so \
-  /usr/lib/x86_64-linux-gnu/libabsl_borrowed_fixup_buffer.so \
-  /usr/lib/x86_64-linux-gnu/libabsl_debugging_internal.so \
-  /usr/lib/x86_64-linux-gnu/libabsl_demangle_internal.so \
   /usr/lib/x86_64-linux-gnu/libabsl_log_internal_message.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_cord_internal.so \
   /usr/lib/x86_64-linux-gnu/libabsl_crc_cord_state.so \
   /usr/lib/x86_64-linux-gnu/libabsl_cordz_functions.so \
   /usr/lib/x86_64-linux-gnu/libabsl_cordz_handle.so \
+  /usr/lib/x86_64-linux-gnu/libabsl_int128.so \
   /usr/lib/x86_64-linux-gnu/libabsl_random_internal_seed_material.so \
   /usr/lib/x86_64-linux-gnu/libabsl_random_seed_gen_exception.so \
   /usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_hwaes.so \
   /usr/lib/x86_64-linux-gnu/libabsl_random_internal_platform.so \
-  /usr/lib/x86_64-linux-gnu/libabsl_demangle_rust.so \
+  /usr/lib/x86_64-linux-gnu/libabsl_borrowed_fixup_buffer.so \
+  /usr/lib/x86_64-linux-gnu/libabsl_debugging_internal.so \
+  /usr/lib/x86_64-linux-gnu/libabsl_demangle_internal.so \
   /usr/lib/x86_64-linux-gnu/libabsl_examine_stack.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_internal_format.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_internal_nullguard.so.20260107 \
@@ -167,13 +165,14 @@ test_manager_soc_core: \
   /usr/lib/x86_64-linux-gnu/libabsl_log_internal_proto.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_crc32c.so \
   /usr/lib/x86_64-linux-gnu/libabsl_exponential_biased.so \
-  /usr/lib/x86_64-linux-gnu/libabsl_decode_rust_punycode.so \
+  /usr/lib/x86_64-linux-gnu/libabsl_demangle_rust.so \
   /usr/lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107 \
   /lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_crc_internal.so \
+  /usr/lib/x86_64-linux-gnu/libabsl_decode_rust_punycode.so \
   /usr/lib/x86_64-linux-gnu/libabsl_utf8_for_code_point.so
 
 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o:
@@ -382,8 +381,6 @@ CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.o:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o:
 
-/usr/lib/x86_64-linux-gnu/libgrpc.so:
-
 /usr/lib/x86_64-linux-gnu/libabsl_raw_hash_set.so:
 
 /usr/lib/x86_64-linux-gnu/libabsl_hash.so:
@@ -400,15 +397,35 @@ CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.o:
 
 /lib64/ld-linux-x86-64.so.2:
 
+/usr/lib/x86_64-linux-gnu/libz.so:
+
+/usr/lib/x86_64-linux-gnu/libcares.so:
+
+/usr/lib/x86_64-linux-gnu/libaddress_sorting.so:
+
+/usr/lib/x86_64-linux-gnu/libre2.so:
+
+/usr/lib/x86_64-linux-gnu/libabsl_cord.so:
+
+/usr/lib/x86_64-linux-gnu/libabsl_cordz_info.so:
+
+/usr/lib/x86_64-linux-gnu/libabsl_str_format_internal.so:
+
 /usr/lib/x86_64-linux-gnu/libabsl_kernel_timeout_internal.so:
 
 /usr/lib/x86_64-linux-gnu/libabsl_time.so:
 
-/usr/lib/x86_64-linux-gnu/libabsl_str_format_internal.so:
+/usr/lib/x86_64-linux-gnu/libabsl_time_zone.so:
+
+/usr/lib/x86_64-linux-gnu/libabsl_random_internal_entropy_pool.so:
+
+/usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen.so:
+
+/usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_hwaes_impl.so:
+
+/usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_slow.so:
 
 /usr/lib/x86_64-linux-gnu/libabsl_spinlock_wait.so:
-
-/usr/lib/x86_64-linux-gnu/libz.so:
 
 /usr/lib/x86_64-linux-gnu/libzstd.so.1:
 
@@ -426,26 +443,6 @@ CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.o:
 
 /usr/lib/x86_64-linux-gnu/libtbb.so.12:
 
-/usr/lib/x86_64-linux-gnu/libcares.so:
-
-/usr/lib/x86_64-linux-gnu/libaddress_sorting.so:
-
-/usr/lib/x86_64-linux-gnu/libre2.so:
-
-/usr/lib/x86_64-linux-gnu/libabsl_cord.so:
-
-/usr/lib/x86_64-linux-gnu/libabsl_cordz_info.so:
-
-/usr/lib/x86_64-linux-gnu/libabsl_time_zone.so:
-
-/usr/lib/x86_64-linux-gnu/libabsl_random_internal_entropy_pool.so:
-
-/usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen.so:
-
-/usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_hwaes_impl.so:
-
-/usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_slow.so:
-
 /usr/lib/x86_64-linux-gnu/libabsl_hashtablez_sampler.so:
 
 /usr/lib/x86_64-linux-gnu/libabsl_strings_internal.so:
@@ -455,14 +452,6 @@ CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.o:
 /usr/lib/x86_64-linux-gnu/libabsl_leak_check.so:
 
 /usr/lib/x86_64-linux-gnu/libabsl_strerror.so:
-
-/usr/lib/x86_64-linux-gnu/libabsl_int128.so:
-
-/usr/lib/x86_64-linux-gnu/libabsl_borrowed_fixup_buffer.so:
-
-/usr/lib/x86_64-linux-gnu/libabsl_debugging_internal.so:
-
-/usr/lib/x86_64-linux-gnu/libabsl_demangle_internal.so:
 
 /usr/lib/x86_64-linux-gnu/libabsl_log_internal_message.so.20260107:
 
@@ -474,6 +463,8 @@ CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.o:
 
 /usr/lib/x86_64-linux-gnu/libabsl_cordz_handle.so:
 
+/usr/lib/x86_64-linux-gnu/libabsl_int128.so:
+
 /usr/lib/x86_64-linux-gnu/libabsl_random_internal_seed_material.so:
 
 /usr/lib/x86_64-linux-gnu/libabsl_random_seed_gen_exception.so:
@@ -482,7 +473,11 @@ CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.o:
 
 /usr/lib/x86_64-linux-gnu/libabsl_random_internal_platform.so:
 
-/usr/lib/x86_64-linux-gnu/libabsl_demangle_rust.so:
+/usr/lib/x86_64-linux-gnu/libabsl_borrowed_fixup_buffer.so:
+
+/usr/lib/x86_64-linux-gnu/libabsl_debugging_internal.so:
+
+/usr/lib/x86_64-linux-gnu/libabsl_demangle_internal.so:
 
 /usr/lib/x86_64-linux-gnu/libabsl_examine_stack.so.20260107:
 
@@ -512,7 +507,7 @@ CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.o:
 
 /usr/lib/x86_64-linux-gnu/libabsl_exponential_biased.so:
 
-/usr/lib/x86_64-linux-gnu/libabsl_decode_rust_punycode.so:
+/usr/lib/x86_64-linux-gnu/libabsl_demangle_rust.so:
 
 /usr/lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107:
 
@@ -525,5 +520,7 @@ CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.o:
 /usr/lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107:
 
 /usr/lib/x86_64-linux-gnu/libabsl_crc_internal.so:
+
+/usr/lib/x86_64-linux-gnu/libabsl_decode_rust_punycode.so:
 
 /usr/lib/x86_64-linux-gnu/libabsl_utf8_for_code_point.so:
