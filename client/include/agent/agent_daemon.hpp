@@ -37,6 +37,7 @@ struct AgentConfig {
     uint16_t decoy_modbus_port = 5029;
     uint16_t local_ipc_udp_port = 9105;
     std::vector<std::string> wx_watched_prefixes = {"sentinel-vm2-it", "wx_payload"};
+    bool xdp_prefer_hw_tcam = true;
     bool wx_lsm_global_enforce = false;
     bool wx_lsm_block_w_to_x = false;
 };
@@ -92,7 +93,6 @@ private:
     std::atomic<double> latest_ov_us_{8.0};
     std::string canary_observing_version_;
     int canary_reports_sent_ = 0;
-    bool xdp_prefer_hw_tcam = true;
 };
 
 } // namespace sentinel_agent

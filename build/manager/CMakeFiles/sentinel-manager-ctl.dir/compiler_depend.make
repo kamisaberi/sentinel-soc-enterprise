@@ -424,7 +424,8 @@ manager/CMakeFiles/sentinel-manager-ctl.dir/cli/sentinel_manager_ctl.cpp.o: /hom
   /usr/lib/gcc/x86_64-linux-gnu/15/include/stdint.h \
   /usr/lib/gcc/x86_64-linux-gnu/15/include/syslimits.h
 
-manager/sentinel-manager-ctl: libsentinel_soc_proto.a \
+manager/sentinel-manager-ctl: guard_libs/libnet_guard.so \
+  libsentinel_soc_proto.a \
   shared/libsentinel_soc_common.a \
   /lib64/ld-linux-x86-64.so.2 \
   /usr/lib/x86_64-linux-gnu/Scrt1.o \
@@ -604,6 +605,8 @@ manager/sentinel-manager-ctl: libsentinel_soc_proto.a \
 /lib64/ld-linux-x86-64.so.2:
 
 libsentinel_soc_proto.a:
+
+guard_libs/libnet_guard.so:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/syslimits.h:
 
