@@ -40,6 +40,7 @@ struct ManagerConfig {
     uint32_t licensed_seats = 64;
     bool mtls_enabled = false;
     bool require_auth = false;
+    bool require_hardware_attestation = false;
     std::string certs_dir = "/tmp/sentinel_soc_certs";
     std::string server_san_ip = "10.50.0.10";
     std::string global_slab_path = "/tmp/sentinel_manager_global.slab";
@@ -56,7 +57,7 @@ struct ManagerConfig {
 
     // Feature 4.2: Hierarchical Federated Mesh Configuration
     std::string site_id = "regional-hq-vm1";
-    std::string federation_role = "parent"; // "parent", "child", "standalone"
+    std::string federation_role = "parent";
     std::string federation_parent_addr;
     std::string federation_wg_iface = "wg-sentinel0";
     uint32_t federation_sync_interval_ms = 1500;
