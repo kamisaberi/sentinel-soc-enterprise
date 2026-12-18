@@ -216,6 +216,9 @@ struct ManagerServer::GrpcServicesBundle {
                     {"latency_us", ind.mitigation_latency_us()},
                     {"xai_top", xai_arr}
                 };
+                if (ind.attributions_size() > 0 && !ind.attributions(0).audit_summary().empty()) {
+                    slab_rec["causal_dag"] = ind.attributions(0).audit_summary();
+                }
                 if (ind.has_recovery()) {
                     slab_rec["recovery"] = {
                         {"feasible", ind.recovery().cbf_feasible()},
@@ -634,6 +637,9 @@ std::string ManagerServer::build_live_copilot_context(const std::string& inciden
         if (chosen->top_xai_drivers_size() > 0) {
             ti["top_xai_driver"] = chosen->top_xai_drivers(0).feature_name();
             ti["top_xai_pct"] = chosen->top_xai_drivers(0).contribution_percentage();
+            if (!chosen->top_xai_drivers(0).audit_summary().empty()) {
+                ti["causal_dag"] = chosen->top_xai_drivers(0).audit_summary();
+            }
         }
         if (chosen->has_latest_recovery()) {
             ti["cbf_post_margin"] = chosen->latest_recovery().post_cbf_margin();
@@ -1021,8 +1027,12 @@ std::string ManagerServer::handle_http_request(const std::string& method,
         nlohmann::json arr = nlohmann::json::array();
         for (const auto& i : incs) {
             nlohmann::json xai = nlohmann::json::array();
+            std::string causal_dag_summary;
             for (const auto& d : i.top_xai_drivers()) {
                 xai.push_back({{"feature", d.feature_name()}, {"pct", d.contribution_percentage()}, {"observed", d.observed_value()}});
+                if (causal_dag_summary.empty() && !d.audit_summary().empty()) {
+                    causal_dag_summary = d.audit_summary();
+                }
             }
             nlohmann::json cf = nullptr;
             if (i.has_latest_recovery()) {
@@ -1037,7 +1047,9 @@ std::string ManagerServer::handle_http_request(const std::string& method,
             arr.push_back({
                 {"incident_id", i.incident_id()}, {"attacker_ip", i.attacker_ip()},
                 {"raw_alerts", i.total_raw_alerts()}, {"stages", i.stages_size()},
-                {"status", i.case_status()}, {"xai_drivers", xai}, {"counterfactual", cf}
+                {"status", i.case_status()}, {"xai_drivers", xai},
+                {"causal_dag", causal_dag_summary},
+                {"counterfactual", cf}
             });
         }
         return nlohmann::json({
