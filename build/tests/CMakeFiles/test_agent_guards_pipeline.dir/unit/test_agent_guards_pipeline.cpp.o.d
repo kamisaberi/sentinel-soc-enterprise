@@ -607,5 +607,4 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
  /usr/include/x86_64-linux-gnu/bits/types/struct_sigstack.h \
  /usr/include/x86_64-linux-gnu/bits/sigthread.h \
  /usr/include/x86_64-linux-gnu/bits/signal_ext.h \
- /usr/include/x86_64-linux-gnu/bits/types/idtype_t.h \
- /usr/include/c++/15/cassert /usr/include/assert.h
+ /usr/include/x86_64-linux-gnu/bits/types/idtype_t.h
