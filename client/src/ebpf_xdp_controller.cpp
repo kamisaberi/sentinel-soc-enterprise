@@ -63,15 +63,13 @@ NicOffloadCapabilities EbpfXdpController::probe_nic_capabilities(const std::stri
         caps.bus_info = std::string(drv.bus_info, ::strnlen(drv.bus_info, sizeof(drv.bus_info)));
     }
 
-    struct SsetQuery {
-        ethtool_sset_info hdr;
-        uint32_t data[1];
-    } sset{};
-    sset.hdr.cmd = ETHTOOL_GSSET_INFO;
-    sset.hdr.sset_mask = (1ULL << ETH_SS_FEATURES);
-    ifr.ifr_data = reinterpret_cast<char*>(&sset);
-    if (::ioctl(fd, SIOCETHTOOL, &ifr) == 0 && sset.hdr.sset_mask != 0 && sset.data[0] > 0 && sset.data[0] <= 2048) {
-        const uint32_t n_feat = sset.data[0];
+    std::vector<uint8_t> sset_buf(sizeof(ethtool_sset_info) + sizeof(uint32_t), 0);
+    auto* sset = reinterpret_cast<ethtool_sset_info*>(sset_buf.data());
+    sset->cmd = ETHTOOL_GSSET_INFO;
+    sset->sset_mask = (1ULL << ETH_SS_FEATURES);
+    ifr.ifr_data = reinterpret_cast<char*>(sset);
+    if (::ioctl(fd, SIOCETHTOOL, &ifr) == 0 && sset->sset_mask != 0 && sset->data[0] > 0 && sset->data[0] <= 2048) {
+        const uint32_t n_feat = sset->data[0];
         std::vector<uint8_t> str_buf(sizeof(ethtool_gstrings) + n_feat * ETH_GSTRING_LEN, 0);
         auto* gstr = reinterpret_cast<ethtool_gstrings*>(str_buf.data());
         gstr->cmd = ETHTOOL_GSTRINGS;
