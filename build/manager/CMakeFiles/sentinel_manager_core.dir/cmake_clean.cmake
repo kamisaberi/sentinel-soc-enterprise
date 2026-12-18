@@ -13,6 +13,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/sentinel_manager_core.dir/src/killchain_correlator.cpp.o.d"
   "CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.o"
   "CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.o.d"
+  "CMakeFiles/sentinel_manager_core.dir/src/pdf_dossier_generator.cpp.o"
+  "CMakeFiles/sentinel_manager_core.dir/src/pdf_dossier_generator.cpp.o.d"
   "CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.o"
   "CMakeFiles/sentinel_manager_core.dir/src/rbac_auth_service.cpp.o.d"
   "CMakeFiles/sentinel_manager_core.dir/src/trism_copilot_service.cpp.o"

@@ -53,6 +53,7 @@ client/CMakeFiles/sentinel-agentd.dir/src/main.cpp.o: /home/kami/sentinel-soc-en
   /home/kami/sentinel-soc-enterprise/client/include/agent/cps_guard_hub.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/ebpf_xdp_controller.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/honeynet_decoy_mgr.hpp \
+  /home/kami/sentinel-soc-enterprise/client/include/agent/multimodal_vibration_sentry.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/openvino_ai_pipeline.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/sync_soar_executor.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/syscall_provenance_mgr.hpp \
@@ -1205,7 +1206,7 @@ shared/libsentinel_soc_common.a:
 
 /usr/include/x86_64-linux-gnu/bits/timesize.h:
 
-/usr/include/c++/15/locale:
+/usr/include/x86_64-linux-gnu/bits/time.h:
 
 /usr/include/x86_64-linux-gnu/bits/sigevent-consts.h:
 
@@ -1579,12 +1580,6 @@ generated_proto/common.pb.h:
 
 /usr/include/errno.h:
 
-/usr/include/c++/15/bits/charconv.h:
-
-/usr/include/c++/15/pstl/glue_algorithm_defs.h:
-
-/usr/include/c++/15/tr1/poly_laguerre.tcc:
-
 /usr/include/c++/15/bits/locale_facets_nonio.tcc:
 
 /home/kami/ccsds-guard/include/ccsds_guard/defense/sliding_window.hpp:
@@ -1757,10 +1752,6 @@ generated_proto/intelligence.pb.h:
 
 /home/kami/ccsds-guard/include/ccsds_guard/stanag/stanag4586_dli.hpp:
 
-/usr/include/google/protobuf/stubs/stl_util.h:
-
-/usr/include/x86_64-linux-gnu/bits/getopt_posix.h:
-
 /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h:
 
 /usr/include/openvino/core/layout.hpp:
@@ -1778,6 +1769,16 @@ generated_proto/intelligence.pb.h:
 /usr/include/openvino/core/node_output.hpp:
 
 /home/kami/sentinel-soc-enterprise/shared/include/soc_common/slab_envelope.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/getopt_posix.h:
+
+/usr/include/google/protobuf/stubs/stl_util.h:
+
+/usr/include/c++/15/bits/charconv.h:
+
+/usr/include/c++/15/pstl/glue_algorithm_defs.h:
+
+/usr/include/c++/15/tr1/poly_laguerre.tcc:
 
 /home/kami/vision-guard/include/vision_guard/core/tsc_clock.hpp:
 
@@ -1951,6 +1952,8 @@ guard_libs/libics_guard.so:
 
 /usr/include/c++/15/bits/chrono.h:
 
+/home/kami/sentinel-soc-enterprise/client/include/agent/multimodal_vibration_sentry.hpp:
+
 /usr/include/google/protobuf/has_bits.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
@@ -2002,6 +2005,8 @@ guard_libs/libics_guard.so:
 /home/kami/ics-guard/include/ics_guard/defense/plant_ode.h:
 
 /usr/include/openvino/core/enum_names.hpp:
+
+/usr/include/c++/15/locale:
 
 client/CMakeFiles/sentinel-agentd.dir/src/main.cpp.o:
 
@@ -2226,8 +2231,6 @@ guard_libs/libmotion_guard.so:
 /usr/include/openvino/core/attribute_visitor.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/select.h:
-
-/usr/include/x86_64-linux-gnu/bits/time.h:
 
 /usr/include/openvino/core/axis_vector.hpp:
 

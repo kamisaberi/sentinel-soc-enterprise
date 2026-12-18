@@ -186,14 +186,16 @@ std::string PdfDossierGenerator::build_dossier_pdf(const RegulatoryDossierInput&
 
     if (input.compliance_json.contains("frameworks") && input.compliance_json["frameworks"].is_array()) {
         for (const auto& fw : input.compliance_json["frameworks"]) {
+            const std::string fid = fw.value("id", std::string(""));
             const std::string fname = fw.value("framework", std::string(""));
             const std::string fstat = fw.value("status", std::string("COMPLIANT"));
             const double fpct = fw.value("readiness_pct", 100.0);
             const std::string fevid = fw.value("evidence", std::string(""));
 
             p2.draw_filled_rect(36.0, y - 30.0, 540.0, 34.0, 0.96, 0.97, 0.99);
-            p2.draw_text("F2", 9, 44.0, y - 10.0, 0.06, 0.14, 0.28,
-                         esc(fname + "  [" + fstat + " - " + std::to_string(static_cast<int>(fpct)) + "%]", 88));
+            const std::string heading = (fid.empty() ? "" : (fid + " // ")) + fname +
+                                        "  [" + fstat + " - " + std::to_string(static_cast<int>(fpct)) + "%]";
+            p2.draw_text("F2", 9, 44.0, y - 10.0, 0.06, 0.14, 0.28, esc(heading, 88));
             p2.draw_text("F1", 8, 44.0, y - 24.0, 0.22, 0.28, 0.36, esc("Evidence: " + fevid, 98));
             y -= 40.0;
             if (y < 360.0) break;

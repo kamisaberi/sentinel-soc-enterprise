@@ -404,6 +404,30 @@ src/manager_server.cpp.s:
 	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.s
 .PHONY : src/manager_server.cpp.s
 
+src/pdf_dossier_generator.o: src/pdf_dossier_generator.cpp.o
+.PHONY : src/pdf_dossier_generator.o
+
+# target to build an object file
+src/pdf_dossier_generator.cpp.o:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/src/pdf_dossier_generator.cpp.o
+.PHONY : src/pdf_dossier_generator.cpp.o
+
+src/pdf_dossier_generator.i: src/pdf_dossier_generator.cpp.i
+.PHONY : src/pdf_dossier_generator.i
+
+# target to preprocess a source file
+src/pdf_dossier_generator.cpp.i:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/src/pdf_dossier_generator.cpp.i
+.PHONY : src/pdf_dossier_generator.cpp.i
+
+src/pdf_dossier_generator.s: src/pdf_dossier_generator.cpp.s
+.PHONY : src/pdf_dossier_generator.s
+
+# target to generate assembly for a file
+src/pdf_dossier_generator.cpp.s:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/src/pdf_dossier_generator.cpp.s
+.PHONY : src/pdf_dossier_generator.cpp.s
+
 src/rbac_auth_service.o: src/rbac_auth_service.cpp.o
 .PHONY : src/rbac_auth_service.o
 
@@ -493,6 +517,9 @@ help:
 	@echo "... src/manager_server.o"
 	@echo "... src/manager_server.i"
 	@echo "... src/manager_server.s"
+	@echo "... src/pdf_dossier_generator.o"
+	@echo "... src/pdf_dossier_generator.i"
+	@echo "... src/pdf_dossier_generator.s"
 	@echo "... src/rbac_auth_service.o"
 	@echo "... src/rbac_auth_service.i"
 	@echo "... src/rbac_auth_service.s"

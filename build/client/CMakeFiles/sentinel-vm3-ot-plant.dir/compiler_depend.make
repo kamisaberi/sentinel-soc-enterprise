@@ -48,6 +48,7 @@ client/CMakeFiles/sentinel-vm3-ot-plant.dir/services_sim/vm3_ot_cps_plant_servic
   /home/kami/net-guard/include/net_guard/protocols/pqc_tls.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/adaptive_cbf_estimator.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/cps_guard_hub.hpp \
+  /home/kami/sentinel-soc-enterprise/client/include/agent/multimodal_vibration_sentry.hpp \
   /home/kami/vision-guard/include/vision_guard/core/tsc_clock.hpp \
   /home/kami/vision-guard/include/vision_guard/core/types.hpp \
   /home/kami/vision-guard/include/vision_guard/defense/privacy_airgap.hpp \
@@ -1203,11 +1204,9 @@ client/libsentinel_agent_core.a:
 
 /usr/include/x86_64-linux-gnu/c++/15/bits/ctype_inline.h:
 
-/usr/include/asm-generic/bitsperlong.h:
+/usr/include/c++/15/bits/mask_array.h:
 
-/usr/include/asm-generic/types.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
+/usr/lib/gcc/x86_64-linux-gnu/15/include/avx512fintrin.h:
 
 /usr/include/c++/15/bits/atomic_timed_wait.h:
 
@@ -1355,6 +1354,10 @@ client/libsentinel_agent_core.a:
 
 /home/kami/ics-guard/include/ics_guard/protocols/s7comm.hpp:
 
+/home/kami/sentinel-soc-enterprise/client/include/agent/multimodal_vibration_sentry.hpp:
+
+/usr/include/c++/15/unordered_map:
+
 /usr/include/nlohmann/detail/macro_scope.hpp:
 
 /home/kami/net-guard/include/net_guard/core/tsc_clock.hpp:
@@ -1396,6 +1399,12 @@ client/libsentinel_agent_core.a:
 /usr/include/x86_64-linux-gnu/bits/getopt_posix.h:
 
 /home/kami/ics-guard/include/ics_guard/protocols/synchrophasor.hpp:
+
+/usr/include/asm-generic/bitsperlong.h:
+
+/usr/include/asm-generic/types.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
 
 /home/kami/ics-guard/include/ics_guard/ics_guard.hpp:
 
@@ -1635,10 +1644,6 @@ client/libsentinel_agent_core.a:
 
 /usr/include/c++/15/bits/localefwd.h:
 
-/usr/include/c++/15/bits/mask_array.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/15/include/avx512fintrin.h:
-
 /usr/include/c++/15/stop_token:
 
 /usr/include/c++/15/streambuf:
@@ -1696,8 +1701,6 @@ client/libsentinel_agent_core.a:
 /home/kami/net-guard/include/net_guard/net_guard.hpp:
 
 /usr/include/c++/15/typeinfo:
-
-/usr/include/c++/15/unordered_map:
 
 /usr/include/c++/15/utility:
 

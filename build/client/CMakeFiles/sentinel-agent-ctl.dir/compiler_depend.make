@@ -51,6 +51,7 @@ client/CMakeFiles/sentinel-agent-ctl.dir/cli/sentinel_agent_ctl.cpp.o: /home/kam
   /home/kami/sentinel-soc-enterprise/client/include/agent/adaptive_cbf_estimator.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/cps_guard_hub.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/ebpf_xdp_controller.hpp \
+  /home/kami/sentinel-soc-enterprise/client/include/agent/multimodal_vibration_sentry.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/openvino_ai_pipeline.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/crypto_mtls.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/openvino_session.hpp \
@@ -1109,6 +1110,8 @@ shared/libsentinel_soc_common.a:
 
 /usr/include/x86_64-linux-gnu/bits/unistd.h:
 
+/usr/include/x86_64-linux-gnu/bits/uio_lim.h:
+
 /usr/include/c++/15/bits/exception.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/uintrintrin.h:
@@ -1335,10 +1338,6 @@ shared/libsentinel_soc_common.a:
 
 /home/kami/ics-guard/include/ics_guard/defense/actuator_airgap.hpp:
 
-/usr/include/c++/15/pstl/glue_memory_defs.h:
-
-/usr/include/openvino/core/preprocess/resize_algorithm.hpp:
-
 /usr/lib/x86_64-linux-gnu/libprotobuf.so:
 
 /usr/include/c++/15/bits/node_handle.h:
@@ -1346,6 +1345,14 @@ shared/libsentinel_soc_common.a:
 /usr/include/c++/15/bits/monostate.h:
 
 /usr/include/c++/15/bits/max_size_type.h:
+
+/usr/include/c++/15/numbers:
+
+/usr/include/c++/15/backward/binders.h:
+
+/usr/include/c++/15/exception:
+
+/usr/include/c++/15/bits/locale_facets_nonio.h:
 
 /usr/include/c++/15/bits/shared_ptr_atomic.h:
 
@@ -1472,14 +1479,6 @@ generated_proto/common.pb.h:
 /usr/include/c++/15/cwchar:
 
 /home/kami/vision-guard/include/vision_guard/core/tsc_clock.hpp:
-
-/usr/include/c++/15/numbers:
-
-/usr/include/c++/15/backward/binders.h:
-
-/usr/include/c++/15/exception:
-
-/usr/include/c++/15/bits/locale_facets_nonio.h:
 
 /home/kami/net-guard/include/net_guard/core/types.hpp:
 
@@ -1751,8 +1750,6 @@ generated_proto/common.pb.h:
 
 /usr/include/c++/15/bits/atomic_wait.h:
 
-/usr/include/x86_64-linux-gnu/bits/uio_lim.h:
-
 /usr/include/c++/15/ext/type_traits.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
@@ -1815,6 +1812,8 @@ generated_proto/common.pb.h:
 
 /usr/include/c++/15/bits/chrono.h:
 
+/home/kami/sentinel-soc-enterprise/client/include/agent/multimodal_vibration_sentry.hpp:
+
 /usr/include/google/protobuf/has_bits.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
@@ -1864,6 +1863,10 @@ generated_proto/fleet.pb.h:
 /usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_hwaes_impl.so:
 
 /usr/include/c++/15/bits/locale_conv.h:
+
+/usr/include/c++/15/pstl/glue_memory_defs.h:
+
+/usr/include/openvino/core/preprocess/resize_algorithm.hpp:
 
 /usr/include/c++/15/format:
 

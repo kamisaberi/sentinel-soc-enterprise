@@ -50,6 +50,7 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
   /home/kami/sentinel-soc-enterprise/client/include/agent/cps_guard_hub.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/ebpf_xdp_controller.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/honeynet_decoy_mgr.hpp \
+  /home/kami/sentinel-soc-enterprise/client/include/agent/multimodal_vibration_sentry.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/openvino_ai_pipeline.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/sync_soar_executor.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/syscall_provenance_mgr.hpp \
@@ -1121,7 +1122,9 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
 
 /usr/include/x86_64-linux-gnu/bits/uio_lim.h:
 
-/usr/include/c++/15/bits/exception.h:
+/usr/lib/x86_64-linux-gnu/libabsl_civil_time.so:
+
+/usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/uintrintrin.h:
 
@@ -1180,6 +1183,8 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
 /usr/include/semaphore.h:
 
 /usr/include/c++/15/chrono:
+
+/home/kami/sentinel-soc-enterprise/client/include/agent/multimodal_vibration_sentry.hpp:
 
 /usr/include/c++/15/unordered_map:
 
@@ -1385,6 +1390,10 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
 
 /usr/include/c++/15/bits/locale_facets.h:
 
+/usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_hwaes_impl.so:
+
+/usr/include/c++/15/bits/locale_conv.h:
+
 /usr/include/openvino/runtime/tensor.hpp:
 
 /usr/include/c++/15/istream:
@@ -1509,8 +1518,6 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
 
 /usr/include/c++/15/bits/hashtable.h:
 
-/home/kami/vision-guard/include/vision_guard/defense/privacy_airgap.hpp:
-
 /usr/include/c++/15/bits/locale_facets_nonio.tcc:
 
 /home/kami/ccsds-guard/include/ccsds_guard/defense/sliding_window.hpp:
@@ -1520,12 +1527,6 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
 /usr/include/c++/15/bits/version.h:
 
 /usr/include/c++/15/bits/concept_check.h:
-
-/usr/include/c++/15/ostream:
-
-/home/kami/net-guard/include/net_guard/defense/slice_airgap.hpp:
-
-/usr/include/c++/15/bits/basic_string.h:
 
 /usr/include/c++/15/bits/cpp_type_traits.h:
 
@@ -1560,6 +1561,8 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
 /home/kami/motion-guard/include/motion_guard/motion_guard.hpp:
 
 /home/kami/vision-guard/include/vision_guard/protocols/dms_gaze.hpp:
+
+/usr/include/c++/15/bits/stl_stack.h:
 
 /usr/include/x86_64-linux-gnu/sys/mman.h:
 
@@ -1639,6 +1642,12 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
 
 /home/kami/motion-guard/include/motion_guard/core/types.hpp:
 
+/usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vpopcntdqintrin.h:
+
+/usr/include/c++/15/shared_mutex:
+
+/usr/include/openvino/core/node_output.hpp:
+
 /usr/include/c++/15/bits/utility.h:
 
 /home/kami/ics-guard/include/ics_guard/protocols/iec104.hpp:
@@ -1677,6 +1686,8 @@ tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.
 
 /usr/include/x86_64-linux-gnu/bits/getopt_posix.h:
 
+/home/kami/vision-guard/include/vision_guard/defense/privacy_airgap.hpp:
+
 /home/kami/vision-guard/include/vision_guard/protocols/gige_vision.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/posix_opt.h:
@@ -1714,14 +1725,6 @@ guard_libs/libics_guard.so:
 /usr/lib/gcc/x86_64-linux-gnu/15/include/wmmintrin.h:
 
 /usr/include/c++/15/bit:
-
-/usr/include/c++/15/bits/stl_stack.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vpopcntdqintrin.h:
-
-/usr/include/openvino/core/node_output.hpp:
-
-/usr/include/c++/15/shared_mutex:
 
 /home/kami/sentinel-soc-enterprise/tests/unit/test_agent_guards_pipeline.cpp:
 
@@ -1768,10 +1771,6 @@ guard_libs/libvision_guard.so:
 /home/kami/sentinel-soc-enterprise/client/include/agent/cps_guard_hub.hpp:
 
 /usr/include/openvino/core/type/bfloat16.hpp:
-
-/usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_hwaes_impl.so:
-
-/usr/include/c++/15/bits/locale_conv.h:
 
 /usr/include/x86_64-linux-gnu/bits/xopen_lim.h:
 
@@ -1846,6 +1845,14 @@ guard_libs/libvision_guard.so:
 /usr/include/c++/15/bits/unordered_set.h:
 
 /usr/include/c++/15/initializer_list:
+
+/usr/include/c++/15/bits/exception.h:
+
+/home/kami/net-guard/include/net_guard/defense/slice_airgap.hpp:
+
+/usr/include/c++/15/bits/basic_string.h:
+
+/usr/include/c++/15/ostream:
 
 /usr/include/c++/15/iomanip:
 
@@ -2408,7 +2415,3 @@ guard_libs/libnet_guard.so:
 /usr/include/signal.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/wint_t.h:
-
-/usr/lib/x86_64-linux-gnu/libabsl_civil_time.so:
-
-/usr/include/x86_64-linux-gnu/bits/uintn-identity.h:

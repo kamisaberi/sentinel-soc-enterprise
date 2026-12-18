@@ -17,6 +17,7 @@ tests/CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.o: /ho
   /home/kami/sentinel-soc-enterprise/manager/include/manager/fleet_registry.hpp \
   /home/kami/sentinel-soc-enterprise/manager/include/manager/killchain_correlator.hpp \
   /home/kami/sentinel-soc-enterprise/manager/include/manager/manager_server.hpp \
+  /home/kami/sentinel-soc-enterprise/manager/include/manager/pdf_dossier_generator.hpp \
   /home/kami/sentinel-soc-enterprise/manager/include/manager/rbac_auth_service.hpp \
   /home/kami/sentinel-soc-enterprise/manager/include/manager/trism_copilot_service.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/criteria_ast.hpp \
@@ -1491,12 +1492,6 @@ guard_libs/libnet_guard.so:
 
 /usr/include/nlohmann/thirdparty/hedley/hedley.hpp:
 
-/usr/include/c++/15/new:
-
-/usr/include/x86_64-linux-gnu/bits/wchar2-decl.h:
-
-/usr/include/linux/errno.h:
-
 /usr/include/c++/15/mutex:
 
 /usr/lib/x86_64-linux-gnu/libbpf.so.1:
@@ -2019,6 +2014,12 @@ generated_proto/common.pb.h:
 
 /usr/include/absl/time/internal/cctz/include/cctz/civil_time_detail.h:
 
+/home/kami/sentinel-soc-enterprise/manager/include/manager/pdf_dossier_generator.hpp:
+
+/usr/include/c++/15/bits/stl_multimap.h:
+
+/usr/include/c++/15/semaphore:
+
 /usr/include/c++/15/bits/nested_exception.h:
 
 /usr/include/c++/15/bits/memoryfwd.h:
@@ -2122,14 +2123,6 @@ generated_proto/common.pb.h:
 /usr/include/openssl/http.h:
 
 /usr/include/c++/15/shared_mutex:
-
-/usr/lib/x86_64-linux-gnu/libabsl_statusor.so:
-
-/usr/include/openvino/runtime/compiled_model.hpp:
-
-/usr/include/grpcpp/support/client_callback.h:
-
-/usr/include/google/protobuf/descriptor.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
 
@@ -2307,6 +2300,20 @@ generated_proto/fleet.pb.h:
 
 /home/kami/sentinel-soc-enterprise/manager/include/manager/fleet_registry.hpp:
 
+/usr/include/c++/15/new:
+
+/usr/lib/x86_64-linux-gnu/libabsl_statusor.so:
+
+/usr/include/openvino/runtime/compiled_model.hpp:
+
+/usr/include/google/protobuf/descriptor.h:
+
+/usr/include/grpcpp/support/client_callback.h:
+
+/usr/include/x86_64-linux-gnu/bits/wchar2-decl.h:
+
+/usr/include/linux/errno.h:
+
 /usr/include/c++/15/backward/binders.h:
 
 /usr/include/c++/15/exception:
@@ -2336,10 +2343,6 @@ generated_proto/fleet.pb.h:
 /usr/include/grpcpp/impl/codegen/sync.h:
 
 /usr/include/c++/15/ranges:
-
-/usr/include/c++/15/bits/stl_multimap.h:
-
-/usr/include/c++/15/semaphore:
 
 /usr/include/c++/15/cerrno:
 

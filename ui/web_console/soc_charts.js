@@ -41,6 +41,16 @@ window.setActiveTab = function(idx) {
 
 window.addEventListener('resize', () => Object.values(charts).forEach(c => c && c.resize()));
 
+function downloadRegulatoryPdf() {
+  const a = document.createElement('a');
+  a.href = '/api/v1/reports/regulatory.pdf';
+  a.download = 'sentinel_sovereign_audit_dossier.pdf';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+window.downloadRegulatoryPdf = downloadRegulatoryPdf;
+
 function renderTopologyChart() {
   const c = getChart('chartTopology');
   if (!c) return;
@@ -199,6 +209,7 @@ function renderKillChainViews() {
       <div style="margin-top:5px;font-size:11px;color:var(--muted);font-family:monospace;">
         Raw Alerts Fused: <b style="color:var(--cyan)">${inc.rawAlerts ?? inc.raw_alerts}</b> &nbsp;|&nbsp; MITRE Stages: <b style="color:var(--amber)">${inc.stages}</b>
       </div>
+      ${inc.causal_dag ? `<div style="margin-top:4px;font-size:10px;color:#93c5fd;font-family:monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Provenance: ${inc.causal_dag}</div>` : ''}
     </div>
   `).join('') || '<div style="color:var(--dim);padding:12px;">No correlated multi-host incidents yet.</div>';
 
@@ -478,7 +489,7 @@ function reconstructBrowserReplay(p) {
       }
       const atk = pj.attacker_ip || 'unknown';
       if (!incsMap.has(atk)) {
-        incsMap.set(atk, { incidentId: pj.incident_id || `INC-${1001 + incsMap.size}`, attackerIp: atk, rawAlerts: 0, stageKeys: new Set(), status: 'CONTAINED', xaiDrivers: [], counterfactual: null });
+        incsMap.set(atk, { incidentId: pj.incident_id || `INC-${1001 + incsMap.size}`, attackerIp: atk, rawAlerts: 0, stageKeys: new Set(), status: 'CONTAINED', xaiDrivers: [], counterfactual: null, causal_dag: pj.causal_dag || '' });
       }
       const inc = incsMap.get(atk);
       ++inc.rawAlerts;

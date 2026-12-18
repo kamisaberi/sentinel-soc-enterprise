@@ -168,6 +168,7 @@ client/CMakeFiles/sentinel-agent-ctl.dir/cli/sentinel_agent_ctl.cpp.o: \
  /usr/include/c++/15/ext/atomicity.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/atomic_word.h \
  /usr/include/x86_64-linux-gnu/sys/single_threaded.h \
+ /home/kami/sentinel-soc-enterprise/client/include/agent/multimodal_vibration_sentry.hpp \
  /home/kami/ics-guard/include/ics_guard/ics_guard.hpp \
  /home/kami/ics-guard/include/ics_guard/core/types.hpp \
  /home/kami/ics-guard/include/ics_guard/core/tsc_clock.hpp \

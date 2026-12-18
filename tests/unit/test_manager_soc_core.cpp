@@ -1,4 +1,5 @@
 #include "manager/manager_server.hpp"
+#include "manager/pdf_dossier_generator.hpp"
 #include "fleet.grpc.pb.h"
 #include "copilot_trism.grpc.pb.h"
 
@@ -222,7 +223,6 @@ int main() {
                   << " | UPAR=0.00% | Playbook Grounded\n";
     }
 
-
     // 8. Hierarchical Federated Mesh: Regional Parent + Substation Alpha + Substation Beta (PQC ML-KEM-768)
     {
         const auto p_slab = std::filesystem::temp_directory_path() / "sentinel_fed_parent.slab";
@@ -282,9 +282,56 @@ int main() {
         std::filesystem::remove(a_slab);
         std::filesystem::remove(b_slab);
     }
+
+    // 9. Live HTTPS /api/v1/reports/regulatory.pdf (One-Click Regulatory PDF-1.4 Dossier Engine)
+    {
+        SSL_CTX* ctx = SSL_CTX_new(TLS_client_method());
+        REQUIRE(ctx != nullptr);
+        int fd = ::socket(AF_INET, SOCK_STREAM, 0);
+        REQUIRE(fd >= 0);
+        sockaddr_in addr{};
+        addr.sin_family = AF_INET;
+        addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+        addr.sin_port = htons(18443);
+        REQUIRE(::connect(fd, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) == 0);
+        SSL* ssl = SSL_new(ctx);
+        SSL_set_fd(ssl, fd);
+        REQUIRE(SSL_connect(ssl) == 1);
+        const std::string req = "GET /api/v1/reports/regulatory.pdf HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n";
+        REQUIRE(SSL_write(ssl, req.data(), static_cast<int>(req.size())) > 0);
+        std::string raw_resp;
+        char buf[8192];
+        int n = 0;
+        while ((n = SSL_read(ssl, buf, sizeof(buf))) > 0) {
+            raw_resp.append(buf, static_cast<std::size_t>(n));
+        }
+        SSL_shutdown(ssl);
+        SSL_free(ssl);
+        ::close(fd);
+        SSL_CTX_free(ctx);
+
+        const auto hdr_end = raw_resp.find("\r\n\r\n");
+        REQUIRE(hdr_end != std::string::npos);
+        const std::string headers = raw_resp.substr(0, hdr_end);
+        const std::string pdf_body = raw_resp.substr(hdr_end + 4);
+
+        REQUIRE(headers.find("Content-Type: application/pdf") != std::string::npos);
+        REQUIRE(pdf_body.rfind("%PDF-1.4", 0) == 0);
+        REQUIRE(pdf_body.find("%%EOF") != std::string::npos);
+        REQUIRE(pdf_body.find("xref") != std::string::npos);
+        REQUIRE(pdf_body.find("IEC 62443") != std::string::npos || pdf_body.find("IEC-62443") != std::string::npos);
+        REQUIRE(pdf_body.find("EU NIS2") != std::string::npos || pdf_body.find("EU-NIS2-CRA") != std::string::npos);
+        REQUIRE(pdf_body.find("ISO/TS 15066") != std::string::npos || pdf_body.find("ISO-15066") != std::string::npos);
+        REQUIRE(pdf_body.find("ECSS") != std::string::npos || pdf_body.find("ECSS-CCSDS") != std::string::npos);
+        REQUIRE(pdf_body.find("EU AI Act") != std::string::npos || pdf_body.find("EU-AI-ACT") != std::string::npos);
+        REQUIRE(pdf_body.find("HIPAA") != std::string::npos || pdf_body.find("HIPAA-GDPR") != std::string::npos);
+        REQUIRE(pdf_body.find("Ed25519-Signature") != std::string::npos);
+
+        std::cout << "[PASS] One-Click Regulatory PDF Dossier Engine | size=" << pdf_body.size()
+                  << " bytes | PDF-1.4 Validated with 6 Frameworks & Cryptographic Custody\n";
+    }
+
     mgr.stop();
-
-
     std::filesystem::remove(slab_path);
     return 0;
 }

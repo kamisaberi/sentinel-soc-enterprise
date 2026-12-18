@@ -133,11 +133,6 @@ GuardVerdict CpsGuardHub::inspect_shm_vision(std::span<const uint8_t> shm_payloa
             "vision-guard:shm-privacy", code == 0 ? "PASS" : "BLOCKED_SHM_PRIVACY"};
 }
 
-VibrationFnoVerdict CpsGuardHub::inspect_multimodal_vibration(
-    const ShmAcousticVibrationFrame& frame) const noexcept {
-    return MultimodalVibrationSentry::analyze_window(frame);
-}
-
 CbfVerdict CpsGuardHub::evaluate_plant_cbf(
     const PlantCbfState& state,
     const ics_guard::defense::CbfSafetyLimits& limits) const noexcept {

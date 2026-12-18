@@ -58,8 +58,10 @@ public:
     [[nodiscard]] GuardVerdict inspect_shm_vision(std::span<const uint8_t> shm_payload);
 
     // Feature 3.3: Multimodal Acoustic & Physical Vibration Sentry (1D Spectral FNO)
-    [[nodiscard]] VibrationFnoVerdict inspect_multimodal_vibration(
-        const ShmAcousticVibrationFrame& frame) const noexcept;
+    [[nodiscard]] inline VibrationFnoVerdict inspect_multimodal_vibration(
+        const ShmAcousticVibrationFrame& frame) const noexcept {
+        return MultimodalVibrationSentry::analyze_window(frame);
+    }
 
     // Static Nagumo CBF gate aligned with ics_guard::defense::CbfSafetyLimits
     [[nodiscard]] CbfVerdict evaluate_plant_cbf(

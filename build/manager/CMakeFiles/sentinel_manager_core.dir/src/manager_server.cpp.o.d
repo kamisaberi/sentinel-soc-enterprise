@@ -620,6 +620,7 @@ manager/CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.o: \
  /usr/include/c++/15/bits/atomic_timed_wait.h \
  /usr/include/c++/15/bits/this_thread_sleep.h /usr/include/semaphore.h \
  /usr/include/x86_64-linux-gnu/bits/semaphore.h \
+ /home/kami/sentinel-soc-enterprise/manager/include/manager/pdf_dossier_generator.hpp \
  /home/kami/sentinel-soc-enterprise/build/generated_proto/automation.grpc.pb.h \
  /home/kami/sentinel-soc-enterprise/build/generated_proto/automation.pb.h \
  /usr/include/grpcpp/generic/async_generic_service.h \
