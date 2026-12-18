@@ -37,6 +37,7 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+5"; onActivated: switchTab(4) }
     Shortcut { sequence: "Ctrl+6"; onActivated: switchTab(5) }
     Shortcut { sequence: "Ctrl+7"; onActivated: switchTab(6) }
+    Shortcut { sequence: "Ctrl+P"; onActivated: exportPdfDialog.open() }
     Shortcut { sequence: "Ctrl+R"; onActivated: studioBackend.replayMode ? studioBackend.exitReplayMode() : studioBackend.enterReplayMode() }
     Shortcut { sequence: "Space"; enabled: studioBackend.replayMode; onActivated: studioBackend.toggleReplayPlay() }
     Shortcut { sequence: "F5"; onActivated: studioBackend.pollManagerNow() }
@@ -47,7 +48,8 @@ ApplicationWindow {
             title: "File"
             Action { text: "Connect to Manager... (Ctrl+K)"; shortcut: "Ctrl+K"; onTriggered: connectDialog.open() }
             Action { text: "Refresh Telemetry (F5)"; onTriggered: studioBackend.pollManagerNow() }
-            Action { text: "Export Forensic Dossier... (Ctrl+E)"; shortcut: "Ctrl+E"; onTriggered: exportFileDialog.open() }
+            Action { text: "Export Signed Regulatory PDF... (Ctrl+P)"; shortcut: "Ctrl+P"; onTriggered: exportPdfDialog.open() }
+            Action { text: "Export Forensic JSON Dossier... (Ctrl+E)"; shortcut: "Ctrl+E"; onTriggered: exportFileDialog.open() }
             MenuSeparator {}
             Action { text: "Exit"; shortcut: "Ctrl+Q"; onTriggered: Qt.quit() }
         }
@@ -117,7 +119,8 @@ ApplicationWindow {
             }
             Button { text: "Connect"; highlighted: true; onClicked: studioBackend.managerAddr = quickMgrField.text }
             Button { text: studioBackend.activeRoleLabel; onClicked: loginDialog.open() }
-            Button { text: "Export"; onClicked: exportFileDialog.open() }
+            Button { text: "Export PDF"; highlighted: true; onClicked: exportPdfDialog.open() }
+            Button { text: "JSON"; onClicked: exportFileDialog.open() }
         }
     }
 
@@ -151,7 +154,7 @@ ApplicationWindow {
                         ColumnLayout {
                             anchors.fill: parent; anchors.margins: 10; spacing: 3
                             Text { text: "TIER-1 GRAPHICS ENGINE"; color: "#38bdf8"; font.pixelSize: 10; font.bold: true }
-                            Text { text: "Qt 6.10.2 SentinelStyle\nApache ECharts 5 (Air-Gapped)\n60 FPS .slab Time-Travel Ready"; color: "#64748b"; font.pixelSize: 10 }
+                            Text { text: "Qt 6.10.2 SentinelStyle\nApache ECharts 5 (Air-Gapped)\nFormal Regulatory PDF Engine"; color: "#64748b"; font.pixelSize: 10 }
                         }
                     }
                 }
@@ -356,7 +359,7 @@ ApplicationWindow {
         ColumnLayout {
             spacing: 10; width: 440
             Text { text: "Blackbox Sentinel / Aryorithm Research Ecosystem"; color: "#38bdf8"; font.bold: true; font.pixelSize: 14 }
-            Text { text: "Chief Systems Architect: Kamran Saberifard (Mehr Astan University)\nStack: Intel OpenVINO C++20 + CO-RE eBPF/XDP + BPF-LSM + 5 Deterministic CPS Guards + xinfer-forge NNCF INT8 + Qt 6.10.2 WebEngine + Apache ECharts 5 (60 FPS Time-Travel Replay)."; color: "#cbd5e1"; font.pixelSize: 12; wrapMode: Text.WordWrap; Layout.fillWidth: true }
+            Text { text: "Chief Systems Architect: Kamran Saberifard (Mehr Astan University)\nStack: Intel OpenVINO C++20 + CO-RE eBPF/XDP + BPF-LSM + Provenance + 5 Deterministic CPS Guards + xinfer-forge NNCF INT8 + Qt 6.10.2 WebEngine + Apache ECharts 5 (60 FPS Replay + One-Click Regulatory PDF Export)."; color: "#cbd5e1"; font.pixelSize: 12; wrapMode: Text.WordWrap; Layout.fillWidth: true }
             Button { text: "Close"; highlighted: true; Layout.alignment: Qt.AlignRight; onClicked: aboutDialog.close() }
         }
     }
@@ -388,8 +391,17 @@ ApplicationWindow {
     }
 
     FileDialog {
+        id: exportPdfDialog
+        title: "Export Formal Regulatory PDF Audit Dossier"
+        fileMode: FileDialog.SaveFile
+        nameFilters: ["PDF Audit Dossier (*.pdf)"]
+        currentFile: "file:///tmp/sentinel_sovereign_audit_dossier.pdf"
+        onAccepted: root.exportFeedback = studioBackend.exportRegulatoryPdf(selectedFile)
+    }
+
+    FileDialog {
         id: exportFileDialog
-        title: "Export Sovereign Compliance & Forensic Dossier"
+        title: "Export Sovereign Compliance & Forensic Dossier (JSON)"
         fileMode: FileDialog.SaveFile
         nameFilters: ["JSON Dossier (*.json)"]
         currentFile: "file:///tmp/sentinel_sovereign_dossier.json"

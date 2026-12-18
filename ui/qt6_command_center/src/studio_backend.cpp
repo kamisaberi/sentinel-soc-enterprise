@@ -412,7 +412,6 @@ void StudioBackend::parseTimelinePayload(const QByteArray& raw) {
 
         const auto& recs = j["records"];
         const std::size_t n = recs.size();
-        // Expand ultra-fast automated blitzes (<4s) to a smooth 60 FPS inspection window
         replay_visual_duration_ms_ = std::max(replay_actual_duration_ms_, std::clamp(static_cast<double>(n) * 550.0, 6000.0, 24000.0));
 
         nlohmann::json markers = nlohmann::json::array();
@@ -834,6 +833,46 @@ QString StudioBackend::exportForensicDossier(const QString& fileUrl) {
     out.write(snapshot_json_.toUtf8());
     out.close();
     return "Exported Sovereign SOC Dossier -> " + path;
+}
+
+QString StudioBackend::exportRegulatoryPdf(const QString& fileUrl) {
+    QString path = QUrl(fileUrl).toLocalFile();
+    if (path.isEmpty()) path = fileUrl;
+    if (path.isEmpty()) return "Invalid export path";
+
+    QNetworkRequest req(QUrl(managerHttpsBase() + "/api/v1/reports/regulatory.pdf"));
+    QSslConfiguration ssl = QSslConfiguration::defaultConfiguration();
+    ssl.setPeerVerifyMode(QSslSocket::VerifyNone);
+    req.setSslConfiguration(ssl);
+    if (!auth_token_.isEmpty()) {
+        req.setRawHeader("Authorization", ("Bearer " + auth_token_).toUtf8());
+    }
+
+    QEventLoop loop;
+    auto* reply = nam_.get(req);
+    QObject::connect(reply, &QNetworkReply::finished, &loop, &QEventLoop::quit);
+    loop.exec();
+
+    if (reply->error() != QNetworkReply::NoError) {
+        const QString err = "Download failed: " + reply->errorString();
+        reply->deleteLater();
+        return err;
+    }
+
+    const QByteArray pdf_bytes = reply->readAll();
+    reply->deleteLater();
+
+    if (pdf_bytes.isEmpty() || !pdf_bytes.startsWith("%PDF")) {
+        return "Invalid PDF payload returned by Manager";
+    }
+
+    QFile out(path);
+    if (!out.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+        return "Failed writing: " + path;
+    }
+    out.write(pdf_bytes);
+    out.close();
+    return "Exported Signed Regulatory PDF (" + QString::number(pdf_bytes.size()) + " bytes) -> " + path;
 }
 
 QString StudioBackend::loginOperator(const QString& user, const QString& pass) {
