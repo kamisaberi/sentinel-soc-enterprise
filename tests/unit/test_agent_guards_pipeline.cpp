@@ -3,6 +3,7 @@
 #include "agent/honeynet_decoy_mgr.hpp"
 #include "agent/openvino_ai_pipeline.hpp"
 #include "agent/sync_soar_executor.hpp"
+#include "agent/syscall_provenance_mgr.hpp"
 #include "agent/wx_edr_monitor.hpp"
 #include "soc_common/criteria_ast.hpp"
 #include "soc_common/slab_envelope.hpp"
@@ -30,7 +31,7 @@
 } while (0)
 
 int main() {
-    // 1. Verify compiled eBPF/XDP and BPF-LSM ELF bytecodes exist on disk
+    // 1. Verify compiled eBPF/XDP, BPF-LSM, and Provenance ELF bytecodes exist on disk
     const std::filesystem::path bpf_obj = "/home/kami/sentinel-soc-enterprise/build/client/sentinel_xdp_guard.bpf.o";
     REQUIRE(std::filesystem::exists(bpf_obj) && std::filesystem::file_size(bpf_obj) > 512);
     std::cout << "[PASS] eBPF CO-RE ELF verified: " << bpf_obj << " (" << std::filesystem::file_size(bpf_obj) << " bytes)\n";
@@ -38,6 +39,10 @@ int main() {
     const std::filesystem::path lsm_obj = "/home/kami/sentinel-soc-enterprise/build/client/sentinel_lsm_wx.bpf.o";
     REQUIRE(std::filesystem::exists(lsm_obj) && std::filesystem::file_size(lsm_obj) > 512);
     std::cout << "[PASS] BPF-LSM CO-RE ELF verified: " << lsm_obj << " (" << std::filesystem::file_size(lsm_obj) << " bytes)\n";
+
+    const std::filesystem::path prov_obj = "/home/kami/sentinel-soc-enterprise/build/client/sentinel_syscall_prov.bpf.o";
+    REQUIRE(std::filesystem::exists(prov_obj) && std::filesystem::file_size(prov_obj) > 512);
+    std::cout << "[PASS] eBPF Syscall Provenance ELF verified: " << prov_obj << " (" << std::filesystem::file_size(prov_obj) << " bytes)\n";
 
     // 2. Verify all 5 native C++20 guard libraries invoke cleanly via CpsGuardHub
     sentinel_agent::CpsGuardHub hub;
@@ -232,6 +237,36 @@ int main() {
         std::cout << std::fixed << std::setprecision(2)
                   << "[PASS] Physics-Compliant RK4 Honeypot | turns=" << captured.turns_entrapped
                   << " | virtual_T=" << pre_temp << "C -> " << post_temp << "C (100% physical plant isolated)\n";
+    }
+
+    // 9. Verify Feature 2.2: eBPF Syscall Provenance & Automated Causal Kill-Chain Backtracking
+    {
+        sentinel_agent::SyscallProvenanceMgr prov;
+
+        // Populate deterministic multi-stage lineage: curl download -> chmod -> payload execution -> socket connect
+        prov.record_event_userspace(sentinel_agent::SyscallProvRecord{
+            1000, 20101, 10001, 1000, 1, "curl", "/usr/bin/curl", 0
+        });
+        prov.record_event_userspace(sentinel_agent::SyscallProvRecord{
+            1200, 20101, 10001, 1000, 3, "curl", "/tmp/dropper.sh", 0x42
+        });
+        prov.record_event_userspace(sentinel_agent::SyscallProvRecord{
+            2500, 20150, 20101, 1000, 1, "sh", "/bin/sh", 0
+        });
+        prov.record_event_userspace(sentinel_agent::SyscallProvRecord{
+            3100, 20200, 20150, 1000, 1, "wx_payload", "/tmp/wx_payload", 0
+        });
+        prov.record_event_userspace(sentinel_agent::SyscallProvRecord{
+            3800, 20200, 20150, 1000, 2, "wx_payload", "10.50.0.40", 5020
+        });
+
+        const auto dag = prov.backtrack_causal_dag(20200, "T1055:W^X_VIOLATION", "10.50.0.40");
+        REQUIRE(dag.nodes.size() >= 3);
+        REQUIRE(dag.ancestry_path_str.find("curl") != std::string::npos);
+        REQUIRE(dag.ancestry_path_str.find("wx_payload") != std::string::npos);
+        REQUIRE(dag.root_cause_summary.find("curl") != std::string::npos);
+        std::cout << "[PASS] Automated Causal Kill-Chain Backtracking | nodes=" << dag.nodes.size()
+                  << " | " << dag.root_cause_summary << "\n";
     }
 
     return 0;
