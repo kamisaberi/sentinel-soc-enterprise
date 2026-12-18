@@ -839,27 +839,19 @@ client/sentinel-agentd: guard_libs/libccsds_guard.so \
   /usr/lib/x86_64-linux-gnu/libprotobuf.so \
   /usr/lib/x86_64-linux-gnu/libre2.so \
   /usr/lib/x86_64-linux-gnu/librt.a \
-  /usr/lib/x86_64-linux-gnu/libsqlite3.so.0 \
   /usr/lib/x86_64-linux-gnu/libssl.so \
   /usr/lib/x86_64-linux-gnu/libtbb.so.12 \
   /usr/lib/x86_64-linux-gnu/libupb.so \
-  /usr/lib/x86_64-linux-gnu/libxdp.so.1 \
   /usr/lib/x86_64-linux-gnu/libyaml-cpp.so \
   /usr/lib/x86_64-linux-gnu/libz.so \
   /usr/lib/x86_64-linux-gnu/libzstd.so.1 \
-  /usr/local/lib/libblackbox.so.1 \
-  /usr/local/lib/libxinfer.so.1 \
   client/CMakeFiles/sentinel-agentd.dir/src/main.cpp.o \
   client/libsentinel_agent_core.a
 
 
-/usr/local/lib/libblackbox.so.1:
-
 /usr/lib/x86_64-linux-gnu/libz.so:
 
 /usr/lib/x86_64-linux-gnu/libyaml-cpp.so:
-
-/usr/lib/x86_64-linux-gnu/libxdp.so.1:
 
 /usr/lib/x86_64-linux-gnu/libupb.so:
 
@@ -1104,8 +1096,6 @@ guard_libs/libccsds_guard.so:
 shared/libsentinel_soc_common.a:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/avx10_2-512mediaintrin.h:
-
-/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/avx10_2-512convertintrin.h:
 
@@ -1608,8 +1598,6 @@ generated_proto/common.pb.h:
 /usr/include/c++/15/bits/stl_stack.h:
 
 /home/kami/ics-guard/include/ics_guard/defense/cbf_safety_gate.hpp:
-
-/usr/local/lib/libxinfer.so.1:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/amxfp16intrin.h:
 

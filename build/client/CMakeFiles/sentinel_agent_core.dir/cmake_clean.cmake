@@ -9,6 +9,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/sentinel_agent_core.dir/src/ebpf_xdp_controller.cpp.o.d"
   "CMakeFiles/sentinel_agent_core.dir/src/honeynet_decoy_mgr.cpp.o"
   "CMakeFiles/sentinel_agent_core.dir/src/honeynet_decoy_mgr.cpp.o.d"
+  "CMakeFiles/sentinel_agent_core.dir/src/multimodal_vibration_sentry.cpp.o"
+  "CMakeFiles/sentinel_agent_core.dir/src/multimodal_vibration_sentry.cpp.o.d"
   "CMakeFiles/sentinel_agent_core.dir/src/openvino_ai_pipeline.cpp.o"
   "CMakeFiles/sentinel_agent_core.dir/src/openvino_ai_pipeline.cpp.o.d"
   "CMakeFiles/sentinel_agent_core.dir/src/sync_soar_executor.cpp.o"

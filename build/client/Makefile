@@ -446,6 +446,30 @@ src/main.cpp.s:
 	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel-agentd.dir/build.make client/CMakeFiles/sentinel-agentd.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/multimodal_vibration_sentry.o: src/multimodal_vibration_sentry.cpp.o
+.PHONY : src/multimodal_vibration_sentry.o
+
+# target to build an object file
+src/multimodal_vibration_sentry.cpp.o:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_agent_core.dir/build.make client/CMakeFiles/sentinel_agent_core.dir/src/multimodal_vibration_sentry.cpp.o
+.PHONY : src/multimodal_vibration_sentry.cpp.o
+
+src/multimodal_vibration_sentry.i: src/multimodal_vibration_sentry.cpp.i
+.PHONY : src/multimodal_vibration_sentry.i
+
+# target to preprocess a source file
+src/multimodal_vibration_sentry.cpp.i:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_agent_core.dir/build.make client/CMakeFiles/sentinel_agent_core.dir/src/multimodal_vibration_sentry.cpp.i
+.PHONY : src/multimodal_vibration_sentry.cpp.i
+
+src/multimodal_vibration_sentry.s: src/multimodal_vibration_sentry.cpp.s
+.PHONY : src/multimodal_vibration_sentry.s
+
+# target to generate assembly for a file
+src/multimodal_vibration_sentry.cpp.s:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_agent_core.dir/build.make client/CMakeFiles/sentinel_agent_core.dir/src/multimodal_vibration_sentry.cpp.s
+.PHONY : src/multimodal_vibration_sentry.cpp.s
+
 src/openvino_ai_pipeline.o: src/openvino_ai_pipeline.cpp.o
 .PHONY : src/openvino_ai_pipeline.o
 
@@ -586,6 +610,9 @@ help:
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/multimodal_vibration_sentry.o"
+	@echo "... src/multimodal_vibration_sentry.i"
+	@echo "... src/multimodal_vibration_sentry.s"
 	@echo "... src/openvino_ai_pipeline.o"
 	@echo "... src/openvino_ai_pipeline.i"
 	@echo "... src/openvino_ai_pipeline.s"
