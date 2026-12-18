@@ -9,6 +9,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/sentinel_soc_common.dir/src/openvino_session.cpp.o.d"
   "CMakeFiles/sentinel_soc_common.dir/src/slab_envelope.cpp.o"
   "CMakeFiles/sentinel_soc_common.dir/src/slab_envelope.cpp.o.d"
+  "CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.o"
+  "CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.o.d"
   "libsentinel_soc_common.a"
   "libsentinel_soc_common.pdb"
 )

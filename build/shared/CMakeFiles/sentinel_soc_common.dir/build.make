@@ -142,13 +142,28 @@ shared/CMakeFiles/sentinel_soc_common.dir/src/mitre_catalog.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sentinel_soc_common.dir/src/mitre_catalog.cpp.s"
 	cd /home/kami/sentinel-soc-enterprise/build/shared && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/kami/sentinel-soc-enterprise/shared/src/mitre_catalog.cpp -o CMakeFiles/sentinel_soc_common.dir/src/mitre_catalog.cpp.s
 
+shared/CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.o: shared/CMakeFiles/sentinel_soc_common.dir/flags.make
+shared/CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.o: /home/kami/sentinel-soc-enterprise/shared/src/tpm_ima_attestation.cpp
+shared/CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.o: shared/CMakeFiles/sentinel_soc_common.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object shared/CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.o"
+	cd /home/kami/sentinel-soc-enterprise/build/shared && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT shared/CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.o -MF CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.o.d -o CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.o -c /home/kami/sentinel-soc-enterprise/shared/src/tpm_ima_attestation.cpp
+
+shared/CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.i"
+	cd /home/kami/sentinel-soc-enterprise/build/shared && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/kami/sentinel-soc-enterprise/shared/src/tpm_ima_attestation.cpp > CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.i
+
+shared/CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.s"
+	cd /home/kami/sentinel-soc-enterprise/build/shared && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/kami/sentinel-soc-enterprise/shared/src/tpm_ima_attestation.cpp -o CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.s
+
 # Object files for target sentinel_soc_common
 sentinel_soc_common_OBJECTS = \
 "CMakeFiles/sentinel_soc_common.dir/src/crypto_mtls.cpp.o" \
 "CMakeFiles/sentinel_soc_common.dir/src/slab_envelope.cpp.o" \
 "CMakeFiles/sentinel_soc_common.dir/src/openvino_session.cpp.o" \
 "CMakeFiles/sentinel_soc_common.dir/src/criteria_ast.cpp.o" \
-"CMakeFiles/sentinel_soc_common.dir/src/mitre_catalog.cpp.o"
+"CMakeFiles/sentinel_soc_common.dir/src/mitre_catalog.cpp.o" \
+"CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.o"
 
 # External object files for target sentinel_soc_common
 sentinel_soc_common_EXTERNAL_OBJECTS =
@@ -158,9 +173,10 @@ shared/libsentinel_soc_common.a: shared/CMakeFiles/sentinel_soc_common.dir/src/s
 shared/libsentinel_soc_common.a: shared/CMakeFiles/sentinel_soc_common.dir/src/openvino_session.cpp.o
 shared/libsentinel_soc_common.a: shared/CMakeFiles/sentinel_soc_common.dir/src/criteria_ast.cpp.o
 shared/libsentinel_soc_common.a: shared/CMakeFiles/sentinel_soc_common.dir/src/mitre_catalog.cpp.o
+shared/libsentinel_soc_common.a: shared/CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.o
 shared/libsentinel_soc_common.a: shared/CMakeFiles/sentinel_soc_common.dir/build.make
 shared/libsentinel_soc_common.a: shared/CMakeFiles/sentinel_soc_common.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX static library libsentinel_soc_common.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Linking CXX static library libsentinel_soc_common.a"
 	cd /home/kami/sentinel-soc-enterprise/build/shared && $(CMAKE_COMMAND) -P CMakeFiles/sentinel_soc_common.dir/cmake_clean_target.cmake
 	cd /home/kami/sentinel-soc-enterprise/build/shared && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/sentinel_soc_common.dir/link.txt --verbose=$(VERBOSE)
 

@@ -613,8 +613,10 @@ client/CMakeFiles/sentinel_agent_core.dir/src/agent_daemon.cpp.o: \
  /usr/include/google/protobuf/map_type_handler.h \
  /usr/include/google/protobuf/extension_set.h /usr/include/c++/15/cassert \
  /home/kami/sentinel-soc-enterprise/build/generated_proto/common.pb.h \
- /usr/include/c++/15/queue /usr/include/c++/15/bits/stl_queue.h \
  /home/kami/sentinel-soc-enterprise/shared/include/soc_common/crypto_mtls.hpp \
+ /usr/include/c++/15/queue /usr/include/c++/15/bits/stl_queue.h \
+ /home/kami/sentinel-soc-enterprise/shared/include/soc_common/tpm_ima_attestation.hpp \
+ /home/kami/sentinel-soc-enterprise/build/generated_proto/fleet.pb.h \
  /home/kami/sentinel-soc-enterprise/build/generated_proto/fleet.grpc.pb.h \
  /home/kami/sentinel-soc-enterprise/build/generated_proto/fleet.pb.h \
  /usr/include/grpcpp/generic/async_generic_service.h \

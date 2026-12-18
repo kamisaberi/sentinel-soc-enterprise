@@ -47,6 +47,7 @@ client/CMakeFiles/sentinel-agent-ctl.dir/cli/sentinel_agent_ctl.cpp.o: /home/kam
   /home/kami/net-guard/include/net_guard/protocols/oran_e2.hpp \
   /home/kami/net-guard/include/net_guard/protocols/pqc_tls.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/cps_guard_hub.hpp \
+  /home/kami/sentinel-soc-enterprise/client/include/agent/ebpf_xdp_controller.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/openvino_ai_pipeline.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/openvino_session.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/slab_envelope.hpp \
@@ -721,6 +722,7 @@ client/sentinel-agent-ctl: guard_libs/libccsds_guard.so \
   /usr/lib/x86_64-linux-gnu/libc_nonshared.a \
   /usr/lib/x86_64-linux-gnu/libcares.so \
   /usr/lib/x86_64-linux-gnu/libcrypto.so \
+  /usr/lib/x86_64-linux-gnu/libelf.so.1 \
   /usr/lib/x86_64-linux-gnu/libgpr.so \
   /usr/lib/x86_64-linux-gnu/libgrpc++.so \
   /usr/lib/x86_64-linux-gnu/libgrpc.so \
@@ -756,6 +758,8 @@ client/CMakeFiles/sentinel-agent-ctl.dir/cli/sentinel_agent_ctl.cpp.o:
 /usr/lib/x86_64-linux-gnu/libgrpc.so:
 
 /usr/lib/x86_64-linux-gnu/libgrpc++.so:
+
+/usr/lib/x86_64-linux-gnu/libelf.so.1:
 
 /usr/lib/x86_64-linux-gnu/libcares.so:
 
@@ -1045,6 +1049,12 @@ guard_libs/libccsds_guard.so:
 
 /usr/include/x86_64-linux-gnu/c++/15/bits/cpu_defines.h:
 
+/usr/lib/x86_64-linux-gnu/libabsl_borrowed_fixup_buffer.so:
+
+/usr/lib/gcc/x86_64-linux-gnu/15/include/avx512bf16vlintrin.h:
+
+/usr/include/c++/15/bits/unique_lock.h:
+
 /usr/include/x86_64-linux-gnu/bits/environments.h:
 
 /usr/include/c++/15/bits/string_view.tcc:
@@ -1201,6 +1211,22 @@ guard_libs/libccsds_guard.so:
 
 /home/kami/vision-guard/include/vision_guard/protocols/dms_gaze.hpp:
 
+/home/kami/sentinel-soc-enterprise/client/include/agent/ebpf_xdp_controller.hpp:
+
+/usr/include/c++/15/algorithm:
+
+/usr/lib/x86_64-linux-gnu/libm.so.6:
+
+/usr/lib/gcc/x86_64-linux-gnu/15/include/rdseedintrin.h:
+
+/usr/include/c++/15/bits/hash_bytes.h:
+
+/usr/include/x86_64-linux-gnu/bits/math-vector.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vbmivlintrin.h:
+
+/usr/include/x86_64-linux-gnu/c++/15/bits/time_members.h:
+
 /usr/lib/x86_64-linux-gnu/libcrypto.so:
 
 /home/kami/net-guard/include/net_guard/protocols/pqc_tls.hpp:
@@ -1224,6 +1250,10 @@ guard_libs/libccsds_guard.so:
 /home/kami/motion-guard/include/motion_guard/protocols/surgical_tsn.hpp:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512bf16intrin.h:
+
+/usr/include/c++/15/bits/ranges_base.h:
+
+/usr/include/x86_64-linux-gnu/sys/single_threaded.h:
 
 /home/kami/motion-guard/include/motion_guard/defense/motion_cbf_gate.hpp:
 
@@ -1250,16 +1280,6 @@ guard_libs/libccsds_guard.so:
 /usr/include/c++/15/tr1/poly_laguerre.tcc:
 
 /home/kami/vision-guard/include/vision_guard/defense/privacy_airgap.hpp:
-
-/usr/include/alloca.h:
-
-/usr/include/c++/15/iosfwd:
-
-/usr/include/c++/15/bits/chrono_io.h:
-
-/usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_slow.so:
-
-/usr/include/c++/15/stack:
 
 /usr/include/c++/15/bits/sstream.tcc:
 
@@ -1319,10 +1339,6 @@ guard_libs/libccsds_guard.so:
 
 /usr/include/c++/15/bits/concept_check.h:
 
-/usr/include/c++/15/format:
-
-/usr/include/c++/15/streambuf:
-
 /usr/include/c++/15/bits/cpp_type_traits.h:
 
 /usr/include/openvino/core/descriptor/tensor.hpp:
@@ -1348,6 +1364,10 @@ guard_libs/libccsds_guard.so:
 /usr/include/openvino/core/extension.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/syscall.h:
+
+/usr/include/c++/15/bits/nested_exception.h:
+
+/usr/include/c++/15/bits/memoryfwd.h:
 
 /usr/include/asm-generic/int-ll64.h:
 
@@ -1437,6 +1457,10 @@ guard_libs/libccsds_guard.so:
 
 /usr/include/c++/15/bits/ios_base.h:
 
+/usr/include/openvino/core/descriptor/input.hpp:
+
+/usr/include/c++/15/bits/unordered_map.h:
+
 /usr/include/x86_64-linux-gnu/asm/unistd_64.h:
 
 /home/kami/vision-guard/include/vision_guard/protocols/rtsp_onvif.hpp:
@@ -1465,6 +1489,16 @@ guard_libs/libccsds_guard.so:
 
 /home/kami/net-guard/include/net_guard/protocols/gtpu_pfcp.hpp:
 
+/usr/include/alloca.h:
+
+/usr/include/c++/15/iosfwd:
+
+/usr/include/c++/15/bits/chrono_io.h:
+
+/usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_slow.so:
+
+/usr/include/c++/15/stack:
+
 /usr/include/asm-generic/posix_types.h:
 
 /usr/include/c++/15/bits/allocator.h:
@@ -1476,24 +1510,6 @@ guard_libs/libccsds_guard.so:
 /usr/include/asm-generic/errno-base.h:
 
 /usr/include/c++/15/bits/range_access.h:
-
-/usr/include/c++/15/algorithm:
-
-/usr/lib/x86_64-linux-gnu/libm.so.6:
-
-/usr/lib/gcc/x86_64-linux-gnu/15/include/rdseedintrin.h:
-
-/usr/include/c++/15/bits/hash_bytes.h:
-
-/usr/include/c++/15/bits/unordered_map.h:
-
-/usr/include/openvino/core/descriptor/input.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/math-vector.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/15/include/avx512vbmivlintrin.h:
-
-/usr/include/x86_64-linux-gnu/c++/15/bits/time_members.h:
 
 /lib64/ld-linux-x86-64.so.2:
 
@@ -1512,10 +1528,6 @@ guard_libs/libccsds_guard.so:
 /usr/include/x86_64-linux-gnu/bits/waitstatus.h:
 
 /usr/include/x86_64-linux-gnu/bits/uio_lim.h:
-
-/usr/include/c++/15/bits/ranges_base.h:
-
-/usr/include/x86_64-linux-gnu/sys/single_threaded.h:
 
 /usr/include/c++/15/ext/type_traits.h:
 
@@ -1581,13 +1593,9 @@ guard_libs/libccsds_guard.so:
 
 /usr/include/c++/15/bits/locale_facets_nonio.tcc:
 
-/usr/include/c++/15/bits/memoryfwd.h:
-
-/usr/include/c++/15/bits/nested_exception.h:
+/usr/include/c++/15/iomanip:
 
 /home/kami/ccsds-guard/include/ccsds_guard/ccsds_guard.hpp:
-
-/usr/include/c++/15/iomanip:
 
 /usr/include/c++/15/bits/shared_ptr.h:
 
@@ -1638,6 +1646,10 @@ guard_libs/libccsds_guard.so:
 /usr/include/c++/15/bits/move.h:
 
 /usr/include/x86_64-linux-gnu/c++/15/bits/ctype_inline.h:
+
+/usr/include/c++/15/format:
+
+/usr/include/c++/15/streambuf:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/serializeintrin.h:
 
@@ -2003,9 +2015,9 @@ guard_libs/libnet_guard.so:
 
 /usr/include/x86_64-linux-gnu/bits/endianness.h:
 
-/home/kami/sentinel-soc-enterprise/shared/include/soc_common/openvino_session.hpp:
-
 /usr/include/linux/sched/types.h:
+
+/home/kami/sentinel-soc-enterprise/shared/include/soc_common/openvino_session.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/floatn-common.h:
 
@@ -2202,9 +2214,3 @@ shared/libsentinel_soc_common.a:
 /usr/lib/gcc/x86_64-linux-gnu/15/include/avx10_2copyintrin.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/avx10_2minmaxintrin.h:
-
-/usr/lib/x86_64-linux-gnu/libabsl_borrowed_fixup_buffer.so:
-
-/usr/include/c++/15/bits/unique_lock.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/15/include/avx512bf16vlintrin.h:

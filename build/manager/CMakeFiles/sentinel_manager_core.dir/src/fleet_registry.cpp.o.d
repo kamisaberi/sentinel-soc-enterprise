@@ -312,9 +312,10 @@ manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_registry.cpp.o: \
  /usr/include/c++/15/bits/quoted_string.h /usr/include/c++/15/sstream \
  /usr/include/c++/15/bits/sstream.tcc /usr/include/c++/15/codecvt \
  /usr/include/c++/15/bits/fs_dir.h /usr/include/c++/15/bits/fs_ops.h \
- /usr/include/c++/15/chrono /usr/include/c++/15/bits/chrono_io.h \
- /usr/include/c++/15/format /usr/include/c++/15/charconv \
- /usr/include/c++/15/optional /usr/include/c++/15/span \
+ /home/kami/sentinel-soc-enterprise/shared/include/soc_common/tpm_ima_attestation.hpp \
+ /usr/include/c++/15/optional /usr/include/c++/15/chrono \
+ /usr/include/c++/15/bits/chrono_io.h /usr/include/c++/15/format \
+ /usr/include/c++/15/charconv /usr/include/c++/15/span \
  /usr/include/c++/15/bits/monostate.h \
  /usr/include/c++/15/bits/formatfwd.h /usr/include/c++/15/bits/unicode.h \
  /usr/include/c++/15/bits/unicode-data.h

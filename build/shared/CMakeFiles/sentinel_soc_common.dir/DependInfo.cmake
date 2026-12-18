@@ -13,6 +13,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/kami/sentinel-soc-enterprise/shared/src/mitre_catalog.cpp" "shared/CMakeFiles/sentinel_soc_common.dir/src/mitre_catalog.cpp.o" "gcc" "shared/CMakeFiles/sentinel_soc_common.dir/src/mitre_catalog.cpp.o.d"
   "/home/kami/sentinel-soc-enterprise/shared/src/openvino_session.cpp" "shared/CMakeFiles/sentinel_soc_common.dir/src/openvino_session.cpp.o" "gcc" "shared/CMakeFiles/sentinel_soc_common.dir/src/openvino_session.cpp.o.d"
   "/home/kami/sentinel-soc-enterprise/shared/src/slab_envelope.cpp" "shared/CMakeFiles/sentinel_soc_common.dir/src/slab_envelope.cpp.o" "gcc" "shared/CMakeFiles/sentinel_soc_common.dir/src/slab_envelope.cpp.o.d"
+  "/home/kami/sentinel-soc-enterprise/shared/src/tpm_ima_attestation.cpp" "shared/CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.o" "gcc" "shared/CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

@@ -403,6 +403,7 @@ manager/CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.o: \
  /home/kami/sentinel-soc-enterprise/manager/include/manager/fleet_pki_authority.hpp \
  /home/kami/sentinel-soc-enterprise/manager/include/manager/fleet_registry.hpp \
  /home/kami/sentinel-soc-enterprise/build/generated_proto/fleet.pb.h \
+ /home/kami/sentinel-soc-enterprise/shared/include/soc_common/tpm_ima_attestation.hpp \
  /home/kami/sentinel-soc-enterprise/manager/include/manager/killchain_correlator.hpp \
  /home/kami/sentinel-soc-enterprise/manager/include/manager/rbac_auth_service.hpp \
  /home/kami/sentinel-soc-enterprise/manager/include/manager/trism_copilot_service.hpp \

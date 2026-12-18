@@ -613,6 +613,7 @@ client/CMakeFiles/sentinel-agentd.dir/src/main.cpp.o: \
  /usr/include/google/protobuf/map_type_handler.h \
  /usr/include/google/protobuf/extension_set.h /usr/include/c++/15/cassert \
  /home/kami/sentinel-soc-enterprise/build/generated_proto/common.pb.h \
+ /home/kami/sentinel-soc-enterprise/shared/include/soc_common/crypto_mtls.hpp \
  /usr/include/c++/15/queue /usr/include/c++/15/bits/stl_queue.h \
  /usr/include/c++/15/csignal /usr/include/signal.h \
  /usr/include/x86_64-linux-gnu/bits/signum-generic.h \

@@ -280,6 +280,30 @@ src/slab_envelope.cpp.s:
 	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f shared/CMakeFiles/sentinel_soc_common.dir/build.make shared/CMakeFiles/sentinel_soc_common.dir/src/slab_envelope.cpp.s
 .PHONY : src/slab_envelope.cpp.s
 
+src/tpm_ima_attestation.o: src/tpm_ima_attestation.cpp.o
+.PHONY : src/tpm_ima_attestation.o
+
+# target to build an object file
+src/tpm_ima_attestation.cpp.o:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f shared/CMakeFiles/sentinel_soc_common.dir/build.make shared/CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.o
+.PHONY : src/tpm_ima_attestation.cpp.o
+
+src/tpm_ima_attestation.i: src/tpm_ima_attestation.cpp.i
+.PHONY : src/tpm_ima_attestation.i
+
+# target to preprocess a source file
+src/tpm_ima_attestation.cpp.i:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f shared/CMakeFiles/sentinel_soc_common.dir/build.make shared/CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.i
+.PHONY : src/tpm_ima_attestation.cpp.i
+
+src/tpm_ima_attestation.s: src/tpm_ima_attestation.cpp.s
+.PHONY : src/tpm_ima_attestation.s
+
+# target to generate assembly for a file
+src/tpm_ima_attestation.cpp.s:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f shared/CMakeFiles/sentinel_soc_common.dir/build.make shared/CMakeFiles/sentinel_soc_common.dir/src/tpm_ima_attestation.cpp.s
+.PHONY : src/tpm_ima_attestation.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -307,6 +331,9 @@ help:
 	@echo "... src/slab_envelope.o"
 	@echo "... src/slab_envelope.i"
 	@echo "... src/slab_envelope.s"
+	@echo "... src/tpm_ima_attestation.o"
+	@echo "... src/tpm_ima_attestation.i"
+	@echo "... src/tpm_ima_attestation.s"
 .PHONY : help
 
 
