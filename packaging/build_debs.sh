@@ -47,6 +47,7 @@ mkdir -p "$M/DEBIAN" "$M/opt/sentinel-soc/bin" "$M/opt/sentinel-soc/lib" \
 cp "$BUILD/manager/sentinel-managerd" "$M/opt/sentinel-soc/bin/"
 cp "$BUILD/manager/sentinel-manager-ctl" "$M/opt/sentinel-soc/bin/"
 bundle_openvino_libs "$M/opt/sentinel-soc/lib"
+cp -L "$BUILD/guard_libs/"*.so "$M/opt/sentinel-soc/lib/"
 cp -r "$ROOT/models/ir_registry" "$M/opt/sentinel-soc/models/"
 cp "$ROOT/models/manifest.json" "$M/opt/sentinel-soc/models/"
 cp -r "$ROOT/ui/web_console/." "$M/opt/sentinel-soc/web_console/"
