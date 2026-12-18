@@ -142,7 +142,12 @@ struct ManagerServer::GrpcServicesBundle {
                 resp->set_issued_client_cert_pem(issued.cert_pem);
                 resp->set_ca_cert_pem(issued.ca_cert_pem);
                 s_.vault().append("sentinel-manager", "NODE_ENROLLED_PKI",
-                                  nlohmann::json({{"node_id", nid}, {"cohort", resp->assigned_cohort()}}).dump());
+                                  nlohmann::json({{"node_id", nid},
+                                                  {"cohort", resp->assigned_cohort()},
+                                                  {"attestation", msg}}).dump());
+            } else {
+                s_.vault().append("sentinel-manager", "NODE_ATTESTATION_REJECTED",
+                                  nlohmann::json({{"node_id", nid}, {"reason", msg}}).dump());
             }
             return grpc::Status::OK;
         }
@@ -152,8 +157,9 @@ struct ManagerServer::GrpcServicesBundle {
             resp->set_acknowledged(true);
             resp->set_config_drift_detected(req->metrics().drift_kl_divergence() >= 0.35f);
             auto st = s_.ota().state_for_slot("anomaly_bvae");
+            const bool ota_ok = s_.fleet().is_node_ota_eligible(req->node_id());
             resp->set_model_update_available(
-                !st.candidate_version.empty() || st.active_fleet_version != req->active_model_version());
+                ota_ok && (!st.candidate_version.empty() || st.active_fleet_version != req->active_model_version()));
             return grpc::Status::OK;
         }
         grpc::Status DeregisterAppliance(grpc::ServerContext*, const sentinel::nexus::DeregistrationRequest* req,
@@ -330,6 +336,11 @@ struct ManagerServer::GrpcServicesBundle {
         explicit OtaImpl(ManagerServer& s) : s_(s) {}
         grpc::Status PollTargetModel(grpc::ServerContext*, const sentinel::nexus::ModelPollRequest* req,
                                      sentinel::nexus::ModelPollResponse* resp) override {
+            if (!s_.fleet().is_node_ota_eligible(req->node_id())) {
+                resp->set_update_required(false);
+                resp->set_target_version(req->active_model_version());
+                return grpc::Status::OK;
+            }
             const std::string cohort = (req->node_id().find("canary") != std::string::npos || req->node_id().find("vm2") != std::string::npos)
                 ? "canary" : "production";
             *resp = s_.ota().poll_for_node(cohort, *req);
@@ -338,6 +349,9 @@ struct ManagerServer::GrpcServicesBundle {
         grpc::Status DownloadOpenVinoBundle(grpc::ServerContext*,
                                             const sentinel::nexus::BundleDownloadRequest* req,
                                             grpc::ServerWriter<sentinel::nexus::BundleChunk>* writer) override {
+            if (!s_.fleet().is_node_ota_eligible(req->node_id())) {
+                return grpc::Status(grpc::StatusCode::PERMISSION_DENIED, "Node attestation revoked or unverified");
+            }
             const auto dir = std::filesystem::path(s_.config().adapted_models_dir) / req->target_version();
             if (!std::filesystem::exists(dir)) {
                 return grpc::Status(grpc::StatusCode::NOT_FOUND, "Requested model bundle directory not found");
@@ -479,6 +493,7 @@ ManagerConfig ManagerServer::load_config(const std::string& yaml_path) {
     if (y["licensed_seats"]) c.licensed_seats = y["licensed_seats"].as<uint32_t>();
     if (y["mtls_enabled"]) c.mtls_enabled = y["mtls_enabled"].as<bool>();
     if (y["require_auth"]) c.require_auth = y["require_auth"].as<bool>();
+    if (y["require_hardware_attestation"]) c.require_hardware_attestation = y["require_hardware_attestation"].as<bool>();
     if (y["certs_dir"]) c.certs_dir = y["certs_dir"].as<std::string>();
     if (y["server_san_ip"]) c.server_san_ip = y["server_san_ip"].as<std::string>();
     if (y["global_slab_path"]) c.global_slab_path = y["global_slab_path"].as<std::string>();
@@ -513,6 +528,7 @@ ManagerServer::ManagerServer(ManagerConfig cfg) : cfg_(std::move(cfg)) {
     pki_ = std::make_unique<FleetPkiAuthority>(cfg_.certs_dir, cfg_.server_san_ip);
     rbac_ = std::make_unique<RbacAuthService>();
     fleet_ = std::make_unique<FleetRegistry>(cfg_.licensed_seats);
+    fleet_->set_strict_attestation(cfg_.require_hardware_attestation);
     mesh_ = std::make_unique<FederatedMeshController>(
         cfg_.site_id, cfg_.federation_role, cfg_.federation_parent_addr,
         cfg_.federation_wg_iface, fleet_->signing_keypair());
@@ -743,6 +759,7 @@ void ManagerServer::start_async() {
                                    {"https_port", cfg_.https_port},
                                    {"site_id", cfg_.site_id},
                                    {"federation_role", cfg_.federation_role},
+                                   {"require_hardware_attestation", cfg_.require_hardware_attestation},
                                    {"mtls_enabled", cfg_.mtls_enabled},
                                    {"require_auth", cfg_.require_auth}}).dump());
 
@@ -863,9 +880,38 @@ std::string ManagerServer::handle_http_request(const std::string& method,
             {"trism_upar_pct", 0.0},
             {"mtls_enabled", cfg_.mtls_enabled},
             {"require_auth", cfg_.require_auth},
+            {"require_hardware_attestation", cfg_.require_hardware_attestation},
             {"site_id", fstat.site_id},
             {"federation_role", fstat.role},
             {"pqc_kem_ready", fstat.pqc_kem_ready}
+        }).dump();
+    }
+    if (path == "/api/v1/attestation/status") {
+        auto nodes = fleet_->snapshot(now_ns_sys());
+        nlohmann::json arr = nlohmann::json::array();
+        int attested_count = 0;
+        int revoked_count = 0;
+        for (const auto& n : nodes) {
+            if (n.attested) ++attested_count;
+            if (n.attestation_revoked) ++revoked_count;
+            arr.push_back({
+                {"node_id", n.node_id},
+                {"attested", n.attested},
+                {"revoked", n.attestation_revoked},
+                {"attestation_mode", n.attestation_mode},
+                {"kernel_version", n.identity.kernel_version()},
+                {"pcr0_sha256", n.pcr0_sha256},
+                {"pcr2_sha256", n.pcr2_sha256},
+                {"pcr10_sha256", n.pcr10_sha256},
+                {"ima_entries", n.ima_entries},
+                {"ima_violations", n.ima_violations}
+            });
+        }
+        return nlohmann::json({
+            {"strict_mode", cfg_.require_hardware_attestation},
+            {"attested_nodes", attested_count},
+            {"revoked_nodes", revoked_count},
+            {"nodes", arr}
         }).dump();
     }
     if (path == "/api/v1/federation/status") {
@@ -956,6 +1002,10 @@ std::string ManagerServer::handle_http_request(const std::string& method,
             arr.push_back({
                 {"node_id", n.node_id}, {"cohort", n.cohort}, {"online", n.online},
                 {"model_version", n.active_model_version},
+                {"attested", n.attested},
+                {"attestation_mode", n.attestation_mode},
+                {"attestation_revoked", n.attestation_revoked},
+                {"ima_entries", n.ima_entries},
                 {"ebpf_drops", n.latest_metrics.ebpf_packets_dropped()},
                 {"wx_sigkills", n.latest_metrics.wx_sigkills_total()},
                 {"cbf_interventions", n.latest_metrics.cbf_interventions_total()},
