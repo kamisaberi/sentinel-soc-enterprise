@@ -1,15 +1,18 @@
 #include "agent/cps_guard_hub.hpp"
 #include "agent/ebpf_xdp_controller.hpp"
 #include "agent/openvino_ai_pipeline.hpp"
+#include "soc_common/crypto_mtls.hpp"
 #include "soc_common/slab_envelope.hpp"
+#include "soc_common/tpm_ima_attestation.hpp"
 
 #include <iostream>
+#include <optional>
 #include <string>
 #include <vector>
 
 int main(int argc, char** argv) {
     if (argc < 2) {
-        std::cout << "Usage: sentinel-agent-ctl <verify-slab <path> | self-test <ir_registry_dir> | xdp-probe <nic>>\n";
+        std::cout << "Usage: sentinel-agent-ctl <verify-slab <path> | self-test <ir_registry_dir> | xdp-probe <nic> | attest-probe [node_id]>\n";
         return 1;
     }
     const std::string cmd = argv[1];
@@ -45,6 +48,22 @@ int main(int argc, char** argv) {
                   << " XDP_FLAGS_HW_MODE=" << (caps.xdp_hw_mode_eligible ? "ELIGIBLE" : "FALLBACK_TO_DRV_SKB")
                   << "\n";
         return caps.ifindex > 0 ? 0 : 2;
+    }
+    if (cmd == "attest-probe") {
+        const std::string nid = (argc >= 3) ? argv[2] : "local-probe-node";
+        const auto kp = soc_common::CryptoUtils::generate_ed25519_keypair();
+        const auto req = soc_common::AttestationCollector::collect_local_evidence(nid, "ens33", "canary", kp);
+        const auto ver = soc_common::AttestationVerifier::verify_registration_quote(req, std::nullopt, true);
+        std::cout << (ver.accepted ? "[PASS] " : "[FAIL] ")
+                  << "mode=" << ver.attestation_mode
+                  << " kernel=" << ver.kernel_version
+                  << " pcr0=" << ver.pcr0_sha256.substr(0, 16) << "..."
+                  << " pcr2=" << ver.pcr2_sha256.substr(0, 16) << "..."
+                  << " pcr10=" << ver.pcr10_sha256.substr(0, 16) << "..."
+                  << " ima_entries=" << ver.ima_entries
+                  << " ima_violations=" << ver.ima_violations
+                  << " reason=" << ver.reason << "\n";
+        return ver.accepted ? 0 : 2;
     }
     std::cerr << "Unknown command: " << cmd << "\n";
     return 1;
