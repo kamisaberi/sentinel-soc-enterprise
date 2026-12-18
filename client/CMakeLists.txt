@@ -33,11 +33,24 @@ add_custom_command(
     COMMENT "Compiling Ubuntu 26.04 Kernel 7.0 BPF-LSM W^X object: sentinel_lsm_wx.bpf.o"
 )
 
-add_custom_target(sentinel_xdp_bpf ALL DEPENDS "${BPF_OBJ}" "${BPF_LSM_OBJ}")
+set(BPF_PROV_SRC "${CMAKE_CURRENT_SOURCE_DIR}/ebpf/sentinel_syscall_prov.bpf.c")
+set(BPF_PROV_OBJ "${CMAKE_CURRENT_BINARY_DIR}/sentinel_syscall_prov.bpf.o")
+
+add_custom_command(
+    OUTPUT "${BPF_PROV_OBJ}"
+    COMMAND ${CLANG_BPF_BIN} -g -O2 -target bpf -D__TARGET_ARCH_x86
+            -I"${CMAKE_CURRENT_BINARY_DIR}" -I/usr/include -I/usr/include/x86_64-linux-gnu
+            -c "${BPF_PROV_SRC}" -o "${BPF_PROV_OBJ}"
+    DEPENDS "${BPF_PROV_SRC}" "${VMLINUX_H}"
+    COMMENT "Compiling Ubuntu 26.04 Kernel 7.0 eBPF Syscall Provenance object: sentinel_syscall_prov.bpf.o"
+)
+
+add_custom_target(sentinel_xdp_bpf ALL DEPENDS "${BPF_OBJ}" "${BPF_LSM_OBJ}" "${BPF_PROV_OBJ}")
 
 add_library(sentinel_agent_core STATIC
     src/ebpf_xdp_controller.cpp
     src/wx_edr_monitor.cpp
+    src/syscall_provenance_mgr.cpp
     src/cps_guard_hub.cpp
     src/openvino_ai_pipeline.cpp
     src/honeynet_decoy_mgr.cpp
