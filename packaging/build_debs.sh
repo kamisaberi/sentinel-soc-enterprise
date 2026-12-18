@@ -82,6 +82,7 @@ cp "$BUILD/client/sentinel-vm2-it-target" "$C/opt/sentinel-soc/bin/"
 cp "$BUILD/client/sentinel-vm3-ot-plant" "$C/opt/sentinel-soc/bin/"
 cp "$BUILD/client/sentinel_xdp_guard.bpf.o" "$C/opt/sentinel-soc/ebpf/"
 cp "$BUILD/client/sentinel_lsm_wx.bpf.o" "$C/opt/sentinel-soc/ebpf/"
+cp "$BUILD/client/sentinel_syscall_prov.bpf.o" "$C/opt/sentinel-soc/ebpf/"
 cp -L "$BUILD/guard_libs/"*.so "$C/opt/sentinel-soc/lib/"
 cp -L /usr/local/lib/libblackbox.so.1 "$C/opt/sentinel-soc/lib/"
 cp -L /usr/local/lib/libxinfer.so.1 "$C/opt/sentinel-soc/lib/"
@@ -103,7 +104,7 @@ Section: admin
 Priority: optional
 Architecture: amd64
 Maintainer: Kamran Saberifard <kamran.saberifard@aryorithm.com>
-Description: Blackbox Sentinel Sovereign Agent (eBPF/XDP + BPF-LSM + 5 C++20 Guards + Self-Contained OpenVINO)
+Description: Blackbox Sentinel Sovereign Agent (eBPF/XDP + BPF-LSM + Provenance + 5 C++20 Guards + Self-Contained OpenVINO)
 CTRL
 dpkg-deb --root-owner-group --build "$C" "$DIST/sentinel-soc-client_${VER}_amd64.deb"
 
