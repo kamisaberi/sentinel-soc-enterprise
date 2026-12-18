@@ -15,7 +15,6 @@
 #include <unistd.h>
 
 #include <atomic>
-#include <cassert>
 #include <cerrno>
 #include <cstring>
 #include <filesystem>
@@ -23,14 +22,21 @@
 #include <iostream>
 #include <vector>
 
+#define REQUIRE(cond) do { \
+    if (!(cond)) { \
+        std::cerr << "[FAIL] " << __FILE__ << ":" << __LINE__ << " -> " #cond "\n"; \
+        return 1; \
+    } \
+} while (0)
+
 int main() {
     // 1. Verify compiled eBPF/XDP and BPF-LSM ELF bytecodes exist on disk
     const std::filesystem::path bpf_obj = "/home/kami/sentinel-soc-enterprise/build/client/sentinel_xdp_guard.bpf.o";
-    assert(std::filesystem::exists(bpf_obj) && std::filesystem::file_size(bpf_obj) > 512);
+    REQUIRE(std::filesystem::exists(bpf_obj) && std::filesystem::file_size(bpf_obj) > 512);
     std::cout << "[PASS] eBPF CO-RE ELF verified: " << bpf_obj << " (" << std::filesystem::file_size(bpf_obj) << " bytes)\n";
 
     const std::filesystem::path lsm_obj = "/home/kami/sentinel-soc-enterprise/build/client/sentinel_lsm_wx.bpf.o";
-    assert(std::filesystem::exists(lsm_obj) && std::filesystem::file_size(lsm_obj) > 512);
+    REQUIRE(std::filesystem::exists(lsm_obj) && std::filesystem::file_size(lsm_obj) > 512);
     std::cout << "[PASS] BPF-LSM CO-RE ELF verified: " << lsm_obj << " (" << std::filesystem::file_size(lsm_obj) << " bytes)\n";
 
     // 2. Verify all 5 native C++20 guard libraries invoke cleanly via CpsGuardHub
@@ -53,11 +59,11 @@ int main() {
     // 3. Verify Nagumo CBF Safety Gate (Safe vs Unsafe Thermal Runaway)
     sentinel_agent::PlantCbfState safe_state{72.0, 90.0, 800.0, 0.1, 0.0, 0.0};
     auto cbf_ok = hub.evaluate_plant_cbf(safe_state);
-    assert(cbf_ok.safe && cbf_ok.h_margin > 0.0);
+    REQUIRE(cbf_ok.safe && cbf_ok.h_margin > 0.0);
 
     sentinel_agent::PlantCbfState unsafe_state{125.5, 95.0, 900.0, 4.0, 0.0, 0.0};
     auto cbf_bad = hub.evaluate_plant_cbf(unsafe_state);
-    assert(!cbf_bad.safe && cbf_bad.h_margin < 0.0 && cbf_bad.violated_bound == "THERMAL_LIMIT_120C");
+    REQUIRE(!cbf_bad.safe && cbf_bad.h_margin < 0.0 && cbf_bad.violated_bound == "THERMAL_LIMIT_120C");
     std::cout << "[PASS] Nagumo CBF Gate | safe_h=" << cbf_ok.h_margin
               << " | breach_h=" << cbf_bad.h_margin << " (" << cbf_bad.violated_bound
               << ") | lat=" << cbf_bad.latency_us << " us\n";
@@ -67,9 +73,9 @@ int main() {
     std::vector<float> atk_vec(32, 1.85f);
     std::vector<float> plant_vec(8, 0.85f);
     auto dec = ai.analyze(atk_vec, plant_vec, 0.30f);
-    assert(dec.anomaly_prob > 0.80f);
-    assert(dec.top_xai_drivers.size() == 5);
-    assert(dec.counterfactual_generated && dec.safe_setpoints.size() == 4);
+    REQUIRE(dec.anomaly_prob > 0.80f);
+    REQUIRE(dec.top_xai_drivers.size() == 5);
+    REQUIRE(dec.counterfactual_generated && dec.safe_setpoints.size() == 4);
 
     const auto slab_path = std::filesystem::temp_directory_path() / "sentinel_m2_agent_test.slab";
     std::filesystem::remove(slab_path);
@@ -80,19 +86,19 @@ int main() {
     sentinel_agent::SyncSoarExecutor soar("vm3-client-ot-cps", xdp, vault);
 
     auto matches = crit.evaluate({{"cbf_margin", cbf_bad.h_margin}, {"anomaly_prob", dec.anomaly_prob}, {"xai_top_pct", dec.top_xai_drivers[0].shapley_pct}}, 1000);
-    assert(!matches.empty());
+    REQUIRE(!matches.empty());
     auto receipts = soar.execute_matches(matches, "10.50.0.40", "reactor_temp_01");
-    assert(!receipts.empty());
-    assert(xdp.is_blocked_userspace("10.50.0.40"));
+    REQUIRE(!receipts.empty());
+    REQUIRE(xdp.is_blocked_userspace("10.50.0.40"));
     auto audit = vault.verify_chain();
-    assert(audit.intact && audit.records_verified == receipts.size());
+    REQUIRE(audit.intact && audit.records_verified == receipts.size());
     std::filesystem::remove(slab_path);
     std::cout << "[PASS] OpenVINO AI+XAI+CF-CBF (" << dec.total_openvino_us
               << " us) -> Criteria -> Sync SOAR (" << receipts.size() << " actions) -> .slab Verified\n";
 
     // 5. Verify Authentic Live W^X Memory Violation Synchronous SIGKILL Fallback on Controlled Child Process
     pid_t child = ::fork();
-    assert(child >= 0);
+    REQUIRE(child >= 0);
     if (child == 0) {
         void* p = ::mmap(nullptr, 4096, PROT_READ | PROT_WRITE | PROT_EXEC,
                          MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
@@ -105,8 +111,8 @@ int main() {
     auto wx_hits = edr.inspect_pid(child, true);
     int wstatus = 0;
     ::waitpid(child, &wstatus, 0);
-    assert(wx_hits.size() == 1 && wx_hits[0].sigkill_dispatched);
-    assert(WIFSIGNALED(wstatus) && WTERMSIG(wstatus) == SIGKILL);
+    REQUIRE(wx_hits.size() == 1 && wx_hits[0].sigkill_dispatched);
+    REQUIRE(WIFSIGNALED(wstatus) && WTERMSIG(wstatus) == SIGKILL);
     std::cout << "[PASS] Authentic Live W^X SIGKILL Fallback Verified | child_pid=" << child
               << " | region=" << wx_hits[0].rwx_region
               << " | lat=" << wx_hits[0].mitigation_latency_us << " us | 0.0% exploit survival\n";
@@ -115,7 +121,7 @@ int main() {
     const bool lsm_attached = edr.attach_bpf_lsm(lsm_obj.string(), {"test_agent_guar"}, false, true);
     if (lsm_attached) {
         pid_t c_mmap = ::fork();
-        assert(c_mmap >= 0);
+        REQUIRE(c_mmap >= 0);
         if (c_mmap == 0) {
             errno = 0;
             void* p = ::mmap(nullptr, 4096, PROT_READ | PROT_WRITE | PROT_EXEC,
@@ -125,10 +131,10 @@ int main() {
         }
         int st_mmap = 0;
         ::waitpid(c_mmap, &st_mmap, 0);
-        assert(WIFEXITED(st_mmap) && WEXITSTATUS(st_mmap) == 0);
+        REQUIRE(WIFEXITED(st_mmap) && WEXITSTATUS(st_mmap) == 0);
 
         pid_t c_mprot = ::fork();
-        assert(c_mprot >= 0);
+        REQUIRE(c_mprot >= 0);
         if (c_mprot == 0) {
             void* p = ::mmap(nullptr, 4096, PROT_READ | PROT_WRITE,
                              MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
@@ -140,14 +146,14 @@ int main() {
         }
         int st_mprot = 0;
         ::waitpid(c_mprot, &st_mprot, 0);
-        assert(WIFEXITED(st_mprot) && WEXITSTATUS(st_mprot) == 0);
+        REQUIRE(WIFEXITED(st_mprot) && WEXITSTATUS(st_mprot) == 0);
 
         auto lsm_events = edr.poll_lsm_events(100);
         auto lsm_stats = edr.read_lsm_stats();
         edr.detach_bpf_lsm();
-        assert(lsm_events.size() == 2);
-        assert(lsm_events[0].pre_exec_blocked && lsm_events[1].pre_exec_blocked);
-        assert(lsm_stats.mmap_wx_blocked >= 1 && lsm_stats.mprotect_wx_blocked >= 1);
+        REQUIRE(lsm_events.size() == 2);
+        REQUIRE(lsm_events[0].pre_exec_blocked && lsm_events[1].pre_exec_blocked);
+        REQUIRE(lsm_stats.mmap_wx_blocked >= 1 && lsm_stats.mprotect_wx_blocked >= 1);
         std::cout << "[PASS] Synchronous BPF-LSM Pre-Execution -EACCES Verified | events="
                   << lsm_events.size() << " | mmap_blocked=" << lsm_stats.mmap_wx_blocked
                   << " | mprotect_blocked=" << lsm_stats.mprotect_wx_blocked
@@ -159,7 +165,7 @@ int main() {
     // 7. Verify ethtool NIC TCAM / XDP_FLAGS_HW_MODE Capability Probe & Tiered Fallback
     {
         const auto lo_caps = sentinel_agent::EbpfXdpController::probe_nic_capabilities("lo");
-        assert(lo_caps.ifindex > 0 && lo_caps.driver_name == "loopback" && !lo_caps.xdp_hw_mode_eligible);
+        REQUIRE(lo_caps.ifindex > 0 && lo_caps.driver_name == "loopback" && !lo_caps.xdp_hw_mode_eligible);
 
         std::string probe_nic = "ens33";
         for (const auto& entry : std::filesystem::directory_iterator("/sys/class/net")) {
@@ -170,9 +176,9 @@ int main() {
             }
         }
         const auto nic_caps = sentinel_agent::EbpfXdpController::probe_nic_capabilities(probe_nic);
-        assert(nic_caps.ifindex > 0 && !nic_caps.driver_name.empty());
+        REQUIRE(nic_caps.ifindex > 0 && !nic_caps.driver_name.empty());
         const auto xsnap = xdp.read_stats();
-        assert(!xsnap.attached && xsnap.tier == sentinel_agent::XdpOffloadTier::OFFLOAD_USERSPACE);
+        REQUIRE(!xsnap.attached && xsnap.tier == sentinel_agent::XdpOffloadTier::OFFLOAD_USERSPACE);
         std::cout << "[PASS] NIC TCAM Offload Probe | nic=" << nic_caps.nic_name
                   << " | driver=" << nic_caps.driver_name
                   << " | hw_tc_offload=" << (nic_caps.hw_tc_offload ? "on" : "off")
@@ -184,48 +190,45 @@ int main() {
         sentinel_agent::HoneyNetDecoyMgr hn;
         std::atomic<bool> got_hit{false};
         sentinel_agent::HoneyNetHit captured;
-        assert(hn.start_decoy(15030, "decoy-modbus-plc", "", [&](const sentinel_agent::HoneyNetHit& h) {
+        REQUIRE(hn.start_decoy(15030, "decoy-modbus-plc", "", [&](const sentinel_agent::HoneyNetHit& h) {
             captured = h;
             got_hit.store(true);
         }));
 
         int s = ::socket(AF_INET, SOCK_STREAM, 0);
-        assert(s >= 0);
+        REQUIRE(s >= 0);
         sockaddr_in dst{};
         dst.sin_family = AF_INET;
         dst.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
         dst.sin_port = htons(15030);
-        assert(::connect(s, reinterpret_cast<sockaddr*>(&dst), sizeof(dst)) == 0);
+        REQUIRE(::connect(s, reinterpret_cast<sockaddr*>(&dst), sizeof(dst)) == 0);
 
-        // Turn 1: Read baseline registers (0x03)
         const uint8_t read_req[12] = {0x00, 0x01, 0x00, 0x00, 0x00, 0x06, 0x01, 0x03, 0x00, 0x00, 0x00, 0x03};
         uint8_t rbuf1[64]{};
-        assert(::send(s, read_req, sizeof(read_req), 0) == sizeof(read_req));
+        REQUIRE(::send(s, read_req, sizeof(read_req), 0) == sizeof(read_req));
         const ssize_t rn1 = ::recv(s, rbuf1, sizeof(rbuf1), 0);
-        assert(rn1 >= 15 && rbuf1[7] == 0x03 && rbuf1[8] == 6);
+        REQUIRE(rn1 >= 15 && rbuf1[7] == 0x03 && rbuf1[8] == 6);
         const double pre_temp = static_cast<double>((static_cast<uint16_t>(rbuf1[9]) << 8) | rbuf1[10]) / 10.0;
 
-        // Turn 2: Adversary forces heater power to 160% via 0x06 Write Single Register
         const uint8_t write_req[12] = {0x00, 0x02, 0x00, 0x00, 0x00, 0x06, 0x01, 0x06, 0x00, 0x00, 0x00, 0xA0};
         uint8_t wbuf[64]{};
-        assert(::send(s, write_req, sizeof(write_req), 0) == sizeof(write_req));
+        REQUIRE(::send(s, write_req, sizeof(write_req), 0) == sizeof(write_req));
         const ssize_t wn = ::recv(s, wbuf, sizeof(wbuf), 0);
-        assert(wn == 12 && wbuf[7] == 0x06);
+        REQUIRE(wn == 12 && wbuf[7] == 0x06);
 
-        // Turn 3: Re-read registers (0x03) and verify RK4 thermal rise in virtual twin
         const uint8_t read_req2[12] = {0x00, 0x03, 0x00, 0x00, 0x00, 0x06, 0x01, 0x03, 0x00, 0x00, 0x00, 0x03};
         uint8_t rbuf2[64]{};
-        assert(::send(s, read_req2, sizeof(read_req2), 0) == sizeof(read_req2));
+        REQUIRE(::send(s, read_req2, sizeof(read_req2), 0) == sizeof(read_req2));
         const ssize_t rn2 = ::recv(s, rbuf2, sizeof(rbuf2), 0);
-        assert(rn2 >= 15 && rbuf2[7] == 0x03);
+        REQUIRE(rn2 >= 15 && rbuf2[7] == 0x03);
         const double post_temp = static_cast<double>((static_cast<uint16_t>(rbuf2[9]) << 8) | rbuf2[10]) / 10.0;
         ::close(s);
 
         for (int i = 0; i < 40 && !got_hit.load(); ++i) ::usleep(25000);
         hn.stop_all();
-        assert(got_hit.load());
-        assert(captured.turns_entrapped >= 3);
-        assert(post_temp > pre_temp + 5.0);
+        REQUIRE(got_hit.load());
+        REQUIRE(captured.turns_entrapped >= 3);
+        REQUIRE(post_temp > pre_temp + 5.0);
         std::cout << std::fixed << std::setprecision(2)
                   << "[PASS] Physics-Compliant RK4 Honeypot | turns=" << captured.turns_entrapped
                   << " | virtual_T=" << pre_temp << "C -> " << post_temp << "C (100% physical plant isolated)\n";
