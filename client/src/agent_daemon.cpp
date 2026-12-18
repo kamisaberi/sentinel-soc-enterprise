@@ -1,5 +1,5 @@
 #include "agent/agent_daemon.hpp"
-#include "soc_common/crypto_mtls.hpp"
+#include "soc_common/tpm_ima_attestation.hpp"
 
 #include "fleet.grpc.pb.h"
 #include "intelligence.grpc.pb.h"
@@ -110,7 +110,9 @@ AgentConfig AgentDaemon::load_config(const std::string& yaml_path) {
     return cfg;
 }
 
-AgentDaemon::AgentDaemon(AgentConfig cfg) : cfg_(std::move(cfg)) {
+AgentDaemon::AgentDaemon(AgentConfig cfg)
+    : cfg_(std::move(cfg)),
+      attestation_kp_(soc_common::CryptoUtils::generate_ed25519_keypair()) {
     vault_ = std::make_unique<soc_common::SlabVault>(cfg_.slab_vault_path);
     criteria_ = std::make_unique<soc_common::CriteriaEngine>();
     criteria_->load_from_yaml_file(cfg_.criteria_yaml_path);
@@ -124,6 +126,29 @@ AgentDaemon::AgentDaemon(AgentConfig cfg) : cfg_(std::move(cfg)) {
 
 AgentDaemon::~AgentDaemon() {
     stop();
+}
+
+void AgentDaemon::enroll_with_attestation_once() {
+    if (enrolled_attested_) return;
+
+    auto req = soc_common::AttestationCollector::collect_local_evidence(
+        cfg_.node_id, cfg_.nic_interface, cfg_.cohort, attestation_kp_);
+
+    auto channel = grpc::CreateChannel(cfg_.manager_grpc_addr, grpc::InsecureChannelCredentials());
+    auto fleet_stub = sentinel::nexus::FleetService::NewStub(channel);
+
+    sentinel::nexus::RegistrationResponse resp;
+    grpc::ClientContext ctx;
+    ctx.set_deadline(std::chrono::system_clock::now() + std::chrono::milliseconds(600));
+    if (fleet_stub->RegisterAppliance(&ctx, req, &resp).ok() && resp.status().success()) {
+        enrolled_attested_ = true;
+        std::cout << "[ATTESTATION] node=" << cfg_.node_id
+                  << " status=" << resp.status().message() << "\n";
+        std::lock_guard<std::mutex> v_lock(vault_mu_);
+        vault_->append(cfg_.node_id, "AGENT_ATTESTATION",
+                       nlohmann::json({{"msg", resp.status().message()},
+                                       {"tpm_pub_hash", req.identity().tpm_public_hash().substr(0, 16)}}).dump());
+    }
 }
 
 void AgentDaemon::enqueue_threat_with_xai(const std::string& attacker_ip,
@@ -310,6 +335,8 @@ void AgentDaemon::start() {
                                        {"cohort", cfg_.cohort}}).dump());
     }
 
+    enroll_with_attestation_once();
+
     ipc_thread_ = std::thread(&AgentDaemon::local_ipc_listener_loop, this);
     if (lsm_ok) {
         wx_lsm_thread_ = std::thread(&AgentDaemon::wx_lsm_event_loop, this);
@@ -491,6 +518,9 @@ void AgentDaemon::poll_and_apply_ota_once() {
 void AgentDaemon::telemetry_and_uplink_loop() {
     uint64_t tick = 0;
     while (running_.load(std::memory_order_acquire)) {
+        if (!enrolled_attested_ && (tick % 4 == 0)) {
+            enroll_with_attestation_once();
+        }
         if (!wx_edr_->is_bpf_lsm_active()) {
             auto wx_hits = wx_edr_->scan_watched_processes(cfg_.wx_watched_prefixes, true);
             for (const auto& h : wx_hits) {
