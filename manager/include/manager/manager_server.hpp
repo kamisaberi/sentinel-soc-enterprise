@@ -2,6 +2,7 @@
 
 #include "manager/canary_ota_controller.hpp"
 #include "manager/compliance_audit_engine.hpp"
+#include "manager/federated_mesh_controller.hpp"
 #include "manager/fleet_pki_authority.hpp"
 #include "manager/fleet_registry.hpp"
 #include "manager/killchain_correlator.hpp"
@@ -52,6 +53,13 @@ struct ManagerConfig {
     std::string copilot_bridge_script;
     std::string copilot_slm_dir;
     std::string copilot_unix_sock;
+
+    // Feature 4.2: Hierarchical Federated Mesh Configuration
+    std::string site_id = "regional-hq-vm1";
+    std::string federation_role = "parent"; // "parent", "child", "standalone"
+    std::string federation_parent_addr;
+    std::string federation_wg_iface = "wg-sentinel0";
+    uint32_t federation_sync_interval_ms = 1500;
 };
 
 class ManagerServer {
@@ -68,6 +76,7 @@ public:
     [[nodiscard]] FleetPkiAuthority& pki() { return *pki_; }
     [[nodiscard]] RbacAuthService& rbac() { return *rbac_; }
     [[nodiscard]] FleetRegistry& fleet() { return *fleet_; }
+    [[nodiscard]] FederatedMeshController& mesh() { return *mesh_; }
     [[nodiscard]] KillChainCorrelator& correlator() { return *correlator_; }
     [[nodiscard]] TrismCopilotService& copilot() { return *copilot_; }
     [[nodiscard]] CanaryOtaController& ota() { return *ota_; }
@@ -79,10 +88,12 @@ public:
     [[nodiscard]] std::string current_policy_yaml() const;
     void record_soar_receipt(SoarReceiptRecord rec);
     [[nodiscard]] std::string build_live_copilot_context(const std::string& incident_id_filter = "") const;
+    bool sync_federation_once();
 
 private:
     void https_server_loop();
     void automation_watcher_loop();
+    void federation_sync_loop();
     std::string handle_http_request(const std::string& method,
                                     const std::string& path,
                                     const std::string& body,
@@ -98,6 +109,7 @@ private:
     std::unique_ptr<FleetPkiAuthority> pki_;
     std::unique_ptr<RbacAuthService> rbac_;
     std::unique_ptr<FleetRegistry> fleet_;
+    std::unique_ptr<FederatedMeshController> mesh_;
     std::unique_ptr<KillChainCorrelator> correlator_;
     std::unique_ptr<TrismCopilotService> copilot_;
     std::unique_ptr<CanaryOtaController> ota_;
@@ -109,6 +121,8 @@ private:
     std::mutex watcher_mu_;
     std::unordered_set<std::string> staged_versions_;
     std::thread watcher_thread_;
+    std::thread federation_thread_;
+    uint64_t last_fed_push_ns_ = 0;
 
     struct GrpcServicesBundle;
     std::unique_ptr<GrpcServicesBundle> grpc_services_;
