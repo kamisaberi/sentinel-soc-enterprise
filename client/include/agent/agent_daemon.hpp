@@ -8,6 +8,7 @@
 #include "agent/wx_edr_monitor.hpp"
 #include "intelligence.pb.h"
 #include "soc_common/criteria_ast.hpp"
+#include "soc_common/crypto_mtls.hpp"
 #include "soc_common/slab_envelope.hpp"
 
 #include <atomic>
@@ -55,6 +56,7 @@ private:
     void telemetry_and_uplink_loop();
     void local_ipc_listener_loop();
     void wx_lsm_event_loop();
+    void enroll_with_attestation_once();
     void send_heartbeat_once();
     void sync_collective_immunity_once();
     void poll_and_apply_ota_once();
@@ -79,6 +81,9 @@ private:
     std::unique_ptr<OpenVinoAiPipeline> ai_;
     std::unique_ptr<HoneyNetDecoyMgr> honeynet_;
     std::unique_ptr<SyncSoarExecutor> soar_;
+
+    soc_common::CryptoUtils::Ed25519KeyPairPem attestation_kp_;
+    bool enrolled_attested_ = false;
 
     std::mutex ai_mu_;
     std::mutex vault_mu_;
