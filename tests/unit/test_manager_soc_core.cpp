@@ -222,7 +222,69 @@ int main() {
                   << " | UPAR=0.00% | Playbook Grounded\n";
     }
 
+
+    // 8. Hierarchical Federated Mesh: Regional Parent + Substation Alpha + Substation Beta (PQC ML-KEM-768)
+    {
+        const auto p_slab = std::filesystem::temp_directory_path() / "sentinel_fed_parent.slab";
+        const auto a_slab = std::filesystem::temp_directory_path() / "sentinel_fed_alpha.slab";
+        const auto b_slab = std::filesystem::temp_directory_path() / "sentinel_fed_beta.slab";
+        std::filesystem::remove(p_slab);
+        std::filesystem::remove(a_slab);
+        std::filesystem::remove(b_slab);
+
+        sentinel_manager::ManagerConfig pcfg = cfg;
+        pcfg.grpc_bind_addr = "127.0.0.1:50161";
+        pcfg.https_port = 0;
+        pcfg.global_slab_path = p_slab.string();
+        pcfg.site_id = "regional-hq";
+        pcfg.federation_role = "parent";
+
+        sentinel_manager::ManagerConfig acfg = cfg;
+        acfg.grpc_bind_addr = "127.0.0.1:50162";
+        acfg.https_port = 0;
+        acfg.global_slab_path = a_slab.string();
+        acfg.site_id = "substation-alpha";
+        acfg.federation_role = "child";
+        acfg.federation_parent_addr = "127.0.0.1:50161";
+        acfg.federation_sync_interval_ms = 5000;
+
+        sentinel_manager::ManagerConfig bcfg = cfg;
+        bcfg.grpc_bind_addr = "127.0.0.1:50163";
+        bcfg.https_port = 0;
+        bcfg.global_slab_path = b_slab.string();
+        bcfg.site_id = "substation-beta";
+        bcfg.federation_role = "child";
+        bcfg.federation_parent_addr = "127.0.0.1:50161";
+        bcfg.federation_sync_interval_ms = 5000;
+
+        sentinel_manager::ManagerServer parent_mgr(pcfg);
+        sentinel_manager::ManagerServer alpha_mgr(acfg);
+        sentinel_manager::ManagerServer beta_mgr(bcfg);
+        parent_mgr.start_async();
+        alpha_mgr.start_async();
+        beta_mgr.start_async();
+
+        REQUIRE(alpha_mgr.mesh().pqc_kem_ready() && beta_mgr.mesh().pqc_kem_ready());
+        auto pkt = alpha_mgr.mesh().publish_local_vaccine("203.0.113.77", "T0836", "CBF_PHYSICS_BREACH", 0.99f);
+        REQUIRE(!pkt.pqc_kem_ciphertext().empty() && !pkt.ed25519_signature().empty());
+        REQUIRE(alpha_mgr.sync_federation_once());
+        REQUIRE(beta_mgr.sync_federation_once());
+
+        const auto beta_bans = beta_mgr.mesh().active_federated_bans();
+        REQUIRE(std::find(beta_bans.begin(), beta_bans.end(), "203.0.113.77") != beta_bans.end());
+        REQUIRE(parent_mgr.mesh().status().peer_count >= 2);
+        std::cout << "[PASS] Hierarchical Federated Mesh (ML-KEM-768 + Ed25519) | Alpha -> HQ -> Beta synced 203.0.113.77\n";
+
+        beta_mgr.stop();
+        alpha_mgr.stop();
+        parent_mgr.stop();
+        std::filesystem::remove(p_slab);
+        std::filesystem::remove(a_slab);
+        std::filesystem::remove(b_slab);
+    }
     mgr.stop();
+
+
     std::filesystem::remove(slab_path);
     return 0;
 }
