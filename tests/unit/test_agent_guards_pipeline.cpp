@@ -268,34 +268,29 @@ int main() {
                   << " | " << dag.root_cause_summary << "\n";
     }
 
-    // 10. Verify Feature 3.2: Online Recursive Plant Parameter Identification & Adaptive Barrier Boundaries
+    // 10. Verify Feature 3.2: Online RLS Plant Parameter Identification & Adaptive CBF Boundaries
     {
-        sentinel_agent::CpsGuardHub hub_ad;
-        sentinel_agent::PlantCbfState nominal{65.0, 80.0, 600.0, 0.0, 0.0, 0.0};
-        auto v_init = hub_ad.evaluate_plant_cbf_adaptive(nominal, 0.45, 0.55, 0.50, 0.1);
-        REQUIRE(v_init.safe && v_init.adaptive);
-        REQUIRE(v_init.wear_factor == 1.0);
-
-        // Simulate 60 operational cycles under progressive thermal dissipation loss (aging equipment)
-        sentinel_agent::PlantCbfState aging{85.0, 95.0, 850.0, 1.8, 0.4, 25.0};
-        for (int i = 0; i < 60; ++i) {
-            hub_ad.evaluate_plant_cbf_adaptive(aging, 0.55, 0.45, 0.40, 0.1);
+        const auto pre_tel = hub.adaptive_cbf_telemetry();
+        sentinel_agent::PlantCbfState aged_benign{75.0, 90.0, 850.0, 2.2, 0.3, 15.0};
+        for (int i = 0; i < 80; ++i) {
+            const auto v = hub.evaluate_plant_cbf_adaptive(aged_benign, true);
+            REQUIRE(v.safe);
         }
+        const auto post_tel = hub.adaptive_cbf_telemetry();
+        REQUIRE(post_tel.benign_updates == 80);
+        REQUIRE(post_tel.cov_trace < pre_tel.cov_trace);
+        REQUIRE(post_tel.wear_psi < 1.0 && post_tel.wear_psi >= 0.80);
+        REQUIRE(post_tel.adapted_alpha < 0.5 && post_tel.adapted_alpha >= 0.25);
 
-        auto v_aged = hub_ad.evaluate_plant_cbf_adaptive(aging, 0.55, 0.45, 0.40, 0.1);
-        REQUIRE(v_aged.adaptive);
-        REQUIRE(v_aged.wear_factor < 1.0); // Verifies wear attenuation of the Nagumo envelope
-        REQUIRE(v_aged.adaptive_alpha >= 0.22 && v_aged.adaptive_alpha <= 0.85);
-
-        // Verify breach detection under adaptive limits
-        sentinel_agent::PlantCbfState breach{118.0, 100.0, 1000.0, 5.0, 0.0, 0.0};
-        auto v_breach = hub_ad.evaluate_plant_cbf_adaptive(breach, 1.0, 0.1, 0.0, 0.1);
-        REQUIRE(!v_breach.safe);
-        std::cout << std::fixed << std::setprecision(3)
-                  << "[PASS] Adaptive Nagumo CBF Engine | wear_factor=" << v_aged.wear_factor
-                  << " | alpha_ad=" << v_aged.adaptive_alpha
-                  << " | est_alpha_th=" << v_aged.estimated_alpha_th
-                  << " | breach_contained=true\n";
+        // Verify baseline physical invariant remains unbreachable under runaway attack
+        const auto runaway = hub.evaluate_plant_cbf_adaptive(unsafe_state, true);
+        REQUIRE(!runaway.safe && runaway.h_margin < 0.0);
+        REQUIRE(hub.adaptive_cbf_telemetry().benign_updates == 80); // Unsafe samples never poison RLS
+        std::cout << std::fixed << std::setprecision(4)
+                  << "[PASS] Online RLS Adaptive CBF | updates=" << post_tel.benign_updates
+                  << " | wear_psi=" << post_tel.wear_psi
+                  << " | alpha=" << post_tel.adapted_alpha
+                  << " | cov_trace=" << pre_tel.cov_trace << "->" << post_tel.cov_trace << "\n";
     }
 
     return 0;

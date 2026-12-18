@@ -112,7 +112,11 @@ sentinel-agent-ctl: \
   /usr/lib/x86_64-linux-gnu/libzstd.so.1 \
   /lib64/ld-linux-x86-64.so.2 \
   /usr/lib/x86_64-linux-gnu/libtbb.so.12 \
-  /usr/lib/x86_64-linux-gnu/libelf.so.1
+  /usr/local/lib/libblackbox.so.1 \
+  /usr/local/lib/libxinfer.so.1 \
+  /usr/lib/x86_64-linux-gnu/libelf.so.1 \
+  /usr/lib/x86_64-linux-gnu/libxdp.so.1 \
+  /usr/lib/x86_64-linux-gnu/libsqlite3.so.0
 
 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o:
 
@@ -340,4 +344,12 @@ libsentinel_agent_core.a:
 
 /usr/lib/x86_64-linux-gnu/libtbb.so.12:
 
+/usr/local/lib/libblackbox.so.1:
+
+/usr/local/lib/libxinfer.so.1:
+
 /usr/lib/x86_64-linux-gnu/libelf.so.1:
+
+/usr/lib/x86_64-linux-gnu/libxdp.so.1:
+
+/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:

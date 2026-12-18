@@ -24,9 +24,6 @@ inline int extract_status_code(const S& s) noexcept {
 }
 } // namespace
 
-CpsGuardHub::CpsGuardHub()
-    : estimator_(std::make_unique<AdaptiveCbfEstimator>()) {}
-
 GuardVerdict CpsGuardHub::inspect_modbus(std::span<const uint8_t> frame) {
     const auto t0 = std::chrono::steady_clock::now();
     const auto st = ics_engine_.process_modbus(frame);
@@ -156,6 +153,7 @@ CbfVerdict CpsGuardHub::evaluate_plant_cbf(
     out.h_margin = std::min({h_t, h_p, h_v});
     out.lie_constraint = std::min({nag_t, nag_p, nag_v});
     out.safe = (out.h_margin > 0.0) && (out.lie_constraint >= 0.0);
+    out.adapted_alpha = limits.nagumo_alpha;
 
     if (!out.safe) {
         if (h_t <= 0.0 || nag_t < 0.0) out.violated_bound = "THERMAL_LIMIT_120C";
@@ -168,10 +166,8 @@ CbfVerdict CpsGuardHub::evaluate_plant_cbf(
 
 CbfVerdict CpsGuardHub::evaluate_plant_cbf_adaptive(
     const PlantCbfState& state,
-    double heater_u,
-    double pump_u,
-    double valve_u,
-    double dt_sec) noexcept {
+    bool allow_benign_learning,
+    const ics_guard::defense::CbfSafetyLimits& base_limits) noexcept {
     const auto t0 = std::chrono::steady_clock::now();
     CbfVerdict out;
 
@@ -184,44 +180,45 @@ CbfVerdict CpsGuardHub::evaluate_plant_cbf_adaptive(
         return out;
     }
 
-    // 1. Recursive Least Squares parameter update
-    estimator_->update_observation(state.temp_c, state.d_temp_dt,
-                                   state.pressure_psi, state.d_pressure_dt,
-                                   state.vibration, state.d_vibration_dt,
-                                   heater_u, pump_u, valve_u, dt_sec);
+    const auto rls = rls_estimator_.snapshot();
+    const double psi = rls.wear_psi;
+    const double alpha_t = std::clamp(base_limits.nagumo_alpha * psi, 0.25, 0.85);
 
-    const auto ad_lim = estimator_->compute_adaptive_limits();
-    const auto p_snap = estimator_->snapshot();
+    const double h_t = ((base_limits.max_temp_c - state.temp_c) / base_limits.max_temp_c) * psi;
+    const double h_p = ((base_limits.max_pressure_psi - state.pressure_psi) / base_limits.max_pressure_psi) * psi;
+    const double h_v = ((base_limits.max_vibration - state.vibration) / base_limits.max_vibration) * psi;
 
-    // 2. Evaluates wear-attenuated barrier function: h_t(x) = h(x) * psi(wear)
-    const double h_t = ((ad_lim.max_temp_c - state.temp_c) / ad_lim.max_temp_c) * ad_lim.wear_factor;
-    const double h_p = ((ad_lim.max_pressure_psi - state.pressure_psi) / ad_lim.max_pressure_psi) * ad_lim.wear_factor;
-    const double h_v = ((ad_lim.max_vibration - state.vibration) / ad_lim.max_vibration) * ad_lim.wear_factor;
+    const double dh_t = (-state.d_temp_dt / base_limits.max_temp_c) * psi;
+    const double dh_p = (-state.d_pressure_dt / base_limits.max_pressure_psi) * psi;
+    const double dh_v = (-state.d_vibration_dt / base_limits.max_vibration) * psi;
 
-    const double dh_t = (-state.d_temp_dt / ad_lim.max_temp_c) * ad_lim.wear_factor;
-    const double dh_p = (-state.d_pressure_dt / ad_lim.max_pressure_psi) * ad_lim.wear_factor;
-    const double dh_v = (-state.d_vibration_dt / ad_lim.max_vibration) * ad_lim.wear_factor;
-
-    const double nag_t = dh_t + ad_lim.nagumo_alpha * h_t;
-    const double nag_p = dh_p + ad_lim.nagumo_alpha * h_p;
-    const double nag_v = dh_v + ad_lim.nagumo_alpha * h_v;
-
-    out.adaptive = true;
-    out.wear_factor = ad_lim.wear_factor;
-    out.adaptive_alpha = ad_lim.nagumo_alpha;
-    out.estimated_alpha_th = p_snap.alpha_thermal;
+    const double nag_t = dh_t + alpha_t * h_t;
+    const double nag_p = dh_p + alpha_t * h_p;
+    const double nag_v = dh_v + alpha_t * h_v;
 
     out.h_margin = std::min({h_t, h_p, h_v});
     out.lie_constraint = std::min({nag_t, nag_p, nag_v});
     out.safe = (out.h_margin > 0.0) && (out.lie_constraint >= 0.0);
+    out.wear_psi = psi;
+    out.adapted_alpha = alpha_t;
 
     if (!out.safe) {
-        if (h_t <= 0.0 || nag_t < 0.0) out.violated_bound = "ADAPTIVE_THERMAL_LIMIT";
-        else if (h_p <= 0.0 || nag_p < 0.0) out.violated_bound = "ADAPTIVE_PRESSURE_LIMIT";
-        else out.violated_bound = "ADAPTIVE_VIBRATION_LIMIT";
+        if (h_t <= 0.0 || nag_t < 0.0) out.violated_bound = "ADAPTIVE_THERMAL_LIMIT_120C";
+        else if (h_p <= 0.0 || nag_p < 0.0) out.violated_bound = "ADAPTIVE_PRESSURE_LIMIT_150PSI";
+        else out.violated_bound = "ADAPTIVE_VIBRATION_LIMIT_2800RPM";
+    } else if (allow_benign_learning) {
+        rls_estimator_.update_benign(
+            state.temp_c, state.d_temp_dt,
+            state.pressure_psi, state.d_pressure_dt,
+            state.vibration, state.d_vibration_dt);
     }
+
     out.latency_us = std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - t0).count();
     return out;
+}
+
+AdaptiveCbfTelemetry CpsGuardHub::adaptive_cbf_telemetry() const noexcept {
+    return rls_estimator_.snapshot();
 }
 
 void CpsGuardHub::reset_all_airgaps() noexcept {

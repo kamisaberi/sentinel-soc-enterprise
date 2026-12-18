@@ -1,7 +1,6 @@
 #pragma once
 
 #include <cstdint>
-#include <memory>
 #include <span>
 #include <string>
 
@@ -38,17 +37,13 @@ struct CbfVerdict {
     double lie_constraint = 1.0;
     double latency_us = 0.0;
     std::string violated_bound;
-
-    // Feature 3.2: Online parameter identification & adaptive tracking metrics
-    bool adaptive = false;
-    double wear_factor = 1.0;
-    double adaptive_alpha = 0.50;
-    double estimated_alpha_th = 0.15;
+    double wear_psi = 1.0;
+    double adapted_alpha = 0.5;
 };
 
 class CpsGuardHub {
 public:
-    CpsGuardHub();
+    CpsGuardHub() = default;
 
     [[nodiscard]] GuardVerdict inspect_modbus(std::span<const uint8_t> frame);
     [[nodiscard]] GuardVerdict inspect_iec104(std::span<const uint8_t> frame);
@@ -60,20 +55,19 @@ public:
     [[nodiscard]] GuardVerdict inspect_rtsp_onvif(std::span<const uint8_t> payload);
     [[nodiscard]] GuardVerdict inspect_shm_vision(std::span<const uint8_t> shm_payload);
 
-    // Static baseline Nagumo CBF gate aligned with ics_guard::defense::CbfSafetyLimits
+    // Static Nagumo CBF gate aligned with ics_guard::defense::CbfSafetyLimits
     [[nodiscard]] CbfVerdict evaluate_plant_cbf(
         const PlantCbfState& state,
         const ics_guard::defense::CbfSafetyLimits& limits = {}) const noexcept;
 
-    // Feature 3.2: Online Recursive Plant Parameter Identification & Adaptive Barrier Boundaries
+    // Feature 3.2: Online RLS-adapted Nagumo CBF gate h_t(x) = ((T_max - T) / T_max) * psi(wear)
     [[nodiscard]] CbfVerdict evaluate_plant_cbf_adaptive(
         const PlantCbfState& state,
-        double heater_u = 0.45,
-        double pump_u = 0.55,
-        double valve_u = 0.50,
-        double dt_sec = 0.1) noexcept;
+        bool allow_benign_learning = false,
+        const ics_guard::defense::CbfSafetyLimits& base_limits = {}) noexcept;
 
-    [[nodiscard]] AdaptiveCbfEstimator& adaptive_estimator() noexcept { return *estimator_; }
+    [[nodiscard]] AdaptiveCbfTelemetry adaptive_cbf_telemetry() const noexcept;
+
     void reset_all_airgaps() noexcept;
 
 private:
@@ -82,8 +76,7 @@ private:
     net_guard::pipeline::GuardEngine net_engine_;
     motion_guard::pipeline::GuardEngine motion_engine_;
     vision_guard::pipeline::GuardEngine vision_engine_;
-
-    std::unique_ptr<AdaptiveCbfEstimator> estimator_;
+    AdaptiveCbfEstimator rls_estimator_;
 };
 
 } // namespace sentinel_agent

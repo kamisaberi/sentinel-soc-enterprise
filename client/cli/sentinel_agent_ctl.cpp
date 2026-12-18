@@ -5,6 +5,7 @@
 #include "soc_common/slab_envelope.hpp"
 #include "soc_common/tpm_ima_attestation.hpp"
 
+#include <iomanip>
 #include <iostream>
 #include <optional>
 #include <string>
@@ -67,19 +68,19 @@ int main(int argc, char** argv) {
     }
     if (cmd == "cbf-adaptive-probe") {
         sentinel_agent::CpsGuardHub hub;
-        sentinel_agent::PlantCbfState st{70.0, 85.0, 650.0, 0.8, 0.1, 5.0};
-        std::cout << "[*] Running 100 online RLS cycles under aging thermal drift...\n";
+        sentinel_agent::PlantCbfState aged_plant{75.0, 90.0, 850.0, 2.2, 0.4, 15.0};
         for (int i = 0; i < 100; ++i) {
-            st.temp_c += 0.05;
-            st.d_temp_dt = 1.1;
-            hub.evaluate_plant_cbf_adaptive(st, 0.50, 0.50, 0.50, 0.1);
+            (void)hub.evaluate_plant_cbf_adaptive(aged_plant, true);
         }
-        auto res = hub.evaluate_plant_cbf_adaptive(st, 0.50, 0.50, 0.50, 0.1);
-        std::cout << "[PASS] Adaptive CBF Probe: wear_factor=" << res.wear_factor
-                  << " adaptive_alpha=" << res.adaptive_alpha
-                  << " est_alpha_th=" << res.estimated_alpha_th
-                  << " safe=" << (res.safe ? "true" : "false")
-                  << " h_margin=" << res.h_margin << "\n";
+        const auto tel = hub.adaptive_cbf_telemetry();
+        const auto v = hub.evaluate_plant_cbf_adaptive(aged_plant, false);
+        std::cout << std::fixed << std::setprecision(4)
+                  << "[PASS] Adaptive RLS CBF | updates=" << tel.benign_updates
+                  << " | theta_T=" << tel.theta_thermal
+                  << " | wear_psi=" << tel.wear_psi
+                  << " | adapted_alpha=" << tel.adapted_alpha
+                  << " | cov_trace=" << tel.cov_trace
+                  << " | h_t(x)=" << v.h_margin << " (safe=" << (v.safe ? "true" : "false") << ")\n";
         return 0;
     }
     std::cerr << "Unknown command: " << cmd << "\n";

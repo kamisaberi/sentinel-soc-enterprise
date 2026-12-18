@@ -61,7 +61,7 @@ int main() {
                 std::lock_guard<std::mutex> lock(mu);
                 auto span = std::span<const uint8_t>(buf, static_cast<std::size_t>(n));
                 auto v = is_modbus ? hub.inspect_modbus(span) : hub.inspect_iec104(span);
-                auto cbf = hub.evaluate_plant_cbf(plant);
+                auto cbf = hub.evaluate_plant_cbf_adaptive(plant, v.allowed);
                 const bool ok = v.allowed && cbf.safe;
                 std::string reply = ok
                     ? ("ALLOW|" + v.guard_domain + "|lat_us=" + std::to_string(v.latency_us) + "\n")

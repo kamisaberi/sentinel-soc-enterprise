@@ -21,7 +21,7 @@ struct Deriv {
 };
 
 Deriv eval_plant_derivatives(double T, double P, double V,
-                               double heater_u, double pump_u, double valve_u) {
+                             double heater_u, double pump_u, double valve_u) {
     const double dT = 18.0 * heater_u - 0.15 * (T - 25.0) * (0.6 + pump_u) - 1.5 * valve_u;
     const double dP = 60.0 * pump_u - 65.0 * valve_u * std::sqrt(std::max(1.0, P) / 80.0) +
                       0.35 * (T - 64.5) - 0.12 * (P - 80.0);
@@ -51,14 +51,14 @@ void HoneyNetDecoyMgr::step_plant_rk4(VirtualPlantState& st, double dt_sec) {
 
     const Deriv k1 = eval_plant_derivatives(st.temperature_c, st.pressure_psi, st.vibration_rpm, h, p, v);
     const Deriv k2 = eval_plant_derivatives(st.temperature_c + 0.5 * dt * k1.dT,
-                                            st.pressure_psi + 0.5 * dt * k1.dP,
-                                            st.vibration_rpm + 0.5 * dt * k1.dV, h, p, v);
+                                           st.pressure_psi + 0.5 * dt * k1.dP,
+                                           st.vibration_rpm + 0.5 * dt * k1.dV, h, p, v);
     const Deriv k3 = eval_plant_derivatives(st.temperature_c + 0.5 * dt * k2.dT,
-                                            st.pressure_psi + 0.5 * dt * k2.dP,
-                                            st.vibration_rpm + 0.5 * dt * k2.dV, h, p, v);
+                                           st.pressure_psi + 0.5 * dt * k2.dP,
+                                           st.vibration_rpm + 0.5 * dt * k2.dV, h, p, v);
     const Deriv k4 = eval_plant_derivatives(st.temperature_c + dt * k3.dT,
-                                            st.pressure_psi + dt * k3.dP,
-                                            st.vibration_rpm + dt * k3.dV, h, p, v);
+                                           st.pressure_psi + dt * k3.dP,
+                                           st.vibration_rpm + dt * k3.dV, h, p, v);
 
     st.temperature_c = std::clamp(st.temperature_c + (dt / 6.0) * (k1.dT + 2.0 * k2.dT + 2.0 * k3.dT + k4.dT), 15.0, 450.0);
     st.pressure_psi = std::clamp(st.pressure_psi + (dt / 6.0) * (k1.dP + 2.0 * k2.dP + 2.0 * k3.dP + k4.dP), 5.0, 500.0);
@@ -203,7 +203,7 @@ bool HoneyNetDecoyMgr::start_decoy(uint16_t port,
 
     timeval tv{};
     tv.tv_sec = 0;
-    tv.tv_usec = 250000;
+    tv.tv_usec = 150000; // 150ms timeout on accept so worker unblocks quickly on stop
     ::setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
 
     sockaddr_in addr{};
@@ -239,13 +239,8 @@ bool HoneyNetDecoyMgr::start_decoy(uint16_t port,
 
             for (int turn = 0; turn < 16 && running_.load(std::memory_order_acquire); ++turn) {
                 timeval ctv{};
-                if (turn == 0) {
-                    ctv.tv_sec = 1;
-                    ctv.tv_usec = 0;
-                } else {
-                    ctv.tv_sec = 0;
-                    ctv.tv_usec = 300000;
-                }
+                ctv.tv_sec = 0;
+                ctv.tv_usec = (turn == 0) ? 500000 : 250000; // Fast non-blocking timeout
                 ::setsockopt(cfd, SOL_SOCKET, SO_RCVTIMEO, &ctv, sizeof(ctv));
 
                 char buf[512]{};
@@ -272,7 +267,6 @@ bool HoneyNetDecoyMgr::start_decoy(uint16_t port,
                         (void)::send(cfd, reply.data(), reply.size(), MSG_NOSIGNAL);
                     }
                 } else if (!banner.empty() && chunk.rfind("SSH-", 0) != 0) {
-                    // Interactive shell command trap reflecting live synthetic RK4 twin telemetry
                     VirtualPlantState st = current_twin_state();
                     char shell_out[256]{};
                     std::snprintf(shell_out, sizeof(shell_out),

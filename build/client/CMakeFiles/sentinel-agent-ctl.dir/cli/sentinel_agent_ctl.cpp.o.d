@@ -135,20 +135,16 @@ client/CMakeFiles/sentinel-agent-ctl.dir/cli/sentinel_agent_ctl.cpp.o: \
  /usr/include/c++/15/bits/uses_allocator.h \
  /usr/include/c++/15/bits/uses_allocator_args.h /usr/include/c++/15/tuple \
  /usr/include/c++/15/bits/ranges_util.h \
- /home/kami/ics-guard/include/ics_guard/ics_guard.hpp \
- /home/kami/ics-guard/include/ics_guard/core/types.hpp \
- /home/kami/ics-guard/include/ics_guard/core/tsc_clock.hpp \
- /home/kami/ics-guard/include/ics_guard/protocols/modbus_tcp.hpp \
- /home/kami/ics-guard/include/ics_guard/protocols/s7comm.hpp \
- /home/kami/ics-guard/include/ics_guard/protocols/iec104.hpp \
- /home/kami/ics-guard/include/ics_guard/protocols/synchrophasor.hpp \
- /home/kami/ics-guard/include/ics_guard/defense/plant_ode.h \
- /usr/lib/gcc/x86_64-linux-gnu/15/include/stdbool.h \
- /home/kami/ics-guard/include/ics_guard/defense/cbf_safety_gate.hpp \
- /home/kami/ics-guard/include/ics_guard/defense/actuator_airgap.hpp \
- /usr/include/c++/15/atomic /usr/include/c++/15/bits/atomic_base.h \
- /usr/include/c++/15/bits/atomic_lockfree_defines.h \
- /usr/include/c++/15/bits/atomic_wait.h \
+ /home/kami/sentinel-soc-enterprise/client/include/agent/adaptive_cbf_estimator.hpp \
+ /usr/include/c++/15/mutex /usr/include/c++/15/bits/chrono.h \
+ /usr/include/c++/15/ratio /usr/include/c++/15/limits \
+ /usr/include/c++/15/ctime /usr/include/time.h \
+ /usr/include/x86_64-linux-gnu/bits/time.h \
+ /usr/include/x86_64-linux-gnu/bits/timex.h \
+ /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
+ /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
+ /usr/include/c++/15/bits/parse_numbers.h \
+ /usr/include/c++/15/bits/std_mutex.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/gthr.h \
  /usr/include/x86_64-linux-gnu/c++/15/bits/gthr-default.h \
  /usr/include/pthread.h /usr/include/sched.h \
@@ -163,15 +159,29 @@ client/CMakeFiles/sentinel-agent-ctl.dir/cli/sentinel_agent_ctl.cpp.o: \
  /usr/include/x86_64-linux-gnu/asm/posix_types_64.h \
  /usr/include/asm-generic/posix_types.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h \
- /usr/include/x86_64-linux-gnu/bits/cpu-set.h /usr/include/time.h \
- /usr/include/x86_64-linux-gnu/bits/time.h \
- /usr/include/x86_64-linux-gnu/bits/timex.h \
- /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
- /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
+ /usr/include/x86_64-linux-gnu/bits/cpu-set.h \
  /usr/include/x86_64-linux-gnu/bits/setjmp.h \
  /usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h \
  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
- /usr/include/c++/15/climits \
+ /usr/include/c++/15/bits/unique_lock.h \
+ /usr/include/x86_64-linux-gnu/c++/15/bits/error_constants.h \
+ /usr/include/c++/15/ext/atomicity.h \
+ /usr/include/x86_64-linux-gnu/c++/15/bits/atomic_word.h \
+ /usr/include/x86_64-linux-gnu/sys/single_threaded.h \
+ /home/kami/ics-guard/include/ics_guard/ics_guard.hpp \
+ /home/kami/ics-guard/include/ics_guard/core/types.hpp \
+ /home/kami/ics-guard/include/ics_guard/core/tsc_clock.hpp \
+ /home/kami/ics-guard/include/ics_guard/protocols/modbus_tcp.hpp \
+ /home/kami/ics-guard/include/ics_guard/protocols/s7comm.hpp \
+ /home/kami/ics-guard/include/ics_guard/protocols/iec104.hpp \
+ /home/kami/ics-guard/include/ics_guard/protocols/synchrophasor.hpp \
+ /home/kami/ics-guard/include/ics_guard/defense/plant_ode.h \
+ /usr/lib/gcc/x86_64-linux-gnu/15/include/stdbool.h \
+ /home/kami/ics-guard/include/ics_guard/defense/cbf_safety_gate.hpp \
+ /home/kami/ics-guard/include/ics_guard/defense/actuator_airgap.hpp \
+ /usr/include/c++/15/atomic /usr/include/c++/15/bits/atomic_base.h \
+ /usr/include/c++/15/bits/atomic_lockfree_defines.h \
+ /usr/include/c++/15/bits/atomic_wait.h /usr/include/c++/15/climits \
  /usr/lib/gcc/x86_64-linux-gnu/15/include/limits.h \
  /usr/lib/gcc/x86_64-linux-gnu/15/include/syslimits.h \
  /usr/include/limits.h /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
@@ -193,7 +203,6 @@ client/CMakeFiles/sentinel-agent-ctl.dir/cli/sentinel_agent_ctl.cpp.o: \
  /usr/include/x86_64-linux-gnu/asm/unistd.h \
  /usr/include/x86_64-linux-gnu/asm/unistd_64.h \
  /usr/include/x86_64-linux-gnu/bits/syscall.h \
- /usr/include/c++/15/bits/std_mutex.h \
  /home/kami/ics-guard/include/ics_guard/pipeline/guard_engine.hpp \
  /home/kami/ccsds-guard/include/ccsds_guard/ccsds_guard.hpp \
  /home/kami/ccsds-guard/include/ccsds_guard/core/types.hpp \
@@ -361,14 +370,6 @@ client/CMakeFiles/sentinel-agent-ctl.dir/cli/sentinel_agent_ctl.cpp.o: \
  /home/kami/vision-guard/include/vision_guard/pipeline/guard_engine.hpp \
  /home/kami/vision-guard/include/vision_guard/protocols/dms_gaze.hpp \
  /home/kami/sentinel-soc-enterprise/client/include/agent/ebpf_xdp_controller.hpp \
- /usr/include/c++/15/mutex /usr/include/c++/15/bits/chrono.h \
- /usr/include/c++/15/ratio /usr/include/c++/15/limits \
- /usr/include/c++/15/ctime /usr/include/c++/15/bits/parse_numbers.h \
- /usr/include/c++/15/bits/unique_lock.h \
- /usr/include/x86_64-linux-gnu/c++/15/bits/error_constants.h \
- /usr/include/c++/15/ext/atomicity.h \
- /usr/include/x86_64-linux-gnu/c++/15/bits/atomic_word.h \
- /usr/include/x86_64-linux-gnu/sys/single_threaded.h \
  /usr/include/c++/15/unordered_map \
  /usr/include/c++/15/bits/unordered_map.h \
  /usr/include/c++/15/bits/hashtable.h \
