@@ -168,6 +168,7 @@ tests/test_manager_soc_core: /usr/lib/libopenvino.so.2024.0.0
 tests/test_manager_soc_core: /usr/lib/x86_64-linux-gnu/libyaml-cpp.so
 tests/test_manager_soc_core: /usr/lib/x86_64-linux-gnu/libssl.so
 tests/test_manager_soc_core: /usr/lib/x86_64-linux-gnu/libcrypto.so
+tests/test_manager_soc_core: guard_libs/libnet_guard.so
 tests/test_manager_soc_core: tests/CMakeFiles/test_manager_soc_core.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable test_manager_soc_core"
 	cd /home/kami/sentinel-soc-enterprise/build/tests && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test_manager_soc_core.dir/link.txt --verbose=$(VERBOSE)

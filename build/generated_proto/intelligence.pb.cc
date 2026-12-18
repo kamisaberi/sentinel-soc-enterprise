@@ -193,9 +193,90 @@ struct KillChainIncidentDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 KillChainIncidentDefaultTypeInternal _KillChainIncident_default_instance_;
+PROTOBUF_CONSTEXPR FederatedPeerInfo::FederatedPeerInfo(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.site_id_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.role_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.endpoint_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.wg_tunnel_iface_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.wg_endpoint_cidr_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.pqc_kem_algorithm_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.ed25519_public_key_pem_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.last_sync_ns_)*/uint64_t{0u}
+  , /*decltype(_impl_.vaccines_exchanged_)*/uint64_t{0u}
+  , /*decltype(_impl_.online_)*/false
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct FederatedPeerInfoDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR FederatedPeerInfoDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~FederatedPeerInfoDefaultTypeInternal() {}
+  union {
+    FederatedPeerInfo _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 FederatedPeerInfoDefaultTypeInternal _FederatedPeerInfo_default_instance_;
+PROTOBUF_CONSTEXPR FederatedVaccinePacket::FederatedVaccinePacket(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.blocked_ips_)*/{}
+  , /*decltype(_impl_.mitre_technique_ids_)*/{}
+  , /*decltype(_impl_.vaccine_id_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.origin_site_id_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.threat_category_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.ota_model_slot_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.ota_model_version_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.ota_model_sha256_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.pqc_kem_ciphertext_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.ed25519_signature_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.timestamp_ns_)*/uint64_t{0u}
+  , /*decltype(_impl_.confidence_)*/0
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct FederatedVaccinePacketDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR FederatedVaccinePacketDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~FederatedVaccinePacketDefaultTypeInternal() {}
+  union {
+    FederatedVaccinePacket _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 FederatedVaccinePacketDefaultTypeInternal _FederatedVaccinePacket_default_instance_;
+PROTOBUF_CONSTEXPR FederationSyncRequest::FederationSyncRequest(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.vaccines_)*/{}
+  , /*decltype(_impl_.site_id_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.site_role_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.pqc_kem_ciphertext_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.peer_ed25519_pub_pem_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.since_timestamp_ns_)*/uint64_t{0u}
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct FederationSyncRequestDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR FederationSyncRequestDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~FederationSyncRequestDefaultTypeInternal() {}
+  union {
+    FederationSyncRequest _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 FederationSyncRequestDefaultTypeInternal _FederationSyncRequest_default_instance_;
+PROTOBUF_CONSTEXPR FederationSyncResponse::FederationSyncResponse(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.vaccines_)*/{}
+  , /*decltype(_impl_.parent_site_id_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.pqc_kem_shared_digest_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.parent_ed25519_pub_pem_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.accepted_)*/false
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct FederationSyncResponseDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR FederationSyncResponseDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~FederationSyncResponseDefaultTypeInternal() {}
+  union {
+    FederationSyncResponse _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 FederationSyncResponseDefaultTypeInternal _FederationSyncResponse_default_instance_;
 }  // namespace nexus
 }  // namespace sentinel
-static ::_pb::Metadata file_level_metadata_intelligence_2eproto[9];
+static ::_pb::Metadata file_level_metadata_intelligence_2eproto[13];
 static const ::_pb::EnumDescriptor* file_level_enum_descriptors_intelligence_2eproto[2];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_intelligence_2eproto = nullptr;
 
@@ -317,6 +398,63 @@ const uint32_t TableStruct_intelligence_2eproto::offsets[] PROTOBUF_SECTION_VARI
   PROTOBUF_FIELD_OFFSET(::sentinel::nexus::KillChainIncident, _impl_.top_xai_drivers_),
   PROTOBUF_FIELD_OFFSET(::sentinel::nexus::KillChainIncident, _impl_.latest_recovery_),
   PROTOBUF_FIELD_OFFSET(::sentinel::nexus::KillChainIncident, _impl_.case_status_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedPeerInfo, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedPeerInfo, _impl_.site_id_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedPeerInfo, _impl_.role_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedPeerInfo, _impl_.endpoint_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedPeerInfo, _impl_.wg_tunnel_iface_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedPeerInfo, _impl_.wg_endpoint_cidr_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedPeerInfo, _impl_.pqc_kem_algorithm_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedPeerInfo, _impl_.ed25519_public_key_pem_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedPeerInfo, _impl_.online_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedPeerInfo, _impl_.last_sync_ns_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedPeerInfo, _impl_.vaccines_exchanged_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedVaccinePacket, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedVaccinePacket, _impl_.vaccine_id_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedVaccinePacket, _impl_.origin_site_id_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedVaccinePacket, _impl_.timestamp_ns_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedVaccinePacket, _impl_.blocked_ips_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedVaccinePacket, _impl_.mitre_technique_ids_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedVaccinePacket, _impl_.threat_category_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedVaccinePacket, _impl_.confidence_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedVaccinePacket, _impl_.ota_model_slot_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedVaccinePacket, _impl_.ota_model_version_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedVaccinePacket, _impl_.ota_model_sha256_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedVaccinePacket, _impl_.pqc_kem_ciphertext_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederatedVaccinePacket, _impl_.ed25519_signature_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederationSyncRequest, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederationSyncRequest, _impl_.site_id_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederationSyncRequest, _impl_.site_role_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederationSyncRequest, _impl_.since_timestamp_ns_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederationSyncRequest, _impl_.pqc_kem_ciphertext_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederationSyncRequest, _impl_.peer_ed25519_pub_pem_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederationSyncRequest, _impl_.vaccines_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederationSyncResponse, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederationSyncResponse, _impl_.accepted_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederationSyncResponse, _impl_.parent_site_id_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederationSyncResponse, _impl_.pqc_kem_shared_digest_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederationSyncResponse, _impl_.parent_ed25519_pub_pem_),
+  PROTOBUF_FIELD_OFFSET(::sentinel::nexus::FederationSyncResponse, _impl_.vaccines_),
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, -1, sizeof(::sentinel::nexus::FeatureAttribution)},
@@ -328,6 +466,10 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 80, -1, -1, sizeof(::sentinel::nexus::KillChainSubscription)},
   { 87, -1, -1, sizeof(::sentinel::nexus::KillChainStage)},
   { 100, -1, -1, sizeof(::sentinel::nexus::KillChainIncident)},
+  { 117, -1, -1, sizeof(::sentinel::nexus::FederatedPeerInfo)},
+  { 133, -1, -1, sizeof(::sentinel::nexus::FederatedVaccinePacket)},
+  { 151, -1, -1, sizeof(::sentinel::nexus::FederationSyncRequest)},
+  { 163, -1, -1, sizeof(::sentinel::nexus::FederationSyncResponse)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -340,6 +482,10 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::sentinel::nexus::_KillChainSubscription_default_instance_._instance,
   &::sentinel::nexus::_KillChainStage_default_instance_._instance,
   &::sentinel::nexus::_KillChainIncident_default_instance_._instance,
+  &::sentinel::nexus::_FederatedPeerInfo_default_instance_._instance,
+  &::sentinel::nexus::_FederatedVaccinePacket_default_instance_._instance,
+  &::sentinel::nexus::_FederationSyncRequest_default_instance_._instance,
+  &::sentinel::nexus::_FederationSyncResponse_default_instance_._instance,
 };
 
 const char descriptor_table_protodef_intelligence_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
@@ -392,36 +538,66 @@ const char descriptor_table_protodef_intelligence_2eproto[] PROTOBUF_SECTION_VAR
   "ge\022;\n\017top_xai_drivers\030\t \003(\0132\".sentinel.n"
   "exus.FeatureAttribution\022\?\n\017latest_recove"
   "ry\030\n \001(\0132&.sentinel.nexus.Counterfactual"
-  "Recovery\022\023\n\013case_status\030\013 \001(\t*\376\002\n\nThreat"
-  "Type\022\022\n\016THREAT_UNKNOWN\020\000\022\026\n\022THREAT_BRUTE"
-  "_FORCE\020\001\022\024\n\020THREAT_C2_BEACON\020\002\022\030\n\024THREAT"
-  "_SCADA_ANOMALY\020\003\022\025\n\021THREAT_PORT_SWEEP\020\004\022"
-  "\032\n\026THREAT_EXPLOIT_PAYLOAD\020\005\022\037\n\033THREAT_XD"
-  "P_VOLUMETRIC_FLOOD\020\006\022\036\n\032THREAT_WX_MEMORY"
-  "_VIOLATION\020\007\022\035\n\031THREAT_CBF_PHYSICS_BREAC"
-  "H\020\010\022\033\n\027THREAT_LATERAL_MOVEMENT\020\t\022\037\n\033THRE"
-  "AT_HONEYNET_INTERACTION\020\n\022!\n\035THREAT_GENA"
-  "I_PROMPT_INJECTION\020\013\022 \n\034THREAT_CONCEPT_D"
-  "RIFT_EVASION\020\014*b\n\024ExtensionPayloadTier\022\031"
-  "\n\025EXTENSION_TIER_NATIVE\020\000\022\027\n\023EXTENSION_T"
-  "IER_WASM\020\001\022\026\n\022EXTENSION_TIER_LUA\020\0022\273\002\n\023I"
-  "ntelligenceService\022_\n\026SyncCollectiveImmu"
-  "nity\022\037.sentinel.nexus.ThreatIndicator\032 ."
-  "sentinel.nexus.FleetDefenseRule(\0010\001\022_\n\023D"
-  "eployExtensionRule\022$.sentinel.nexus.Dyna"
-  "micExtensionRule\032\".sentinel.nexus.Deploy"
-  "RuleResponse\022b\n\024StreamKillChainGraph\022%.s"
-  "entinel.nexus.KillChainSubscription\032!.se"
-  "ntinel.nexus.KillChainIncident0\001b\006proto3"
+  "Recovery\022\023\n\013case_status\030\013 \001(\t\"\364\001\n\021Federa"
+  "tedPeerInfo\022\017\n\007site_id\030\001 \001(\t\022\014\n\004role\030\002 \001"
+  "(\t\022\020\n\010endpoint\030\003 \001(\t\022\027\n\017wg_tunnel_iface\030"
+  "\004 \001(\t\022\030\n\020wg_endpoint_cidr\030\005 \001(\t\022\031\n\021pqc_k"
+  "em_algorithm\030\006 \001(\t\022\036\n\026ed25519_public_key"
+  "_pem\030\007 \001(\t\022\016\n\006online\030\010 \001(\010\022\024\n\014last_sync_"
+  "ns\030\t \001(\004\022\032\n\022vaccines_exchanged\030\n \001(\004\"\275\002\n"
+  "\026FederatedVaccinePacket\022\022\n\nvaccine_id\030\001 "
+  "\001(\t\022\026\n\016origin_site_id\030\002 \001(\t\022\024\n\014timestamp"
+  "_ns\030\003 \001(\004\022\023\n\013blocked_ips\030\004 \003(\t\022\033\n\023mitre_"
+  "technique_ids\030\005 \003(\t\022\027\n\017threat_category\030\006"
+  " \001(\t\022\022\n\nconfidence\030\007 \001(\002\022\026\n\016ota_model_sl"
+  "ot\030\010 \001(\t\022\031\n\021ota_model_version\030\t \001(\t\022\030\n\020o"
+  "ta_model_sha256\030\n \001(\t\022\032\n\022pqc_kem_ciphert"
+  "ext\030\013 \001(\014\022\031\n\021ed25519_signature\030\014 \001(\014\"\313\001\n"
+  "\025FederationSyncRequest\022\017\n\007site_id\030\001 \001(\t\022"
+  "\021\n\tsite_role\030\002 \001(\t\022\032\n\022since_timestamp_ns"
+  "\030\003 \001(\004\022\032\n\022pqc_kem_ciphertext\030\004 \001(\014\022\034\n\024pe"
+  "er_ed25519_pub_pem\030\005 \001(\t\0228\n\010vaccines\030\006 \003"
+  "(\0132&.sentinel.nexus.FederatedVaccinePack"
+  "et\"\273\001\n\026FederationSyncResponse\022\020\n\010accepte"
+  "d\030\001 \001(\010\022\026\n\016parent_site_id\030\002 \001(\t\022\035\n\025pqc_k"
+  "em_shared_digest\030\003 \001(\t\022\036\n\026parent_ed25519"
+  "_pub_pem\030\004 \001(\t\0228\n\010vaccines\030\005 \003(\0132&.senti"
+  "nel.nexus.FederatedVaccinePacket*\376\002\n\nThr"
+  "eatType\022\022\n\016THREAT_UNKNOWN\020\000\022\026\n\022THREAT_BR"
+  "UTE_FORCE\020\001\022\024\n\020THREAT_C2_BEACON\020\002\022\030\n\024THR"
+  "EAT_SCADA_ANOMALY\020\003\022\025\n\021THREAT_PORT_SWEEP"
+  "\020\004\022\032\n\026THREAT_EXPLOIT_PAYLOAD\020\005\022\037\n\033THREAT"
+  "_XDP_VOLUMETRIC_FLOOD\020\006\022\036\n\032THREAT_WX_MEM"
+  "ORY_VIOLATION\020\007\022\035\n\031THREAT_CBF_PHYSICS_BR"
+  "EACH\020\010\022\033\n\027THREAT_LATERAL_MOVEMENT\020\t\022\037\n\033T"
+  "HREAT_HONEYNET_INTERACTION\020\n\022!\n\035THREAT_G"
+  "ENAI_PROMPT_INJECTION\020\013\022 \n\034THREAT_CONCEP"
+  "T_DRIFT_EVASION\020\014*b\n\024ExtensionPayloadTie"
+  "r\022\031\n\025EXTENSION_TIER_NATIVE\020\000\022\027\n\023EXTENSIO"
+  "N_TIER_WASM\020\001\022\026\n\022EXTENSION_TIER_LUA\020\0022\273\002"
+  "\n\023IntelligenceService\022_\n\026SyncCollectiveI"
+  "mmunity\022\037.sentinel.nexus.ThreatIndicator"
+  "\032 .sentinel.nexus.FleetDefenseRule(\0010\001\022_"
+  "\n\023DeployExtensionRule\022$.sentinel.nexus.D"
+  "ynamicExtensionRule\032\".sentinel.nexus.Dep"
+  "loyRuleResponse\022b\n\024StreamKillChainGraph\022"
+  "%.sentinel.nexus.KillChainSubscription\032!"
+  ".sentinel.nexus.KillChainIncident0\0012\327\001\n\021"
+  "FederationService\022Z\n\025RegisterFederatedPe"
+  "er\022!.sentinel.nexus.FederatedPeerInfo\032\036."
+  "sentinel.nexus.ResponseStatus\022f\n\025SyncFed"
+  "eratedVaccines\022%.sentinel.nexus.Federati"
+  "onSyncRequest\032&.sentinel.nexus.Federatio"
+  "nSyncResponseb\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_intelligence_2eproto_deps[1] = {
   &::descriptor_table_common_2eproto,
 };
 static ::_pbi::once_flag descriptor_table_intelligence_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_intelligence_2eproto = {
-    false, false, 2800, descriptor_table_protodef_intelligence_2eproto,
+    false, false, 3981, descriptor_table_protodef_intelligence_2eproto,
     "intelligence.proto",
-    &descriptor_table_intelligence_2eproto_once, descriptor_table_intelligence_2eproto_deps, 1, 9,
+    &descriptor_table_intelligence_2eproto_once, descriptor_table_intelligence_2eproto_deps, 1, 13,
     schemas, file_default_instances, TableStruct_intelligence_2eproto::offsets,
     file_level_metadata_intelligence_2eproto, file_level_enum_descriptors_intelligence_2eproto,
     file_level_service_descriptors_intelligence_2eproto,
@@ -4309,6 +4485,2059 @@ void KillChainIncident::InternalSwap(KillChainIncident* other) {
       file_level_metadata_intelligence_2eproto[8]);
 }
 
+// ===================================================================
+
+class FederatedPeerInfo::_Internal {
+ public:
+};
+
+FederatedPeerInfo::FederatedPeerInfo(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:sentinel.nexus.FederatedPeerInfo)
+}
+FederatedPeerInfo::FederatedPeerInfo(const FederatedPeerInfo& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  FederatedPeerInfo* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.site_id_){}
+    , decltype(_impl_.role_){}
+    , decltype(_impl_.endpoint_){}
+    , decltype(_impl_.wg_tunnel_iface_){}
+    , decltype(_impl_.wg_endpoint_cidr_){}
+    , decltype(_impl_.pqc_kem_algorithm_){}
+    , decltype(_impl_.ed25519_public_key_pem_){}
+    , decltype(_impl_.last_sync_ns_){}
+    , decltype(_impl_.vaccines_exchanged_){}
+    , decltype(_impl_.online_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.site_id_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.site_id_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_site_id().empty()) {
+    _this->_impl_.site_id_.Set(from._internal_site_id(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.role_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.role_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_role().empty()) {
+    _this->_impl_.role_.Set(from._internal_role(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.endpoint_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.endpoint_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_endpoint().empty()) {
+    _this->_impl_.endpoint_.Set(from._internal_endpoint(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.wg_tunnel_iface_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.wg_tunnel_iface_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_wg_tunnel_iface().empty()) {
+    _this->_impl_.wg_tunnel_iface_.Set(from._internal_wg_tunnel_iface(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.wg_endpoint_cidr_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.wg_endpoint_cidr_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_wg_endpoint_cidr().empty()) {
+    _this->_impl_.wg_endpoint_cidr_.Set(from._internal_wg_endpoint_cidr(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.pqc_kem_algorithm_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.pqc_kem_algorithm_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_pqc_kem_algorithm().empty()) {
+    _this->_impl_.pqc_kem_algorithm_.Set(from._internal_pqc_kem_algorithm(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.ed25519_public_key_pem_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.ed25519_public_key_pem_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_ed25519_public_key_pem().empty()) {
+    _this->_impl_.ed25519_public_key_pem_.Set(from._internal_ed25519_public_key_pem(), 
+      _this->GetArenaForAllocation());
+  }
+  ::memcpy(&_impl_.last_sync_ns_, &from._impl_.last_sync_ns_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.online_) -
+    reinterpret_cast<char*>(&_impl_.last_sync_ns_)) + sizeof(_impl_.online_));
+  // @@protoc_insertion_point(copy_constructor:sentinel.nexus.FederatedPeerInfo)
+}
+
+inline void FederatedPeerInfo::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.site_id_){}
+    , decltype(_impl_.role_){}
+    , decltype(_impl_.endpoint_){}
+    , decltype(_impl_.wg_tunnel_iface_){}
+    , decltype(_impl_.wg_endpoint_cidr_){}
+    , decltype(_impl_.pqc_kem_algorithm_){}
+    , decltype(_impl_.ed25519_public_key_pem_){}
+    , decltype(_impl_.last_sync_ns_){uint64_t{0u}}
+    , decltype(_impl_.vaccines_exchanged_){uint64_t{0u}}
+    , decltype(_impl_.online_){false}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+  _impl_.site_id_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.site_id_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.role_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.role_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.endpoint_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.endpoint_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.wg_tunnel_iface_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.wg_tunnel_iface_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.wg_endpoint_cidr_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.wg_endpoint_cidr_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.pqc_kem_algorithm_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.pqc_kem_algorithm_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.ed25519_public_key_pem_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.ed25519_public_key_pem_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+FederatedPeerInfo::~FederatedPeerInfo() {
+  // @@protoc_insertion_point(destructor:sentinel.nexus.FederatedPeerInfo)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void FederatedPeerInfo::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.site_id_.Destroy();
+  _impl_.role_.Destroy();
+  _impl_.endpoint_.Destroy();
+  _impl_.wg_tunnel_iface_.Destroy();
+  _impl_.wg_endpoint_cidr_.Destroy();
+  _impl_.pqc_kem_algorithm_.Destroy();
+  _impl_.ed25519_public_key_pem_.Destroy();
+}
+
+void FederatedPeerInfo::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void FederatedPeerInfo::Clear() {
+// @@protoc_insertion_point(message_clear_start:sentinel.nexus.FederatedPeerInfo)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.site_id_.ClearToEmpty();
+  _impl_.role_.ClearToEmpty();
+  _impl_.endpoint_.ClearToEmpty();
+  _impl_.wg_tunnel_iface_.ClearToEmpty();
+  _impl_.wg_endpoint_cidr_.ClearToEmpty();
+  _impl_.pqc_kem_algorithm_.ClearToEmpty();
+  _impl_.ed25519_public_key_pem_.ClearToEmpty();
+  ::memset(&_impl_.last_sync_ns_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.online_) -
+      reinterpret_cast<char*>(&_impl_.last_sync_ns_)) + sizeof(_impl_.online_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* FederatedPeerInfo::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // string site_id = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          auto str = _internal_mutable_site_id();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederatedPeerInfo.site_id"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string role = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          auto str = _internal_mutable_role();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederatedPeerInfo.role"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string endpoint = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
+          auto str = _internal_mutable_endpoint();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederatedPeerInfo.endpoint"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string wg_tunnel_iface = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 34)) {
+          auto str = _internal_mutable_wg_tunnel_iface();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederatedPeerInfo.wg_tunnel_iface"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string wg_endpoint_cidr = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 42)) {
+          auto str = _internal_mutable_wg_endpoint_cidr();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederatedPeerInfo.wg_endpoint_cidr"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string pqc_kem_algorithm = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 50)) {
+          auto str = _internal_mutable_pqc_kem_algorithm();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederatedPeerInfo.pqc_kem_algorithm"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string ed25519_public_key_pem = 7;
+      case 7:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 58)) {
+          auto str = _internal_mutable_ed25519_public_key_pem();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederatedPeerInfo.ed25519_public_key_pem"));
+        } else
+          goto handle_unusual;
+        continue;
+      // bool online = 8;
+      case 8:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 64)) {
+          _impl_.online_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // uint64 last_sync_ns = 9;
+      case 9:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 72)) {
+          _impl_.last_sync_ns_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // uint64 vaccines_exchanged = 10;
+      case 10:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 80)) {
+          _impl_.vaccines_exchanged_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* FederatedPeerInfo::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:sentinel.nexus.FederatedPeerInfo)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string site_id = 1;
+  if (!this->_internal_site_id().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_site_id().data(), static_cast<int>(this->_internal_site_id().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederatedPeerInfo.site_id");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_site_id(), target);
+  }
+
+  // string role = 2;
+  if (!this->_internal_role().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_role().data(), static_cast<int>(this->_internal_role().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederatedPeerInfo.role");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_role(), target);
+  }
+
+  // string endpoint = 3;
+  if (!this->_internal_endpoint().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_endpoint().data(), static_cast<int>(this->_internal_endpoint().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederatedPeerInfo.endpoint");
+    target = stream->WriteStringMaybeAliased(
+        3, this->_internal_endpoint(), target);
+  }
+
+  // string wg_tunnel_iface = 4;
+  if (!this->_internal_wg_tunnel_iface().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_wg_tunnel_iface().data(), static_cast<int>(this->_internal_wg_tunnel_iface().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederatedPeerInfo.wg_tunnel_iface");
+    target = stream->WriteStringMaybeAliased(
+        4, this->_internal_wg_tunnel_iface(), target);
+  }
+
+  // string wg_endpoint_cidr = 5;
+  if (!this->_internal_wg_endpoint_cidr().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_wg_endpoint_cidr().data(), static_cast<int>(this->_internal_wg_endpoint_cidr().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederatedPeerInfo.wg_endpoint_cidr");
+    target = stream->WriteStringMaybeAliased(
+        5, this->_internal_wg_endpoint_cidr(), target);
+  }
+
+  // string pqc_kem_algorithm = 6;
+  if (!this->_internal_pqc_kem_algorithm().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_pqc_kem_algorithm().data(), static_cast<int>(this->_internal_pqc_kem_algorithm().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederatedPeerInfo.pqc_kem_algorithm");
+    target = stream->WriteStringMaybeAliased(
+        6, this->_internal_pqc_kem_algorithm(), target);
+  }
+
+  // string ed25519_public_key_pem = 7;
+  if (!this->_internal_ed25519_public_key_pem().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_ed25519_public_key_pem().data(), static_cast<int>(this->_internal_ed25519_public_key_pem().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederatedPeerInfo.ed25519_public_key_pem");
+    target = stream->WriteStringMaybeAliased(
+        7, this->_internal_ed25519_public_key_pem(), target);
+  }
+
+  // bool online = 8;
+  if (this->_internal_online() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(8, this->_internal_online(), target);
+  }
+
+  // uint64 last_sync_ns = 9;
+  if (this->_internal_last_sync_ns() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt64ToArray(9, this->_internal_last_sync_ns(), target);
+  }
+
+  // uint64 vaccines_exchanged = 10;
+  if (this->_internal_vaccines_exchanged() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt64ToArray(10, this->_internal_vaccines_exchanged(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:sentinel.nexus.FederatedPeerInfo)
+  return target;
+}
+
+size_t FederatedPeerInfo::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:sentinel.nexus.FederatedPeerInfo)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // string site_id = 1;
+  if (!this->_internal_site_id().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_site_id());
+  }
+
+  // string role = 2;
+  if (!this->_internal_role().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_role());
+  }
+
+  // string endpoint = 3;
+  if (!this->_internal_endpoint().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_endpoint());
+  }
+
+  // string wg_tunnel_iface = 4;
+  if (!this->_internal_wg_tunnel_iface().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_wg_tunnel_iface());
+  }
+
+  // string wg_endpoint_cidr = 5;
+  if (!this->_internal_wg_endpoint_cidr().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_wg_endpoint_cidr());
+  }
+
+  // string pqc_kem_algorithm = 6;
+  if (!this->_internal_pqc_kem_algorithm().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_pqc_kem_algorithm());
+  }
+
+  // string ed25519_public_key_pem = 7;
+  if (!this->_internal_ed25519_public_key_pem().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_ed25519_public_key_pem());
+  }
+
+  // uint64 last_sync_ns = 9;
+  if (this->_internal_last_sync_ns() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_last_sync_ns());
+  }
+
+  // uint64 vaccines_exchanged = 10;
+  if (this->_internal_vaccines_exchanged() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_vaccines_exchanged());
+  }
+
+  // bool online = 8;
+  if (this->_internal_online() != 0) {
+    total_size += 1 + 1;
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData FederatedPeerInfo::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    FederatedPeerInfo::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*FederatedPeerInfo::GetClassData() const { return &_class_data_; }
+
+
+void FederatedPeerInfo::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<FederatedPeerInfo*>(&to_msg);
+  auto& from = static_cast<const FederatedPeerInfo&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:sentinel.nexus.FederatedPeerInfo)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (!from._internal_site_id().empty()) {
+    _this->_internal_set_site_id(from._internal_site_id());
+  }
+  if (!from._internal_role().empty()) {
+    _this->_internal_set_role(from._internal_role());
+  }
+  if (!from._internal_endpoint().empty()) {
+    _this->_internal_set_endpoint(from._internal_endpoint());
+  }
+  if (!from._internal_wg_tunnel_iface().empty()) {
+    _this->_internal_set_wg_tunnel_iface(from._internal_wg_tunnel_iface());
+  }
+  if (!from._internal_wg_endpoint_cidr().empty()) {
+    _this->_internal_set_wg_endpoint_cidr(from._internal_wg_endpoint_cidr());
+  }
+  if (!from._internal_pqc_kem_algorithm().empty()) {
+    _this->_internal_set_pqc_kem_algorithm(from._internal_pqc_kem_algorithm());
+  }
+  if (!from._internal_ed25519_public_key_pem().empty()) {
+    _this->_internal_set_ed25519_public_key_pem(from._internal_ed25519_public_key_pem());
+  }
+  if (from._internal_last_sync_ns() != 0) {
+    _this->_internal_set_last_sync_ns(from._internal_last_sync_ns());
+  }
+  if (from._internal_vaccines_exchanged() != 0) {
+    _this->_internal_set_vaccines_exchanged(from._internal_vaccines_exchanged());
+  }
+  if (from._internal_online() != 0) {
+    _this->_internal_set_online(from._internal_online());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void FederatedPeerInfo::CopyFrom(const FederatedPeerInfo& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:sentinel.nexus.FederatedPeerInfo)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool FederatedPeerInfo::IsInitialized() const {
+  return true;
+}
+
+void FederatedPeerInfo::InternalSwap(FederatedPeerInfo* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.site_id_, lhs_arena,
+      &other->_impl_.site_id_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.role_, lhs_arena,
+      &other->_impl_.role_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.endpoint_, lhs_arena,
+      &other->_impl_.endpoint_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.wg_tunnel_iface_, lhs_arena,
+      &other->_impl_.wg_tunnel_iface_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.wg_endpoint_cidr_, lhs_arena,
+      &other->_impl_.wg_endpoint_cidr_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.pqc_kem_algorithm_, lhs_arena,
+      &other->_impl_.pqc_kem_algorithm_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.ed25519_public_key_pem_, lhs_arena,
+      &other->_impl_.ed25519_public_key_pem_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(FederatedPeerInfo, _impl_.online_)
+      + sizeof(FederatedPeerInfo::_impl_.online_)
+      - PROTOBUF_FIELD_OFFSET(FederatedPeerInfo, _impl_.last_sync_ns_)>(
+          reinterpret_cast<char*>(&_impl_.last_sync_ns_),
+          reinterpret_cast<char*>(&other->_impl_.last_sync_ns_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata FederatedPeerInfo::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_intelligence_2eproto_getter, &descriptor_table_intelligence_2eproto_once,
+      file_level_metadata_intelligence_2eproto[9]);
+}
+
+// ===================================================================
+
+class FederatedVaccinePacket::_Internal {
+ public:
+};
+
+FederatedVaccinePacket::FederatedVaccinePacket(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:sentinel.nexus.FederatedVaccinePacket)
+}
+FederatedVaccinePacket::FederatedVaccinePacket(const FederatedVaccinePacket& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  FederatedVaccinePacket* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.blocked_ips_){from._impl_.blocked_ips_}
+    , decltype(_impl_.mitre_technique_ids_){from._impl_.mitre_technique_ids_}
+    , decltype(_impl_.vaccine_id_){}
+    , decltype(_impl_.origin_site_id_){}
+    , decltype(_impl_.threat_category_){}
+    , decltype(_impl_.ota_model_slot_){}
+    , decltype(_impl_.ota_model_version_){}
+    , decltype(_impl_.ota_model_sha256_){}
+    , decltype(_impl_.pqc_kem_ciphertext_){}
+    , decltype(_impl_.ed25519_signature_){}
+    , decltype(_impl_.timestamp_ns_){}
+    , decltype(_impl_.confidence_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.vaccine_id_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.vaccine_id_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_vaccine_id().empty()) {
+    _this->_impl_.vaccine_id_.Set(from._internal_vaccine_id(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.origin_site_id_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.origin_site_id_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_origin_site_id().empty()) {
+    _this->_impl_.origin_site_id_.Set(from._internal_origin_site_id(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.threat_category_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.threat_category_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_threat_category().empty()) {
+    _this->_impl_.threat_category_.Set(from._internal_threat_category(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.ota_model_slot_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.ota_model_slot_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_ota_model_slot().empty()) {
+    _this->_impl_.ota_model_slot_.Set(from._internal_ota_model_slot(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.ota_model_version_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.ota_model_version_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_ota_model_version().empty()) {
+    _this->_impl_.ota_model_version_.Set(from._internal_ota_model_version(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.ota_model_sha256_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.ota_model_sha256_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_ota_model_sha256().empty()) {
+    _this->_impl_.ota_model_sha256_.Set(from._internal_ota_model_sha256(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.pqc_kem_ciphertext_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.pqc_kem_ciphertext_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_pqc_kem_ciphertext().empty()) {
+    _this->_impl_.pqc_kem_ciphertext_.Set(from._internal_pqc_kem_ciphertext(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.ed25519_signature_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.ed25519_signature_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_ed25519_signature().empty()) {
+    _this->_impl_.ed25519_signature_.Set(from._internal_ed25519_signature(), 
+      _this->GetArenaForAllocation());
+  }
+  ::memcpy(&_impl_.timestamp_ns_, &from._impl_.timestamp_ns_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.confidence_) -
+    reinterpret_cast<char*>(&_impl_.timestamp_ns_)) + sizeof(_impl_.confidence_));
+  // @@protoc_insertion_point(copy_constructor:sentinel.nexus.FederatedVaccinePacket)
+}
+
+inline void FederatedVaccinePacket::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.blocked_ips_){arena}
+    , decltype(_impl_.mitre_technique_ids_){arena}
+    , decltype(_impl_.vaccine_id_){}
+    , decltype(_impl_.origin_site_id_){}
+    , decltype(_impl_.threat_category_){}
+    , decltype(_impl_.ota_model_slot_){}
+    , decltype(_impl_.ota_model_version_){}
+    , decltype(_impl_.ota_model_sha256_){}
+    , decltype(_impl_.pqc_kem_ciphertext_){}
+    , decltype(_impl_.ed25519_signature_){}
+    , decltype(_impl_.timestamp_ns_){uint64_t{0u}}
+    , decltype(_impl_.confidence_){0}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+  _impl_.vaccine_id_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.vaccine_id_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.origin_site_id_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.origin_site_id_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.threat_category_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.threat_category_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.ota_model_slot_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.ota_model_slot_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.ota_model_version_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.ota_model_version_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.ota_model_sha256_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.ota_model_sha256_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.pqc_kem_ciphertext_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.pqc_kem_ciphertext_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.ed25519_signature_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.ed25519_signature_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+FederatedVaccinePacket::~FederatedVaccinePacket() {
+  // @@protoc_insertion_point(destructor:sentinel.nexus.FederatedVaccinePacket)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void FederatedVaccinePacket::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.blocked_ips_.~RepeatedPtrField();
+  _impl_.mitre_technique_ids_.~RepeatedPtrField();
+  _impl_.vaccine_id_.Destroy();
+  _impl_.origin_site_id_.Destroy();
+  _impl_.threat_category_.Destroy();
+  _impl_.ota_model_slot_.Destroy();
+  _impl_.ota_model_version_.Destroy();
+  _impl_.ota_model_sha256_.Destroy();
+  _impl_.pqc_kem_ciphertext_.Destroy();
+  _impl_.ed25519_signature_.Destroy();
+}
+
+void FederatedVaccinePacket::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void FederatedVaccinePacket::Clear() {
+// @@protoc_insertion_point(message_clear_start:sentinel.nexus.FederatedVaccinePacket)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.blocked_ips_.Clear();
+  _impl_.mitre_technique_ids_.Clear();
+  _impl_.vaccine_id_.ClearToEmpty();
+  _impl_.origin_site_id_.ClearToEmpty();
+  _impl_.threat_category_.ClearToEmpty();
+  _impl_.ota_model_slot_.ClearToEmpty();
+  _impl_.ota_model_version_.ClearToEmpty();
+  _impl_.ota_model_sha256_.ClearToEmpty();
+  _impl_.pqc_kem_ciphertext_.ClearToEmpty();
+  _impl_.ed25519_signature_.ClearToEmpty();
+  ::memset(&_impl_.timestamp_ns_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.confidence_) -
+      reinterpret_cast<char*>(&_impl_.timestamp_ns_)) + sizeof(_impl_.confidence_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* FederatedVaccinePacket::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // string vaccine_id = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          auto str = _internal_mutable_vaccine_id();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederatedVaccinePacket.vaccine_id"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string origin_site_id = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          auto str = _internal_mutable_origin_site_id();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederatedVaccinePacket.origin_site_id"));
+        } else
+          goto handle_unusual;
+        continue;
+      // uint64 timestamp_ns = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 24)) {
+          _impl_.timestamp_ns_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // repeated string blocked_ips = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 34)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            auto str = _internal_add_blocked_ips();
+            ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+            CHK_(ptr);
+            CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederatedVaccinePacket.blocked_ips"));
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<34>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
+      // repeated string mitre_technique_ids = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 42)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            auto str = _internal_add_mitre_technique_ids();
+            ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+            CHK_(ptr);
+            CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederatedVaccinePacket.mitre_technique_ids"));
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<42>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
+      // string threat_category = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 50)) {
+          auto str = _internal_mutable_threat_category();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederatedVaccinePacket.threat_category"));
+        } else
+          goto handle_unusual;
+        continue;
+      // float confidence = 7;
+      case 7:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 61)) {
+          _impl_.confidence_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // string ota_model_slot = 8;
+      case 8:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 66)) {
+          auto str = _internal_mutable_ota_model_slot();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederatedVaccinePacket.ota_model_slot"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string ota_model_version = 9;
+      case 9:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 74)) {
+          auto str = _internal_mutable_ota_model_version();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederatedVaccinePacket.ota_model_version"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string ota_model_sha256 = 10;
+      case 10:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 82)) {
+          auto str = _internal_mutable_ota_model_sha256();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederatedVaccinePacket.ota_model_sha256"));
+        } else
+          goto handle_unusual;
+        continue;
+      // bytes pqc_kem_ciphertext = 11;
+      case 11:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 90)) {
+          auto str = _internal_mutable_pqc_kem_ciphertext();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bytes ed25519_signature = 12;
+      case 12:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 98)) {
+          auto str = _internal_mutable_ed25519_signature();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* FederatedVaccinePacket::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:sentinel.nexus.FederatedVaccinePacket)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string vaccine_id = 1;
+  if (!this->_internal_vaccine_id().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_vaccine_id().data(), static_cast<int>(this->_internal_vaccine_id().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederatedVaccinePacket.vaccine_id");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_vaccine_id(), target);
+  }
+
+  // string origin_site_id = 2;
+  if (!this->_internal_origin_site_id().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_origin_site_id().data(), static_cast<int>(this->_internal_origin_site_id().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederatedVaccinePacket.origin_site_id");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_origin_site_id(), target);
+  }
+
+  // uint64 timestamp_ns = 3;
+  if (this->_internal_timestamp_ns() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt64ToArray(3, this->_internal_timestamp_ns(), target);
+  }
+
+  // repeated string blocked_ips = 4;
+  for (int i = 0, n = this->_internal_blocked_ips_size(); i < n; i++) {
+    const auto& s = this->_internal_blocked_ips(i);
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      s.data(), static_cast<int>(s.length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederatedVaccinePacket.blocked_ips");
+    target = stream->WriteString(4, s, target);
+  }
+
+  // repeated string mitre_technique_ids = 5;
+  for (int i = 0, n = this->_internal_mitre_technique_ids_size(); i < n; i++) {
+    const auto& s = this->_internal_mitre_technique_ids(i);
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      s.data(), static_cast<int>(s.length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederatedVaccinePacket.mitre_technique_ids");
+    target = stream->WriteString(5, s, target);
+  }
+
+  // string threat_category = 6;
+  if (!this->_internal_threat_category().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_threat_category().data(), static_cast<int>(this->_internal_threat_category().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederatedVaccinePacket.threat_category");
+    target = stream->WriteStringMaybeAliased(
+        6, this->_internal_threat_category(), target);
+  }
+
+  // float confidence = 7;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_confidence = this->_internal_confidence();
+  uint32_t raw_confidence;
+  memcpy(&raw_confidence, &tmp_confidence, sizeof(tmp_confidence));
+  if (raw_confidence != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(7, this->_internal_confidence(), target);
+  }
+
+  // string ota_model_slot = 8;
+  if (!this->_internal_ota_model_slot().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_ota_model_slot().data(), static_cast<int>(this->_internal_ota_model_slot().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederatedVaccinePacket.ota_model_slot");
+    target = stream->WriteStringMaybeAliased(
+        8, this->_internal_ota_model_slot(), target);
+  }
+
+  // string ota_model_version = 9;
+  if (!this->_internal_ota_model_version().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_ota_model_version().data(), static_cast<int>(this->_internal_ota_model_version().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederatedVaccinePacket.ota_model_version");
+    target = stream->WriteStringMaybeAliased(
+        9, this->_internal_ota_model_version(), target);
+  }
+
+  // string ota_model_sha256 = 10;
+  if (!this->_internal_ota_model_sha256().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_ota_model_sha256().data(), static_cast<int>(this->_internal_ota_model_sha256().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederatedVaccinePacket.ota_model_sha256");
+    target = stream->WriteStringMaybeAliased(
+        10, this->_internal_ota_model_sha256(), target);
+  }
+
+  // bytes pqc_kem_ciphertext = 11;
+  if (!this->_internal_pqc_kem_ciphertext().empty()) {
+    target = stream->WriteBytesMaybeAliased(
+        11, this->_internal_pqc_kem_ciphertext(), target);
+  }
+
+  // bytes ed25519_signature = 12;
+  if (!this->_internal_ed25519_signature().empty()) {
+    target = stream->WriteBytesMaybeAliased(
+        12, this->_internal_ed25519_signature(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:sentinel.nexus.FederatedVaccinePacket)
+  return target;
+}
+
+size_t FederatedVaccinePacket::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:sentinel.nexus.FederatedVaccinePacket)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // repeated string blocked_ips = 4;
+  total_size += 1 *
+      ::PROTOBUF_NAMESPACE_ID::internal::FromIntSize(_impl_.blocked_ips_.size());
+  for (int i = 0, n = _impl_.blocked_ips_.size(); i < n; i++) {
+    total_size += ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+      _impl_.blocked_ips_.Get(i));
+  }
+
+  // repeated string mitre_technique_ids = 5;
+  total_size += 1 *
+      ::PROTOBUF_NAMESPACE_ID::internal::FromIntSize(_impl_.mitre_technique_ids_.size());
+  for (int i = 0, n = _impl_.mitre_technique_ids_.size(); i < n; i++) {
+    total_size += ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+      _impl_.mitre_technique_ids_.Get(i));
+  }
+
+  // string vaccine_id = 1;
+  if (!this->_internal_vaccine_id().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_vaccine_id());
+  }
+
+  // string origin_site_id = 2;
+  if (!this->_internal_origin_site_id().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_origin_site_id());
+  }
+
+  // string threat_category = 6;
+  if (!this->_internal_threat_category().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_threat_category());
+  }
+
+  // string ota_model_slot = 8;
+  if (!this->_internal_ota_model_slot().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_ota_model_slot());
+  }
+
+  // string ota_model_version = 9;
+  if (!this->_internal_ota_model_version().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_ota_model_version());
+  }
+
+  // string ota_model_sha256 = 10;
+  if (!this->_internal_ota_model_sha256().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_ota_model_sha256());
+  }
+
+  // bytes pqc_kem_ciphertext = 11;
+  if (!this->_internal_pqc_kem_ciphertext().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::BytesSize(
+        this->_internal_pqc_kem_ciphertext());
+  }
+
+  // bytes ed25519_signature = 12;
+  if (!this->_internal_ed25519_signature().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::BytesSize(
+        this->_internal_ed25519_signature());
+  }
+
+  // uint64 timestamp_ns = 3;
+  if (this->_internal_timestamp_ns() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_timestamp_ns());
+  }
+
+  // float confidence = 7;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_confidence = this->_internal_confidence();
+  uint32_t raw_confidence;
+  memcpy(&raw_confidence, &tmp_confidence, sizeof(tmp_confidence));
+  if (raw_confidence != 0) {
+    total_size += 1 + 4;
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData FederatedVaccinePacket::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    FederatedVaccinePacket::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*FederatedVaccinePacket::GetClassData() const { return &_class_data_; }
+
+
+void FederatedVaccinePacket::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<FederatedVaccinePacket*>(&to_msg);
+  auto& from = static_cast<const FederatedVaccinePacket&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:sentinel.nexus.FederatedVaccinePacket)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  _this->_impl_.blocked_ips_.MergeFrom(from._impl_.blocked_ips_);
+  _this->_impl_.mitre_technique_ids_.MergeFrom(from._impl_.mitre_technique_ids_);
+  if (!from._internal_vaccine_id().empty()) {
+    _this->_internal_set_vaccine_id(from._internal_vaccine_id());
+  }
+  if (!from._internal_origin_site_id().empty()) {
+    _this->_internal_set_origin_site_id(from._internal_origin_site_id());
+  }
+  if (!from._internal_threat_category().empty()) {
+    _this->_internal_set_threat_category(from._internal_threat_category());
+  }
+  if (!from._internal_ota_model_slot().empty()) {
+    _this->_internal_set_ota_model_slot(from._internal_ota_model_slot());
+  }
+  if (!from._internal_ota_model_version().empty()) {
+    _this->_internal_set_ota_model_version(from._internal_ota_model_version());
+  }
+  if (!from._internal_ota_model_sha256().empty()) {
+    _this->_internal_set_ota_model_sha256(from._internal_ota_model_sha256());
+  }
+  if (!from._internal_pqc_kem_ciphertext().empty()) {
+    _this->_internal_set_pqc_kem_ciphertext(from._internal_pqc_kem_ciphertext());
+  }
+  if (!from._internal_ed25519_signature().empty()) {
+    _this->_internal_set_ed25519_signature(from._internal_ed25519_signature());
+  }
+  if (from._internal_timestamp_ns() != 0) {
+    _this->_internal_set_timestamp_ns(from._internal_timestamp_ns());
+  }
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_confidence = from._internal_confidence();
+  uint32_t raw_confidence;
+  memcpy(&raw_confidence, &tmp_confidence, sizeof(tmp_confidence));
+  if (raw_confidence != 0) {
+    _this->_internal_set_confidence(from._internal_confidence());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void FederatedVaccinePacket::CopyFrom(const FederatedVaccinePacket& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:sentinel.nexus.FederatedVaccinePacket)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool FederatedVaccinePacket::IsInitialized() const {
+  return true;
+}
+
+void FederatedVaccinePacket::InternalSwap(FederatedVaccinePacket* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  _impl_.blocked_ips_.InternalSwap(&other->_impl_.blocked_ips_);
+  _impl_.mitre_technique_ids_.InternalSwap(&other->_impl_.mitre_technique_ids_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.vaccine_id_, lhs_arena,
+      &other->_impl_.vaccine_id_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.origin_site_id_, lhs_arena,
+      &other->_impl_.origin_site_id_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.threat_category_, lhs_arena,
+      &other->_impl_.threat_category_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.ota_model_slot_, lhs_arena,
+      &other->_impl_.ota_model_slot_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.ota_model_version_, lhs_arena,
+      &other->_impl_.ota_model_version_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.ota_model_sha256_, lhs_arena,
+      &other->_impl_.ota_model_sha256_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.pqc_kem_ciphertext_, lhs_arena,
+      &other->_impl_.pqc_kem_ciphertext_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.ed25519_signature_, lhs_arena,
+      &other->_impl_.ed25519_signature_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(FederatedVaccinePacket, _impl_.confidence_)
+      + sizeof(FederatedVaccinePacket::_impl_.confidence_)
+      - PROTOBUF_FIELD_OFFSET(FederatedVaccinePacket, _impl_.timestamp_ns_)>(
+          reinterpret_cast<char*>(&_impl_.timestamp_ns_),
+          reinterpret_cast<char*>(&other->_impl_.timestamp_ns_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata FederatedVaccinePacket::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_intelligence_2eproto_getter, &descriptor_table_intelligence_2eproto_once,
+      file_level_metadata_intelligence_2eproto[10]);
+}
+
+// ===================================================================
+
+class FederationSyncRequest::_Internal {
+ public:
+};
+
+FederationSyncRequest::FederationSyncRequest(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:sentinel.nexus.FederationSyncRequest)
+}
+FederationSyncRequest::FederationSyncRequest(const FederationSyncRequest& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  FederationSyncRequest* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.vaccines_){from._impl_.vaccines_}
+    , decltype(_impl_.site_id_){}
+    , decltype(_impl_.site_role_){}
+    , decltype(_impl_.pqc_kem_ciphertext_){}
+    , decltype(_impl_.peer_ed25519_pub_pem_){}
+    , decltype(_impl_.since_timestamp_ns_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.site_id_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.site_id_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_site_id().empty()) {
+    _this->_impl_.site_id_.Set(from._internal_site_id(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.site_role_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.site_role_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_site_role().empty()) {
+    _this->_impl_.site_role_.Set(from._internal_site_role(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.pqc_kem_ciphertext_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.pqc_kem_ciphertext_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_pqc_kem_ciphertext().empty()) {
+    _this->_impl_.pqc_kem_ciphertext_.Set(from._internal_pqc_kem_ciphertext(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.peer_ed25519_pub_pem_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.peer_ed25519_pub_pem_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_peer_ed25519_pub_pem().empty()) {
+    _this->_impl_.peer_ed25519_pub_pem_.Set(from._internal_peer_ed25519_pub_pem(), 
+      _this->GetArenaForAllocation());
+  }
+  _this->_impl_.since_timestamp_ns_ = from._impl_.since_timestamp_ns_;
+  // @@protoc_insertion_point(copy_constructor:sentinel.nexus.FederationSyncRequest)
+}
+
+inline void FederationSyncRequest::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.vaccines_){arena}
+    , decltype(_impl_.site_id_){}
+    , decltype(_impl_.site_role_){}
+    , decltype(_impl_.pqc_kem_ciphertext_){}
+    , decltype(_impl_.peer_ed25519_pub_pem_){}
+    , decltype(_impl_.since_timestamp_ns_){uint64_t{0u}}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+  _impl_.site_id_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.site_id_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.site_role_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.site_role_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.pqc_kem_ciphertext_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.pqc_kem_ciphertext_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.peer_ed25519_pub_pem_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.peer_ed25519_pub_pem_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+FederationSyncRequest::~FederationSyncRequest() {
+  // @@protoc_insertion_point(destructor:sentinel.nexus.FederationSyncRequest)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void FederationSyncRequest::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.vaccines_.~RepeatedPtrField();
+  _impl_.site_id_.Destroy();
+  _impl_.site_role_.Destroy();
+  _impl_.pqc_kem_ciphertext_.Destroy();
+  _impl_.peer_ed25519_pub_pem_.Destroy();
+}
+
+void FederationSyncRequest::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void FederationSyncRequest::Clear() {
+// @@protoc_insertion_point(message_clear_start:sentinel.nexus.FederationSyncRequest)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.vaccines_.Clear();
+  _impl_.site_id_.ClearToEmpty();
+  _impl_.site_role_.ClearToEmpty();
+  _impl_.pqc_kem_ciphertext_.ClearToEmpty();
+  _impl_.peer_ed25519_pub_pem_.ClearToEmpty();
+  _impl_.since_timestamp_ns_ = uint64_t{0u};
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* FederationSyncRequest::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // string site_id = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          auto str = _internal_mutable_site_id();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederationSyncRequest.site_id"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string site_role = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          auto str = _internal_mutable_site_role();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederationSyncRequest.site_role"));
+        } else
+          goto handle_unusual;
+        continue;
+      // uint64 since_timestamp_ns = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 24)) {
+          _impl_.since_timestamp_ns_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bytes pqc_kem_ciphertext = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 34)) {
+          auto str = _internal_mutable_pqc_kem_ciphertext();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // string peer_ed25519_pub_pem = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 42)) {
+          auto str = _internal_mutable_peer_ed25519_pub_pem();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederationSyncRequest.peer_ed25519_pub_pem"));
+        } else
+          goto handle_unusual;
+        continue;
+      // repeated .sentinel.nexus.FederatedVaccinePacket vaccines = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 50)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            ptr = ctx->ParseMessage(_internal_add_vaccines(), ptr);
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<50>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* FederationSyncRequest::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:sentinel.nexus.FederationSyncRequest)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // string site_id = 1;
+  if (!this->_internal_site_id().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_site_id().data(), static_cast<int>(this->_internal_site_id().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederationSyncRequest.site_id");
+    target = stream->WriteStringMaybeAliased(
+        1, this->_internal_site_id(), target);
+  }
+
+  // string site_role = 2;
+  if (!this->_internal_site_role().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_site_role().data(), static_cast<int>(this->_internal_site_role().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederationSyncRequest.site_role");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_site_role(), target);
+  }
+
+  // uint64 since_timestamp_ns = 3;
+  if (this->_internal_since_timestamp_ns() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt64ToArray(3, this->_internal_since_timestamp_ns(), target);
+  }
+
+  // bytes pqc_kem_ciphertext = 4;
+  if (!this->_internal_pqc_kem_ciphertext().empty()) {
+    target = stream->WriteBytesMaybeAliased(
+        4, this->_internal_pqc_kem_ciphertext(), target);
+  }
+
+  // string peer_ed25519_pub_pem = 5;
+  if (!this->_internal_peer_ed25519_pub_pem().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_peer_ed25519_pub_pem().data(), static_cast<int>(this->_internal_peer_ed25519_pub_pem().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederationSyncRequest.peer_ed25519_pub_pem");
+    target = stream->WriteStringMaybeAliased(
+        5, this->_internal_peer_ed25519_pub_pem(), target);
+  }
+
+  // repeated .sentinel.nexus.FederatedVaccinePacket vaccines = 6;
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_vaccines_size()); i < n; i++) {
+    const auto& repfield = this->_internal_vaccines(i);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+        InternalWriteMessage(6, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:sentinel.nexus.FederationSyncRequest)
+  return target;
+}
+
+size_t FederationSyncRequest::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:sentinel.nexus.FederationSyncRequest)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // repeated .sentinel.nexus.FederatedVaccinePacket vaccines = 6;
+  total_size += 1UL * this->_internal_vaccines_size();
+  for (const auto& msg : this->_impl_.vaccines_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
+  }
+
+  // string site_id = 1;
+  if (!this->_internal_site_id().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_site_id());
+  }
+
+  // string site_role = 2;
+  if (!this->_internal_site_role().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_site_role());
+  }
+
+  // bytes pqc_kem_ciphertext = 4;
+  if (!this->_internal_pqc_kem_ciphertext().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::BytesSize(
+        this->_internal_pqc_kem_ciphertext());
+  }
+
+  // string peer_ed25519_pub_pem = 5;
+  if (!this->_internal_peer_ed25519_pub_pem().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_peer_ed25519_pub_pem());
+  }
+
+  // uint64 since_timestamp_ns = 3;
+  if (this->_internal_since_timestamp_ns() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_since_timestamp_ns());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData FederationSyncRequest::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    FederationSyncRequest::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*FederationSyncRequest::GetClassData() const { return &_class_data_; }
+
+
+void FederationSyncRequest::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<FederationSyncRequest*>(&to_msg);
+  auto& from = static_cast<const FederationSyncRequest&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:sentinel.nexus.FederationSyncRequest)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  _this->_impl_.vaccines_.MergeFrom(from._impl_.vaccines_);
+  if (!from._internal_site_id().empty()) {
+    _this->_internal_set_site_id(from._internal_site_id());
+  }
+  if (!from._internal_site_role().empty()) {
+    _this->_internal_set_site_role(from._internal_site_role());
+  }
+  if (!from._internal_pqc_kem_ciphertext().empty()) {
+    _this->_internal_set_pqc_kem_ciphertext(from._internal_pqc_kem_ciphertext());
+  }
+  if (!from._internal_peer_ed25519_pub_pem().empty()) {
+    _this->_internal_set_peer_ed25519_pub_pem(from._internal_peer_ed25519_pub_pem());
+  }
+  if (from._internal_since_timestamp_ns() != 0) {
+    _this->_internal_set_since_timestamp_ns(from._internal_since_timestamp_ns());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void FederationSyncRequest::CopyFrom(const FederationSyncRequest& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:sentinel.nexus.FederationSyncRequest)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool FederationSyncRequest::IsInitialized() const {
+  return true;
+}
+
+void FederationSyncRequest::InternalSwap(FederationSyncRequest* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  _impl_.vaccines_.InternalSwap(&other->_impl_.vaccines_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.site_id_, lhs_arena,
+      &other->_impl_.site_id_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.site_role_, lhs_arena,
+      &other->_impl_.site_role_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.pqc_kem_ciphertext_, lhs_arena,
+      &other->_impl_.pqc_kem_ciphertext_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.peer_ed25519_pub_pem_, lhs_arena,
+      &other->_impl_.peer_ed25519_pub_pem_, rhs_arena
+  );
+  swap(_impl_.since_timestamp_ns_, other->_impl_.since_timestamp_ns_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata FederationSyncRequest::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_intelligence_2eproto_getter, &descriptor_table_intelligence_2eproto_once,
+      file_level_metadata_intelligence_2eproto[11]);
+}
+
+// ===================================================================
+
+class FederationSyncResponse::_Internal {
+ public:
+};
+
+FederationSyncResponse::FederationSyncResponse(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:sentinel.nexus.FederationSyncResponse)
+}
+FederationSyncResponse::FederationSyncResponse(const FederationSyncResponse& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  FederationSyncResponse* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.vaccines_){from._impl_.vaccines_}
+    , decltype(_impl_.parent_site_id_){}
+    , decltype(_impl_.pqc_kem_shared_digest_){}
+    , decltype(_impl_.parent_ed25519_pub_pem_){}
+    , decltype(_impl_.accepted_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  _impl_.parent_site_id_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.parent_site_id_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_parent_site_id().empty()) {
+    _this->_impl_.parent_site_id_.Set(from._internal_parent_site_id(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.pqc_kem_shared_digest_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.pqc_kem_shared_digest_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_pqc_kem_shared_digest().empty()) {
+    _this->_impl_.pqc_kem_shared_digest_.Set(from._internal_pqc_kem_shared_digest(), 
+      _this->GetArenaForAllocation());
+  }
+  _impl_.parent_ed25519_pub_pem_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.parent_ed25519_pub_pem_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (!from._internal_parent_ed25519_pub_pem().empty()) {
+    _this->_impl_.parent_ed25519_pub_pem_.Set(from._internal_parent_ed25519_pub_pem(), 
+      _this->GetArenaForAllocation());
+  }
+  _this->_impl_.accepted_ = from._impl_.accepted_;
+  // @@protoc_insertion_point(copy_constructor:sentinel.nexus.FederationSyncResponse)
+}
+
+inline void FederationSyncResponse::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.vaccines_){arena}
+    , decltype(_impl_.parent_site_id_){}
+    , decltype(_impl_.pqc_kem_shared_digest_){}
+    , decltype(_impl_.parent_ed25519_pub_pem_){}
+    , decltype(_impl_.accepted_){false}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+  _impl_.parent_site_id_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.parent_site_id_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.pqc_kem_shared_digest_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.pqc_kem_shared_digest_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  _impl_.parent_ed25519_pub_pem_.InitDefault();
+  #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+    _impl_.parent_ed25519_pub_pem_.Set("", GetArenaForAllocation());
+  #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+}
+
+FederationSyncResponse::~FederationSyncResponse() {
+  // @@protoc_insertion_point(destructor:sentinel.nexus.FederationSyncResponse)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void FederationSyncResponse::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.vaccines_.~RepeatedPtrField();
+  _impl_.parent_site_id_.Destroy();
+  _impl_.pqc_kem_shared_digest_.Destroy();
+  _impl_.parent_ed25519_pub_pem_.Destroy();
+}
+
+void FederationSyncResponse::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void FederationSyncResponse::Clear() {
+// @@protoc_insertion_point(message_clear_start:sentinel.nexus.FederationSyncResponse)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.vaccines_.Clear();
+  _impl_.parent_site_id_.ClearToEmpty();
+  _impl_.pqc_kem_shared_digest_.ClearToEmpty();
+  _impl_.parent_ed25519_pub_pem_.ClearToEmpty();
+  _impl_.accepted_ = false;
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* FederationSyncResponse::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // bool accepted = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          _impl_.accepted_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // string parent_site_id = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          auto str = _internal_mutable_parent_site_id();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederationSyncResponse.parent_site_id"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string pqc_kem_shared_digest = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 26)) {
+          auto str = _internal_mutable_pqc_kem_shared_digest();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederationSyncResponse.pqc_kem_shared_digest"));
+        } else
+          goto handle_unusual;
+        continue;
+      // string parent_ed25519_pub_pem = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 34)) {
+          auto str = _internal_mutable_parent_ed25519_pub_pem();
+          ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+          CHK_(ptr);
+          CHK_(::_pbi::VerifyUTF8(str, "sentinel.nexus.FederationSyncResponse.parent_ed25519_pub_pem"));
+        } else
+          goto handle_unusual;
+        continue;
+      // repeated .sentinel.nexus.FederatedVaccinePacket vaccines = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 42)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            ptr = ctx->ParseMessage(_internal_add_vaccines(), ptr);
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<42>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* FederationSyncResponse::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:sentinel.nexus.FederationSyncResponse)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // bool accepted = 1;
+  if (this->_internal_accepted() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(1, this->_internal_accepted(), target);
+  }
+
+  // string parent_site_id = 2;
+  if (!this->_internal_parent_site_id().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_parent_site_id().data(), static_cast<int>(this->_internal_parent_site_id().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederationSyncResponse.parent_site_id");
+    target = stream->WriteStringMaybeAliased(
+        2, this->_internal_parent_site_id(), target);
+  }
+
+  // string pqc_kem_shared_digest = 3;
+  if (!this->_internal_pqc_kem_shared_digest().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_pqc_kem_shared_digest().data(), static_cast<int>(this->_internal_pqc_kem_shared_digest().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederationSyncResponse.pqc_kem_shared_digest");
+    target = stream->WriteStringMaybeAliased(
+        3, this->_internal_pqc_kem_shared_digest(), target);
+  }
+
+  // string parent_ed25519_pub_pem = 4;
+  if (!this->_internal_parent_ed25519_pub_pem().empty()) {
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
+      this->_internal_parent_ed25519_pub_pem().data(), static_cast<int>(this->_internal_parent_ed25519_pub_pem().length()),
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
+      "sentinel.nexus.FederationSyncResponse.parent_ed25519_pub_pem");
+    target = stream->WriteStringMaybeAliased(
+        4, this->_internal_parent_ed25519_pub_pem(), target);
+  }
+
+  // repeated .sentinel.nexus.FederatedVaccinePacket vaccines = 5;
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_vaccines_size()); i < n; i++) {
+    const auto& repfield = this->_internal_vaccines(i);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+        InternalWriteMessage(5, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:sentinel.nexus.FederationSyncResponse)
+  return target;
+}
+
+size_t FederationSyncResponse::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:sentinel.nexus.FederationSyncResponse)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // repeated .sentinel.nexus.FederatedVaccinePacket vaccines = 5;
+  total_size += 1UL * this->_internal_vaccines_size();
+  for (const auto& msg : this->_impl_.vaccines_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
+  }
+
+  // string parent_site_id = 2;
+  if (!this->_internal_parent_site_id().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_parent_site_id());
+  }
+
+  // string pqc_kem_shared_digest = 3;
+  if (!this->_internal_pqc_kem_shared_digest().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_pqc_kem_shared_digest());
+  }
+
+  // string parent_ed25519_pub_pem = 4;
+  if (!this->_internal_parent_ed25519_pub_pem().empty()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
+        this->_internal_parent_ed25519_pub_pem());
+  }
+
+  // bool accepted = 1;
+  if (this->_internal_accepted() != 0) {
+    total_size += 1 + 1;
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData FederationSyncResponse::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    FederationSyncResponse::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*FederationSyncResponse::GetClassData() const { return &_class_data_; }
+
+
+void FederationSyncResponse::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<FederationSyncResponse*>(&to_msg);
+  auto& from = static_cast<const FederationSyncResponse&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:sentinel.nexus.FederationSyncResponse)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  _this->_impl_.vaccines_.MergeFrom(from._impl_.vaccines_);
+  if (!from._internal_parent_site_id().empty()) {
+    _this->_internal_set_parent_site_id(from._internal_parent_site_id());
+  }
+  if (!from._internal_pqc_kem_shared_digest().empty()) {
+    _this->_internal_set_pqc_kem_shared_digest(from._internal_pqc_kem_shared_digest());
+  }
+  if (!from._internal_parent_ed25519_pub_pem().empty()) {
+    _this->_internal_set_parent_ed25519_pub_pem(from._internal_parent_ed25519_pub_pem());
+  }
+  if (from._internal_accepted() != 0) {
+    _this->_internal_set_accepted(from._internal_accepted());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void FederationSyncResponse::CopyFrom(const FederationSyncResponse& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:sentinel.nexus.FederationSyncResponse)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool FederationSyncResponse::IsInitialized() const {
+  return true;
+}
+
+void FederationSyncResponse::InternalSwap(FederationSyncResponse* other) {
+  using std::swap;
+  auto* lhs_arena = GetArenaForAllocation();
+  auto* rhs_arena = other->GetArenaForAllocation();
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  _impl_.vaccines_.InternalSwap(&other->_impl_.vaccines_);
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.parent_site_id_, lhs_arena,
+      &other->_impl_.parent_site_id_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.pqc_kem_shared_digest_, lhs_arena,
+      &other->_impl_.pqc_kem_shared_digest_, rhs_arena
+  );
+  ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr::InternalSwap(
+      &_impl_.parent_ed25519_pub_pem_, lhs_arena,
+      &other->_impl_.parent_ed25519_pub_pem_, rhs_arena
+  );
+  swap(_impl_.accepted_, other->_impl_.accepted_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata FederationSyncResponse::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_intelligence_2eproto_getter, &descriptor_table_intelligence_2eproto_once,
+      file_level_metadata_intelligence_2eproto[12]);
+}
+
 // @@protoc_insertion_point(namespace_scope)
 }  // namespace nexus
 }  // namespace sentinel
@@ -4348,6 +6577,22 @@ Arena::CreateMaybeMessage< ::sentinel::nexus::KillChainStage >(Arena* arena) {
 template<> PROTOBUF_NOINLINE ::sentinel::nexus::KillChainIncident*
 Arena::CreateMaybeMessage< ::sentinel::nexus::KillChainIncident >(Arena* arena) {
   return Arena::CreateMessageInternal< ::sentinel::nexus::KillChainIncident >(arena);
+}
+template<> PROTOBUF_NOINLINE ::sentinel::nexus::FederatedPeerInfo*
+Arena::CreateMaybeMessage< ::sentinel::nexus::FederatedPeerInfo >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::sentinel::nexus::FederatedPeerInfo >(arena);
+}
+template<> PROTOBUF_NOINLINE ::sentinel::nexus::FederatedVaccinePacket*
+Arena::CreateMaybeMessage< ::sentinel::nexus::FederatedVaccinePacket >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::sentinel::nexus::FederatedVaccinePacket >(arena);
+}
+template<> PROTOBUF_NOINLINE ::sentinel::nexus::FederationSyncRequest*
+Arena::CreateMaybeMessage< ::sentinel::nexus::FederationSyncRequest >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::sentinel::nexus::FederationSyncRequest >(arena);
+}
+template<> PROTOBUF_NOINLINE ::sentinel::nexus::FederationSyncResponse*
+Arena::CreateMaybeMessage< ::sentinel::nexus::FederationSyncResponse >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::sentinel::nexus::FederationSyncResponse >(arena);
 }
 PROTOBUF_NAMESPACE_CLOSE
 

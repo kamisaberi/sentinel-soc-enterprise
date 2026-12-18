@@ -76,6 +76,7 @@ sentinel-managerd: \
   /usr/lib/x86_64-linux-gnu/libyaml-cpp.so \
   /usr/lib/x86_64-linux-gnu/libssl.so \
   /usr/lib/x86_64-linux-gnu/libcrypto.so \
+  ../guard_libs/libnet_guard.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/libstdc++.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so \
@@ -124,6 +125,8 @@ sentinel-managerd: \
   /usr/lib/x86_64-linux-gnu/libabsl_malloc_internal.so \
   /usr/lib/x86_64-linux-gnu/libabsl_base.so \
   /usr/lib/x86_64-linux-gnu/libtbb.so.12 \
+  /usr/local/lib/libblackbox.so.1 \
+  /usr/local/lib/libxinfer.so.1 \
   /usr/lib/x86_64-linux-gnu/libcares.so \
   /usr/lib/x86_64-linux-gnu/libaddress_sorting.so \
   /usr/lib/x86_64-linux-gnu/libre2.so \
@@ -143,6 +146,9 @@ sentinel-managerd: \
   /usr/lib/x86_64-linux-gnu/libabsl_borrowed_fixup_buffer.so \
   /usr/lib/x86_64-linux-gnu/libabsl_debugging_internal.so \
   /usr/lib/x86_64-linux-gnu/libabsl_demangle_internal.so \
+  /usr/lib/x86_64-linux-gnu/libbpf.so.1 \
+  /usr/lib/x86_64-linux-gnu/libxdp.so.1 \
+  /usr/lib/x86_64-linux-gnu/libsqlite3.so.0 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_internal_message.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_cord_internal.so \
   /usr/lib/x86_64-linux-gnu/libabsl_crc_cord_state.so \
@@ -153,6 +159,7 @@ sentinel-managerd: \
   /usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_hwaes.so \
   /usr/lib/x86_64-linux-gnu/libabsl_random_internal_platform.so \
   /usr/lib/x86_64-linux-gnu/libabsl_demangle_rust.so \
+  /usr/lib/x86_64-linux-gnu/libelf.so.1 \
   /usr/lib/x86_64-linux-gnu/libabsl_examine_stack.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_internal_format.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_internal_nullguard.so.20260107 \
@@ -330,6 +337,8 @@ libsentinel_manager_core.a:
 
 /usr/lib/x86_64-linux-gnu/libcrypto.so:
 
+../guard_libs/libnet_guard.so:
+
 /usr/lib/gcc/x86_64-linux-gnu/15/libstdc++.so:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so:
@@ -426,6 +435,10 @@ libsentinel_manager_core.a:
 
 /usr/lib/x86_64-linux-gnu/libtbb.so.12:
 
+/usr/local/lib/libblackbox.so.1:
+
+/usr/local/lib/libxinfer.so.1:
+
 /usr/lib/x86_64-linux-gnu/libcares.so:
 
 /usr/lib/x86_64-linux-gnu/libaddress_sorting.so:
@@ -464,6 +477,12 @@ libsentinel_manager_core.a:
 
 /usr/lib/x86_64-linux-gnu/libabsl_demangle_internal.so:
 
+/usr/lib/x86_64-linux-gnu/libbpf.so.1:
+
+/usr/lib/x86_64-linux-gnu/libxdp.so.1:
+
+/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:
+
 /usr/lib/x86_64-linux-gnu/libabsl_log_internal_message.so.20260107:
 
 /usr/lib/x86_64-linux-gnu/libabsl_cord_internal.so:
@@ -483,6 +502,8 @@ libsentinel_manager_core.a:
 /usr/lib/x86_64-linux-gnu/libabsl_random_internal_platform.so:
 
 /usr/lib/x86_64-linux-gnu/libabsl_demangle_rust.so:
+
+/usr/lib/x86_64-linux-gnu/libelf.so.1:
 
 /usr/lib/x86_64-linux-gnu/libabsl_examine_stack.so.20260107:
 

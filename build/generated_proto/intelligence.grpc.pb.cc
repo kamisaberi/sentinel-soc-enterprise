@@ -152,6 +152,109 @@ IntelligenceService::Service::~Service() {
 }
 
 
+static const char* FederationService_method_names[] = {
+  "/sentinel.nexus.FederationService/RegisterFederatedPeer",
+  "/sentinel.nexus.FederationService/SyncFederatedVaccines",
+};
+
+std::unique_ptr< FederationService::Stub> FederationService::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
+  (void)options;
+  std::unique_ptr< FederationService::Stub> stub(new FederationService::Stub(channel, options));
+  return stub;
+}
+
+FederationService::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options)
+  : channel_(channel), rpcmethod_RegisterFederatedPeer_(FederationService_method_names[0], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  , rpcmethod_SyncFederatedVaccines_(FederationService_method_names[1], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  {}
+
+::grpc::Status FederationService::Stub::RegisterFederatedPeer(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo& request, ::sentinel::nexus::ResponseStatus* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::sentinel::nexus::FederatedPeerInfo, ::sentinel::nexus::ResponseStatus, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_RegisterFederatedPeer_, context, request, response);
+}
+
+void FederationService::Stub::async::RegisterFederatedPeer(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo* request, ::sentinel::nexus::ResponseStatus* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::sentinel::nexus::FederatedPeerInfo, ::sentinel::nexus::ResponseStatus, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_RegisterFederatedPeer_, context, request, response, std::move(f));
+}
+
+void FederationService::Stub::async::RegisterFederatedPeer(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo* request, ::sentinel::nexus::ResponseStatus* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_RegisterFederatedPeer_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::sentinel::nexus::ResponseStatus>* FederationService::Stub::PrepareAsyncRegisterFederatedPeerRaw(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::sentinel::nexus::ResponseStatus, ::sentinel::nexus::FederatedPeerInfo, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_RegisterFederatedPeer_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::sentinel::nexus::ResponseStatus>* FederationService::Stub::AsyncRegisterFederatedPeerRaw(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncRegisterFederatedPeerRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
+
+::grpc::Status FederationService::Stub::SyncFederatedVaccines(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest& request, ::sentinel::nexus::FederationSyncResponse* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::sentinel::nexus::FederationSyncRequest, ::sentinel::nexus::FederationSyncResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_SyncFederatedVaccines_, context, request, response);
+}
+
+void FederationService::Stub::async::SyncFederatedVaccines(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest* request, ::sentinel::nexus::FederationSyncResponse* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::sentinel::nexus::FederationSyncRequest, ::sentinel::nexus::FederationSyncResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_SyncFederatedVaccines_, context, request, response, std::move(f));
+}
+
+void FederationService::Stub::async::SyncFederatedVaccines(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest* request, ::sentinel::nexus::FederationSyncResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_SyncFederatedVaccines_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::sentinel::nexus::FederationSyncResponse>* FederationService::Stub::PrepareAsyncSyncFederatedVaccinesRaw(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::sentinel::nexus::FederationSyncResponse, ::sentinel::nexus::FederationSyncRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_SyncFederatedVaccines_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::sentinel::nexus::FederationSyncResponse>* FederationService::Stub::AsyncSyncFederatedVaccinesRaw(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncSyncFederatedVaccinesRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
+
+FederationService::Service::Service() {
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      FederationService_method_names[0],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< FederationService::Service, ::sentinel::nexus::FederatedPeerInfo, ::sentinel::nexus::ResponseStatus, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](FederationService::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::sentinel::nexus::FederatedPeerInfo* req,
+             ::sentinel::nexus::ResponseStatus* resp) {
+               return service->RegisterFederatedPeer(ctx, req, resp);
+             }, this)));
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      FederationService_method_names[1],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< FederationService::Service, ::sentinel::nexus::FederationSyncRequest, ::sentinel::nexus::FederationSyncResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](FederationService::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::sentinel::nexus::FederationSyncRequest* req,
+             ::sentinel::nexus::FederationSyncResponse* resp) {
+               return service->SyncFederatedVaccines(ctx, req, resp);
+             }, this)));
+}
+
+FederationService::Service::~Service() {
+}
+
+::grpc::Status FederationService::Service::RegisterFederatedPeer(::grpc::ServerContext* context, const ::sentinel::nexus::FederatedPeerInfo* request, ::sentinel::nexus::ResponseStatus* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+::grpc::Status FederationService::Service::SyncFederatedVaccines(::grpc::ServerContext* context, const ::sentinel::nexus::FederationSyncRequest* request, ::sentinel::nexus::FederationSyncResponse* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+
 }  // namespace sentinel
 }  // namespace nexus
 

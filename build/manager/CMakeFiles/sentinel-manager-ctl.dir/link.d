@@ -76,6 +76,7 @@ sentinel-manager-ctl: \
   /usr/lib/x86_64-linux-gnu/libyaml-cpp.so \
   /usr/lib/x86_64-linux-gnu/libssl.so \
   /usr/lib/x86_64-linux-gnu/libcrypto.so \
+  ../guard_libs/libnet_guard.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/libstdc++.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so \
@@ -260,6 +261,8 @@ libsentinel_manager_core.a:
 /usr/lib/x86_64-linux-gnu/libssl.so:
 
 /usr/lib/x86_64-linux-gnu/libcrypto.so:
+
+../guard_libs/libnet_guard.so:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/libstdc++.so:
 

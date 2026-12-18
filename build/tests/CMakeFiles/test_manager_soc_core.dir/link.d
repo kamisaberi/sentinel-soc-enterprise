@@ -76,6 +76,7 @@ test_manager_soc_core: \
   /usr/lib/x86_64-linux-gnu/libyaml-cpp.so \
   /usr/lib/x86_64-linux-gnu/libssl.so \
   /usr/lib/x86_64-linux-gnu/libcrypto.so \
+  ../guard_libs/libnet_guard.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/libstdc++.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so \
   /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so \
@@ -133,6 +134,8 @@ test_manager_soc_core: \
   /usr/lib/x86_64-linux-gnu/libabsl_malloc_internal.so \
   /usr/lib/x86_64-linux-gnu/libabsl_base.so \
   /usr/lib/x86_64-linux-gnu/libtbb.so.12 \
+  /usr/local/lib/libblackbox.so.1 \
+  /usr/local/lib/libxinfer.so.1 \
   /usr/lib/x86_64-linux-gnu/libabsl_hashtablez_sampler.so \
   /usr/lib/x86_64-linux-gnu/libabsl_strings_internal.so \
   /usr/lib/x86_64-linux-gnu/libabsl_throw_delegate.so \
@@ -151,6 +154,9 @@ test_manager_soc_core: \
   /usr/lib/x86_64-linux-gnu/libabsl_borrowed_fixup_buffer.so \
   /usr/lib/x86_64-linux-gnu/libabsl_debugging_internal.so \
   /usr/lib/x86_64-linux-gnu/libabsl_demangle_internal.so \
+  /usr/lib/x86_64-linux-gnu/libbpf.so.1 \
+  /usr/lib/x86_64-linux-gnu/libxdp.so.1 \
+  /usr/lib/x86_64-linux-gnu/libsqlite3.so.0 \
   /usr/lib/x86_64-linux-gnu/libabsl_examine_stack.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_internal_format.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_internal_nullguard.so.20260107 \
@@ -166,6 +172,7 @@ test_manager_soc_core: \
   /usr/lib/x86_64-linux-gnu/libabsl_crc32c.so \
   /usr/lib/x86_64-linux-gnu/libabsl_exponential_biased.so \
   /usr/lib/x86_64-linux-gnu/libabsl_demangle_rust.so \
+  /usr/lib/x86_64-linux-gnu/libelf.so.1 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107 \
   /usr/lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107 \
   /lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107 \
@@ -329,6 +336,8 @@ CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.o:
 
 /usr/lib/x86_64-linux-gnu/libcrypto.so:
 
+../guard_libs/libnet_guard.so:
+
 /usr/lib/gcc/x86_64-linux-gnu/15/libstdc++.so:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so:
@@ -443,6 +452,10 @@ CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.o:
 
 /usr/lib/x86_64-linux-gnu/libtbb.so.12:
 
+/usr/local/lib/libblackbox.so.1:
+
+/usr/local/lib/libxinfer.so.1:
+
 /usr/lib/x86_64-linux-gnu/libabsl_hashtablez_sampler.so:
 
 /usr/lib/x86_64-linux-gnu/libabsl_strings_internal.so:
@@ -479,6 +492,12 @@ CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.o:
 
 /usr/lib/x86_64-linux-gnu/libabsl_demangle_internal.so:
 
+/usr/lib/x86_64-linux-gnu/libbpf.so.1:
+
+/usr/lib/x86_64-linux-gnu/libxdp.so.1:
+
+/usr/lib/x86_64-linux-gnu/libsqlite3.so.0:
+
 /usr/lib/x86_64-linux-gnu/libabsl_examine_stack.so.20260107:
 
 /usr/lib/x86_64-linux-gnu/libabsl_log_internal_format.so.20260107:
@@ -508,6 +527,8 @@ CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.o:
 /usr/lib/x86_64-linux-gnu/libabsl_exponential_biased.so:
 
 /usr/lib/x86_64-linux-gnu/libabsl_demangle_rust.so:
+
+/usr/lib/x86_64-linux-gnu/libelf.so.1:
 
 /usr/lib/x86_64-linux-gnu/libabsl_log_sink.so.20260107:
 

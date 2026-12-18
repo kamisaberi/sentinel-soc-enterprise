@@ -525,6 +525,371 @@ class IntelligenceService final {
   typedef WithStreamedUnaryMethod_DeployExtensionRule<WithSplitStreamingMethod_StreamKillChainGraph<Service > > StreamedService;
 };
 
+// Feature 4.2: Hierarchical Multi-Site Federated Mesh
+class FederationService final {
+ public:
+  static constexpr char const* service_full_name() {
+    return "sentinel.nexus.FederationService";
+  }
+  class StubInterface {
+   public:
+    virtual ~StubInterface() {}
+    virtual ::grpc::Status RegisterFederatedPeer(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo& request, ::sentinel::nexus::ResponseStatus* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::sentinel::nexus::ResponseStatus>> AsyncRegisterFederatedPeer(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::sentinel::nexus::ResponseStatus>>(AsyncRegisterFederatedPeerRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::sentinel::nexus::ResponseStatus>> PrepareAsyncRegisterFederatedPeer(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::sentinel::nexus::ResponseStatus>>(PrepareAsyncRegisterFederatedPeerRaw(context, request, cq));
+    }
+    virtual ::grpc::Status SyncFederatedVaccines(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest& request, ::sentinel::nexus::FederationSyncResponse* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::sentinel::nexus::FederationSyncResponse>> AsyncSyncFederatedVaccines(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::sentinel::nexus::FederationSyncResponse>>(AsyncSyncFederatedVaccinesRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::sentinel::nexus::FederationSyncResponse>> PrepareAsyncSyncFederatedVaccines(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::sentinel::nexus::FederationSyncResponse>>(PrepareAsyncSyncFederatedVaccinesRaw(context, request, cq));
+    }
+    class async_interface {
+     public:
+      virtual ~async_interface() {}
+      virtual void RegisterFederatedPeer(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo* request, ::sentinel::nexus::ResponseStatus* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void RegisterFederatedPeer(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo* request, ::sentinel::nexus::ResponseStatus* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+      virtual void SyncFederatedVaccines(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest* request, ::sentinel::nexus::FederationSyncResponse* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void SyncFederatedVaccines(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest* request, ::sentinel::nexus::FederationSyncResponse* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+    };
+    typedef class async_interface experimental_async_interface;
+    virtual class async_interface* async() { return nullptr; }
+    class async_interface* experimental_async() { return async(); }
+   private:
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::sentinel::nexus::ResponseStatus>* AsyncRegisterFederatedPeerRaw(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::sentinel::nexus::ResponseStatus>* PrepareAsyncRegisterFederatedPeerRaw(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::sentinel::nexus::FederationSyncResponse>* AsyncSyncFederatedVaccinesRaw(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::sentinel::nexus::FederationSyncResponse>* PrepareAsyncSyncFederatedVaccinesRaw(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest& request, ::grpc::CompletionQueue* cq) = 0;
+  };
+  class Stub final : public StubInterface {
+   public:
+    Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
+    ::grpc::Status RegisterFederatedPeer(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo& request, ::sentinel::nexus::ResponseStatus* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::sentinel::nexus::ResponseStatus>> AsyncRegisterFederatedPeer(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::sentinel::nexus::ResponseStatus>>(AsyncRegisterFederatedPeerRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::sentinel::nexus::ResponseStatus>> PrepareAsyncRegisterFederatedPeer(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::sentinel::nexus::ResponseStatus>>(PrepareAsyncRegisterFederatedPeerRaw(context, request, cq));
+    }
+    ::grpc::Status SyncFederatedVaccines(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest& request, ::sentinel::nexus::FederationSyncResponse* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::sentinel::nexus::FederationSyncResponse>> AsyncSyncFederatedVaccines(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::sentinel::nexus::FederationSyncResponse>>(AsyncSyncFederatedVaccinesRaw(context, request, cq));
+    }
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::sentinel::nexus::FederationSyncResponse>> PrepareAsyncSyncFederatedVaccines(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::sentinel::nexus::FederationSyncResponse>>(PrepareAsyncSyncFederatedVaccinesRaw(context, request, cq));
+    }
+    class async final :
+      public StubInterface::async_interface {
+     public:
+      void RegisterFederatedPeer(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo* request, ::sentinel::nexus::ResponseStatus* response, std::function<void(::grpc::Status)>) override;
+      void RegisterFederatedPeer(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo* request, ::sentinel::nexus::ResponseStatus* response, ::grpc::ClientUnaryReactor* reactor) override;
+      void SyncFederatedVaccines(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest* request, ::sentinel::nexus::FederationSyncResponse* response, std::function<void(::grpc::Status)>) override;
+      void SyncFederatedVaccines(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest* request, ::sentinel::nexus::FederationSyncResponse* response, ::grpc::ClientUnaryReactor* reactor) override;
+     private:
+      friend class Stub;
+      explicit async(Stub* stub): stub_(stub) { }
+      Stub* stub() { return stub_; }
+      Stub* stub_;
+    };
+    class async* async() override { return &async_stub_; }
+
+   private:
+    std::shared_ptr< ::grpc::ChannelInterface> channel_;
+    class async async_stub_{this};
+    ::grpc::ClientAsyncResponseReader< ::sentinel::nexus::ResponseStatus>* AsyncRegisterFederatedPeerRaw(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::sentinel::nexus::ResponseStatus>* PrepareAsyncRegisterFederatedPeerRaw(::grpc::ClientContext* context, const ::sentinel::nexus::FederatedPeerInfo& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::sentinel::nexus::FederationSyncResponse>* AsyncSyncFederatedVaccinesRaw(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::sentinel::nexus::FederationSyncResponse>* PrepareAsyncSyncFederatedVaccinesRaw(::grpc::ClientContext* context, const ::sentinel::nexus::FederationSyncRequest& request, ::grpc::CompletionQueue* cq) override;
+    const ::grpc::internal::RpcMethod rpcmethod_RegisterFederatedPeer_;
+    const ::grpc::internal::RpcMethod rpcmethod_SyncFederatedVaccines_;
+  };
+  static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
+
+  class Service : public ::grpc::Service {
+   public:
+    Service();
+    virtual ~Service();
+    virtual ::grpc::Status RegisterFederatedPeer(::grpc::ServerContext* context, const ::sentinel::nexus::FederatedPeerInfo* request, ::sentinel::nexus::ResponseStatus* response);
+    virtual ::grpc::Status SyncFederatedVaccines(::grpc::ServerContext* context, const ::sentinel::nexus::FederationSyncRequest* request, ::sentinel::nexus::FederationSyncResponse* response);
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_RegisterFederatedPeer : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_RegisterFederatedPeer() {
+      ::grpc::Service::MarkMethodAsync(0);
+    }
+    ~WithAsyncMethod_RegisterFederatedPeer() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status RegisterFederatedPeer(::grpc::ServerContext* /*context*/, const ::sentinel::nexus::FederatedPeerInfo* /*request*/, ::sentinel::nexus::ResponseStatus* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestRegisterFederatedPeer(::grpc::ServerContext* context, ::sentinel::nexus::FederatedPeerInfo* request, ::grpc::ServerAsyncResponseWriter< ::sentinel::nexus::ResponseStatus>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(0, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithAsyncMethod_SyncFederatedVaccines : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithAsyncMethod_SyncFederatedVaccines() {
+      ::grpc::Service::MarkMethodAsync(1);
+    }
+    ~WithAsyncMethod_SyncFederatedVaccines() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SyncFederatedVaccines(::grpc::ServerContext* /*context*/, const ::sentinel::nexus::FederationSyncRequest* /*request*/, ::sentinel::nexus::FederationSyncResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSyncFederatedVaccines(::grpc::ServerContext* context, ::sentinel::nexus::FederationSyncRequest* request, ::grpc::ServerAsyncResponseWriter< ::sentinel::nexus::FederationSyncResponse>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(1, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  typedef WithAsyncMethod_RegisterFederatedPeer<WithAsyncMethod_SyncFederatedVaccines<Service > > AsyncService;
+  template <class BaseClass>
+  class WithCallbackMethod_RegisterFederatedPeer : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_RegisterFederatedPeer() {
+      ::grpc::Service::MarkMethodCallback(0,
+          new ::grpc::internal::CallbackUnaryHandler< ::sentinel::nexus::FederatedPeerInfo, ::sentinel::nexus::ResponseStatus>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::sentinel::nexus::FederatedPeerInfo* request, ::sentinel::nexus::ResponseStatus* response) { return this->RegisterFederatedPeer(context, request, response); }));}
+    void SetMessageAllocatorFor_RegisterFederatedPeer(
+        ::grpc::MessageAllocator< ::sentinel::nexus::FederatedPeerInfo, ::sentinel::nexus::ResponseStatus>* allocator) {
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(0);
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::sentinel::nexus::FederatedPeerInfo, ::sentinel::nexus::ResponseStatus>*>(handler)
+              ->SetMessageAllocator(allocator);
+    }
+    ~WithCallbackMethod_RegisterFederatedPeer() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status RegisterFederatedPeer(::grpc::ServerContext* /*context*/, const ::sentinel::nexus::FederatedPeerInfo* /*request*/, ::sentinel::nexus::ResponseStatus* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* RegisterFederatedPeer(
+      ::grpc::CallbackServerContext* /*context*/, const ::sentinel::nexus::FederatedPeerInfo* /*request*/, ::sentinel::nexus::ResponseStatus* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithCallbackMethod_SyncFederatedVaccines : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithCallbackMethod_SyncFederatedVaccines() {
+      ::grpc::Service::MarkMethodCallback(1,
+          new ::grpc::internal::CallbackUnaryHandler< ::sentinel::nexus::FederationSyncRequest, ::sentinel::nexus::FederationSyncResponse>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::sentinel::nexus::FederationSyncRequest* request, ::sentinel::nexus::FederationSyncResponse* response) { return this->SyncFederatedVaccines(context, request, response); }));}
+    void SetMessageAllocatorFor_SyncFederatedVaccines(
+        ::grpc::MessageAllocator< ::sentinel::nexus::FederationSyncRequest, ::sentinel::nexus::FederationSyncResponse>* allocator) {
+      ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(1);
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::sentinel::nexus::FederationSyncRequest, ::sentinel::nexus::FederationSyncResponse>*>(handler)
+              ->SetMessageAllocator(allocator);
+    }
+    ~WithCallbackMethod_SyncFederatedVaccines() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SyncFederatedVaccines(::grpc::ServerContext* /*context*/, const ::sentinel::nexus::FederationSyncRequest* /*request*/, ::sentinel::nexus::FederationSyncResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* SyncFederatedVaccines(
+      ::grpc::CallbackServerContext* /*context*/, const ::sentinel::nexus::FederationSyncRequest* /*request*/, ::sentinel::nexus::FederationSyncResponse* /*response*/)  { return nullptr; }
+  };
+  typedef WithCallbackMethod_RegisterFederatedPeer<WithCallbackMethod_SyncFederatedVaccines<Service > > CallbackService;
+  typedef CallbackService ExperimentalCallbackService;
+  template <class BaseClass>
+  class WithGenericMethod_RegisterFederatedPeer : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_RegisterFederatedPeer() {
+      ::grpc::Service::MarkMethodGeneric(0);
+    }
+    ~WithGenericMethod_RegisterFederatedPeer() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status RegisterFederatedPeer(::grpc::ServerContext* /*context*/, const ::sentinel::nexus::FederatedPeerInfo* /*request*/, ::sentinel::nexus::ResponseStatus* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithGenericMethod_SyncFederatedVaccines : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithGenericMethod_SyncFederatedVaccines() {
+      ::grpc::Service::MarkMethodGeneric(1);
+    }
+    ~WithGenericMethod_SyncFederatedVaccines() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SyncFederatedVaccines(::grpc::ServerContext* /*context*/, const ::sentinel::nexus::FederationSyncRequest* /*request*/, ::sentinel::nexus::FederationSyncResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_RegisterFederatedPeer : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_RegisterFederatedPeer() {
+      ::grpc::Service::MarkMethodRaw(0);
+    }
+    ~WithRawMethod_RegisterFederatedPeer() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status RegisterFederatedPeer(::grpc::ServerContext* /*context*/, const ::sentinel::nexus::FederatedPeerInfo* /*request*/, ::sentinel::nexus::ResponseStatus* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestRegisterFederatedPeer(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(0, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawMethod_SyncFederatedVaccines : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawMethod_SyncFederatedVaccines() {
+      ::grpc::Service::MarkMethodRaw(1);
+    }
+    ~WithRawMethod_SyncFederatedVaccines() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SyncFederatedVaccines(::grpc::ServerContext* /*context*/, const ::sentinel::nexus::FederationSyncRequest* /*request*/, ::sentinel::nexus::FederationSyncResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    void RequestSyncFederatedVaccines(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+      ::grpc::Service::RequestAsyncUnary(1, context, request, response, new_call_cq, notification_cq, tag);
+    }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_RegisterFederatedPeer : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_RegisterFederatedPeer() {
+      ::grpc::Service::MarkMethodRawCallback(0,
+          new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->RegisterFederatedPeer(context, request, response); }));
+    }
+    ~WithRawCallbackMethod_RegisterFederatedPeer() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status RegisterFederatedPeer(::grpc::ServerContext* /*context*/, const ::sentinel::nexus::FederatedPeerInfo* /*request*/, ::sentinel::nexus::ResponseStatus* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* RegisterFederatedPeer(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithRawCallbackMethod_SyncFederatedVaccines : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithRawCallbackMethod_SyncFederatedVaccines() {
+      ::grpc::Service::MarkMethodRawCallback(1,
+          new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
+            [this](
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->SyncFederatedVaccines(context, request, response); }));
+    }
+    ~WithRawCallbackMethod_SyncFederatedVaccines() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable synchronous version of this method
+    ::grpc::Status SyncFederatedVaccines(::grpc::ServerContext* /*context*/, const ::sentinel::nexus::FederationSyncRequest* /*request*/, ::sentinel::nexus::FederationSyncResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    virtual ::grpc::ServerUnaryReactor* SyncFederatedVaccines(
+      ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
+  };
+  template <class BaseClass>
+  class WithStreamedUnaryMethod_RegisterFederatedPeer : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithStreamedUnaryMethod_RegisterFederatedPeer() {
+      ::grpc::Service::MarkMethodStreamed(0,
+        new ::grpc::internal::StreamedUnaryHandler<
+          ::sentinel::nexus::FederatedPeerInfo, ::sentinel::nexus::ResponseStatus>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerUnaryStreamer<
+                     ::sentinel::nexus::FederatedPeerInfo, ::sentinel::nexus::ResponseStatus>* streamer) {
+                       return this->StreamedRegisterFederatedPeer(context,
+                         streamer);
+                  }));
+    }
+    ~WithStreamedUnaryMethod_RegisterFederatedPeer() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status RegisterFederatedPeer(::grpc::ServerContext* /*context*/, const ::sentinel::nexus::FederatedPeerInfo* /*request*/, ::sentinel::nexus::ResponseStatus* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with streamed unary
+    virtual ::grpc::Status StreamedRegisterFederatedPeer(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::sentinel::nexus::FederatedPeerInfo,::sentinel::nexus::ResponseStatus>* server_unary_streamer) = 0;
+  };
+  template <class BaseClass>
+  class WithStreamedUnaryMethod_SyncFederatedVaccines : public BaseClass {
+   private:
+    void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
+   public:
+    WithStreamedUnaryMethod_SyncFederatedVaccines() {
+      ::grpc::Service::MarkMethodStreamed(1,
+        new ::grpc::internal::StreamedUnaryHandler<
+          ::sentinel::nexus::FederationSyncRequest, ::sentinel::nexus::FederationSyncResponse>(
+            [this](::grpc::ServerContext* context,
+                   ::grpc::ServerUnaryStreamer<
+                     ::sentinel::nexus::FederationSyncRequest, ::sentinel::nexus::FederationSyncResponse>* streamer) {
+                       return this->StreamedSyncFederatedVaccines(context,
+                         streamer);
+                  }));
+    }
+    ~WithStreamedUnaryMethod_SyncFederatedVaccines() override {
+      BaseClassMustBeDerivedFromService(this);
+    }
+    // disable regular version of this method
+    ::grpc::Status SyncFederatedVaccines(::grpc::ServerContext* /*context*/, const ::sentinel::nexus::FederationSyncRequest* /*request*/, ::sentinel::nexus::FederationSyncResponse* /*response*/) override {
+      abort();
+      return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+    }
+    // replace default version of method with streamed unary
+    virtual ::grpc::Status StreamedSyncFederatedVaccines(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::sentinel::nexus::FederationSyncRequest,::sentinel::nexus::FederationSyncResponse>* server_unary_streamer) = 0;
+  };
+  typedef WithStreamedUnaryMethod_RegisterFederatedPeer<WithStreamedUnaryMethod_SyncFederatedVaccines<Service > > StreamedUnaryService;
+  typedef Service SplitStreamedService;
+  typedef WithStreamedUnaryMethod_RegisterFederatedPeer<WithStreamedUnaryMethod_SyncFederatedVaccines<Service > > StreamedService;
+};
+
 }  // namespace nexus
 }  // namespace sentinel
 

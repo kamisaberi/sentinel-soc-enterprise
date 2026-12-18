@@ -10,6 +10,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/kami/sentinel-soc-enterprise/manager/src/canary_ota_controller.cpp" "manager/CMakeFiles/sentinel_manager_core.dir/src/canary_ota_controller.cpp.o" "gcc" "manager/CMakeFiles/sentinel_manager_core.dir/src/canary_ota_controller.cpp.o.d"
   "/home/kami/sentinel-soc-enterprise/manager/src/compliance_audit_engine.cpp" "manager/CMakeFiles/sentinel_manager_core.dir/src/compliance_audit_engine.cpp.o" "gcc" "manager/CMakeFiles/sentinel_manager_core.dir/src/compliance_audit_engine.cpp.o.d"
+  "/home/kami/sentinel-soc-enterprise/manager/src/federated_mesh_controller.cpp" "manager/CMakeFiles/sentinel_manager_core.dir/src/federated_mesh_controller.cpp.o" "gcc" "manager/CMakeFiles/sentinel_manager_core.dir/src/federated_mesh_controller.cpp.o.d"
   "/home/kami/sentinel-soc-enterprise/manager/src/fleet_pki_authority.cpp" "manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.o" "gcc" "manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.o.d"
   "/home/kami/sentinel-soc-enterprise/manager/src/fleet_registry.cpp" "manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_registry.cpp.o" "gcc" "manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_registry.cpp.o.d"
   "/home/kami/sentinel-soc-enterprise/manager/src/killchain_correlator.cpp" "manager/CMakeFiles/sentinel_manager_core.dir/src/killchain_correlator.cpp.o" "gcc" "manager/CMakeFiles/sentinel_manager_core.dir/src/killchain_correlator.cpp.o.d"

@@ -3,6 +3,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/sentinel_manager_core.dir/src/canary_ota_controller.cpp.o.d"
   "CMakeFiles/sentinel_manager_core.dir/src/compliance_audit_engine.cpp.o"
   "CMakeFiles/sentinel_manager_core.dir/src/compliance_audit_engine.cpp.o.d"
+  "CMakeFiles/sentinel_manager_core.dir/src/federated_mesh_controller.cpp.o"
+  "CMakeFiles/sentinel_manager_core.dir/src/federated_mesh_controller.cpp.o.d"
   "CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.o"
   "CMakeFiles/sentinel_manager_core.dir/src/fleet_pki_authority.cpp.o.d"
   "CMakeFiles/sentinel_manager_core.dir/src/fleet_registry.cpp.o"

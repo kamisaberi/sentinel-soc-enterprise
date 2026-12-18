@@ -60,6 +60,18 @@ extern DynamicExtensionRuleDefaultTypeInternal _DynamicExtensionRule_default_ins
 class FeatureAttribution;
 struct FeatureAttributionDefaultTypeInternal;
 extern FeatureAttributionDefaultTypeInternal _FeatureAttribution_default_instance_;
+class FederatedPeerInfo;
+struct FederatedPeerInfoDefaultTypeInternal;
+extern FederatedPeerInfoDefaultTypeInternal _FederatedPeerInfo_default_instance_;
+class FederatedVaccinePacket;
+struct FederatedVaccinePacketDefaultTypeInternal;
+extern FederatedVaccinePacketDefaultTypeInternal _FederatedVaccinePacket_default_instance_;
+class FederationSyncRequest;
+struct FederationSyncRequestDefaultTypeInternal;
+extern FederationSyncRequestDefaultTypeInternal _FederationSyncRequest_default_instance_;
+class FederationSyncResponse;
+struct FederationSyncResponseDefaultTypeInternal;
+extern FederationSyncResponseDefaultTypeInternal _FederationSyncResponse_default_instance_;
 class FleetDefenseRule;
 struct FleetDefenseRuleDefaultTypeInternal;
 extern FleetDefenseRuleDefaultTypeInternal _FleetDefenseRule_default_instance_;
@@ -82,6 +94,10 @@ template<> ::sentinel::nexus::CounterfactualRecovery* Arena::CreateMaybeMessage<
 template<> ::sentinel::nexus::DeployRuleResponse* Arena::CreateMaybeMessage<::sentinel::nexus::DeployRuleResponse>(Arena*);
 template<> ::sentinel::nexus::DynamicExtensionRule* Arena::CreateMaybeMessage<::sentinel::nexus::DynamicExtensionRule>(Arena*);
 template<> ::sentinel::nexus::FeatureAttribution* Arena::CreateMaybeMessage<::sentinel::nexus::FeatureAttribution>(Arena*);
+template<> ::sentinel::nexus::FederatedPeerInfo* Arena::CreateMaybeMessage<::sentinel::nexus::FederatedPeerInfo>(Arena*);
+template<> ::sentinel::nexus::FederatedVaccinePacket* Arena::CreateMaybeMessage<::sentinel::nexus::FederatedVaccinePacket>(Arena*);
+template<> ::sentinel::nexus::FederationSyncRequest* Arena::CreateMaybeMessage<::sentinel::nexus::FederationSyncRequest>(Arena*);
+template<> ::sentinel::nexus::FederationSyncResponse* Arena::CreateMaybeMessage<::sentinel::nexus::FederationSyncResponse>(Arena*);
 template<> ::sentinel::nexus::FleetDefenseRule* Arena::CreateMaybeMessage<::sentinel::nexus::FleetDefenseRule>(Arena*);
 template<> ::sentinel::nexus::KillChainIncident* Arena::CreateMaybeMessage<::sentinel::nexus::KillChainIncident>(Arena*);
 template<> ::sentinel::nexus::KillChainStage* Arena::CreateMaybeMessage<::sentinel::nexus::KillChainStage>(Arena*);
@@ -2277,6 +2293,1075 @@ class KillChainIncident final :
     uint32_t total_raw_alerts_;
     uint64_t updated_ns_;
     float compression_ratio_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_intelligence_2eproto;
+};
+// -------------------------------------------------------------------
+
+class FederatedPeerInfo final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:sentinel.nexus.FederatedPeerInfo) */ {
+ public:
+  inline FederatedPeerInfo() : FederatedPeerInfo(nullptr) {}
+  ~FederatedPeerInfo() override;
+  explicit PROTOBUF_CONSTEXPR FederatedPeerInfo(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  FederatedPeerInfo(const FederatedPeerInfo& from);
+  FederatedPeerInfo(FederatedPeerInfo&& from) noexcept
+    : FederatedPeerInfo() {
+    *this = ::std::move(from);
+  }
+
+  inline FederatedPeerInfo& operator=(const FederatedPeerInfo& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline FederatedPeerInfo& operator=(FederatedPeerInfo&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const FederatedPeerInfo& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const FederatedPeerInfo* internal_default_instance() {
+    return reinterpret_cast<const FederatedPeerInfo*>(
+               &_FederatedPeerInfo_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    9;
+
+  friend void swap(FederatedPeerInfo& a, FederatedPeerInfo& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(FederatedPeerInfo* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(FederatedPeerInfo* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  FederatedPeerInfo* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<FederatedPeerInfo>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const FederatedPeerInfo& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const FederatedPeerInfo& from) {
+    FederatedPeerInfo::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(FederatedPeerInfo* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "sentinel.nexus.FederatedPeerInfo";
+  }
+  protected:
+  explicit FederatedPeerInfo(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kSiteIdFieldNumber = 1,
+    kRoleFieldNumber = 2,
+    kEndpointFieldNumber = 3,
+    kWgTunnelIfaceFieldNumber = 4,
+    kWgEndpointCidrFieldNumber = 5,
+    kPqcKemAlgorithmFieldNumber = 6,
+    kEd25519PublicKeyPemFieldNumber = 7,
+    kLastSyncNsFieldNumber = 9,
+    kVaccinesExchangedFieldNumber = 10,
+    kOnlineFieldNumber = 8,
+  };
+  // string site_id = 1;
+  void clear_site_id();
+  const std::string& site_id() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_site_id(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_site_id();
+  PROTOBUF_NODISCARD std::string* release_site_id();
+  void set_allocated_site_id(std::string* site_id);
+  private:
+  const std::string& _internal_site_id() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_site_id(const std::string& value);
+  std::string* _internal_mutable_site_id();
+  public:
+
+  // string role = 2;
+  void clear_role();
+  const std::string& role() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_role(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_role();
+  PROTOBUF_NODISCARD std::string* release_role();
+  void set_allocated_role(std::string* role);
+  private:
+  const std::string& _internal_role() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_role(const std::string& value);
+  std::string* _internal_mutable_role();
+  public:
+
+  // string endpoint = 3;
+  void clear_endpoint();
+  const std::string& endpoint() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_endpoint(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_endpoint();
+  PROTOBUF_NODISCARD std::string* release_endpoint();
+  void set_allocated_endpoint(std::string* endpoint);
+  private:
+  const std::string& _internal_endpoint() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_endpoint(const std::string& value);
+  std::string* _internal_mutable_endpoint();
+  public:
+
+  // string wg_tunnel_iface = 4;
+  void clear_wg_tunnel_iface();
+  const std::string& wg_tunnel_iface() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_wg_tunnel_iface(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_wg_tunnel_iface();
+  PROTOBUF_NODISCARD std::string* release_wg_tunnel_iface();
+  void set_allocated_wg_tunnel_iface(std::string* wg_tunnel_iface);
+  private:
+  const std::string& _internal_wg_tunnel_iface() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_wg_tunnel_iface(const std::string& value);
+  std::string* _internal_mutable_wg_tunnel_iface();
+  public:
+
+  // string wg_endpoint_cidr = 5;
+  void clear_wg_endpoint_cidr();
+  const std::string& wg_endpoint_cidr() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_wg_endpoint_cidr(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_wg_endpoint_cidr();
+  PROTOBUF_NODISCARD std::string* release_wg_endpoint_cidr();
+  void set_allocated_wg_endpoint_cidr(std::string* wg_endpoint_cidr);
+  private:
+  const std::string& _internal_wg_endpoint_cidr() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_wg_endpoint_cidr(const std::string& value);
+  std::string* _internal_mutable_wg_endpoint_cidr();
+  public:
+
+  // string pqc_kem_algorithm = 6;
+  void clear_pqc_kem_algorithm();
+  const std::string& pqc_kem_algorithm() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_pqc_kem_algorithm(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_pqc_kem_algorithm();
+  PROTOBUF_NODISCARD std::string* release_pqc_kem_algorithm();
+  void set_allocated_pqc_kem_algorithm(std::string* pqc_kem_algorithm);
+  private:
+  const std::string& _internal_pqc_kem_algorithm() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_pqc_kem_algorithm(const std::string& value);
+  std::string* _internal_mutable_pqc_kem_algorithm();
+  public:
+
+  // string ed25519_public_key_pem = 7;
+  void clear_ed25519_public_key_pem();
+  const std::string& ed25519_public_key_pem() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_ed25519_public_key_pem(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_ed25519_public_key_pem();
+  PROTOBUF_NODISCARD std::string* release_ed25519_public_key_pem();
+  void set_allocated_ed25519_public_key_pem(std::string* ed25519_public_key_pem);
+  private:
+  const std::string& _internal_ed25519_public_key_pem() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_ed25519_public_key_pem(const std::string& value);
+  std::string* _internal_mutable_ed25519_public_key_pem();
+  public:
+
+  // uint64 last_sync_ns = 9;
+  void clear_last_sync_ns();
+  uint64_t last_sync_ns() const;
+  void set_last_sync_ns(uint64_t value);
+  private:
+  uint64_t _internal_last_sync_ns() const;
+  void _internal_set_last_sync_ns(uint64_t value);
+  public:
+
+  // uint64 vaccines_exchanged = 10;
+  void clear_vaccines_exchanged();
+  uint64_t vaccines_exchanged() const;
+  void set_vaccines_exchanged(uint64_t value);
+  private:
+  uint64_t _internal_vaccines_exchanged() const;
+  void _internal_set_vaccines_exchanged(uint64_t value);
+  public:
+
+  // bool online = 8;
+  void clear_online();
+  bool online() const;
+  void set_online(bool value);
+  private:
+  bool _internal_online() const;
+  void _internal_set_online(bool value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:sentinel.nexus.FederatedPeerInfo)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr site_id_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr role_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr endpoint_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr wg_tunnel_iface_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr wg_endpoint_cidr_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr pqc_kem_algorithm_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr ed25519_public_key_pem_;
+    uint64_t last_sync_ns_;
+    uint64_t vaccines_exchanged_;
+    bool online_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_intelligence_2eproto;
+};
+// -------------------------------------------------------------------
+
+class FederatedVaccinePacket final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:sentinel.nexus.FederatedVaccinePacket) */ {
+ public:
+  inline FederatedVaccinePacket() : FederatedVaccinePacket(nullptr) {}
+  ~FederatedVaccinePacket() override;
+  explicit PROTOBUF_CONSTEXPR FederatedVaccinePacket(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  FederatedVaccinePacket(const FederatedVaccinePacket& from);
+  FederatedVaccinePacket(FederatedVaccinePacket&& from) noexcept
+    : FederatedVaccinePacket() {
+    *this = ::std::move(from);
+  }
+
+  inline FederatedVaccinePacket& operator=(const FederatedVaccinePacket& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline FederatedVaccinePacket& operator=(FederatedVaccinePacket&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const FederatedVaccinePacket& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const FederatedVaccinePacket* internal_default_instance() {
+    return reinterpret_cast<const FederatedVaccinePacket*>(
+               &_FederatedVaccinePacket_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    10;
+
+  friend void swap(FederatedVaccinePacket& a, FederatedVaccinePacket& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(FederatedVaccinePacket* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(FederatedVaccinePacket* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  FederatedVaccinePacket* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<FederatedVaccinePacket>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const FederatedVaccinePacket& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const FederatedVaccinePacket& from) {
+    FederatedVaccinePacket::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(FederatedVaccinePacket* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "sentinel.nexus.FederatedVaccinePacket";
+  }
+  protected:
+  explicit FederatedVaccinePacket(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kBlockedIpsFieldNumber = 4,
+    kMitreTechniqueIdsFieldNumber = 5,
+    kVaccineIdFieldNumber = 1,
+    kOriginSiteIdFieldNumber = 2,
+    kThreatCategoryFieldNumber = 6,
+    kOtaModelSlotFieldNumber = 8,
+    kOtaModelVersionFieldNumber = 9,
+    kOtaModelSha256FieldNumber = 10,
+    kPqcKemCiphertextFieldNumber = 11,
+    kEd25519SignatureFieldNumber = 12,
+    kTimestampNsFieldNumber = 3,
+    kConfidenceFieldNumber = 7,
+  };
+  // repeated string blocked_ips = 4;
+  int blocked_ips_size() const;
+  private:
+  int _internal_blocked_ips_size() const;
+  public:
+  void clear_blocked_ips();
+  const std::string& blocked_ips(int index) const;
+  std::string* mutable_blocked_ips(int index);
+  void set_blocked_ips(int index, const std::string& value);
+  void set_blocked_ips(int index, std::string&& value);
+  void set_blocked_ips(int index, const char* value);
+  void set_blocked_ips(int index, const char* value, size_t size);
+  std::string* add_blocked_ips();
+  void add_blocked_ips(const std::string& value);
+  void add_blocked_ips(std::string&& value);
+  void add_blocked_ips(const char* value);
+  void add_blocked_ips(const char* value, size_t size);
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>& blocked_ips() const;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>* mutable_blocked_ips();
+  private:
+  const std::string& _internal_blocked_ips(int index) const;
+  std::string* _internal_add_blocked_ips();
+  public:
+
+  // repeated string mitre_technique_ids = 5;
+  int mitre_technique_ids_size() const;
+  private:
+  int _internal_mitre_technique_ids_size() const;
+  public:
+  void clear_mitre_technique_ids();
+  const std::string& mitre_technique_ids(int index) const;
+  std::string* mutable_mitre_technique_ids(int index);
+  void set_mitre_technique_ids(int index, const std::string& value);
+  void set_mitre_technique_ids(int index, std::string&& value);
+  void set_mitre_technique_ids(int index, const char* value);
+  void set_mitre_technique_ids(int index, const char* value, size_t size);
+  std::string* add_mitre_technique_ids();
+  void add_mitre_technique_ids(const std::string& value);
+  void add_mitre_technique_ids(std::string&& value);
+  void add_mitre_technique_ids(const char* value);
+  void add_mitre_technique_ids(const char* value, size_t size);
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>& mitre_technique_ids() const;
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>* mutable_mitre_technique_ids();
+  private:
+  const std::string& _internal_mitre_technique_ids(int index) const;
+  std::string* _internal_add_mitre_technique_ids();
+  public:
+
+  // string vaccine_id = 1;
+  void clear_vaccine_id();
+  const std::string& vaccine_id() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_vaccine_id(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_vaccine_id();
+  PROTOBUF_NODISCARD std::string* release_vaccine_id();
+  void set_allocated_vaccine_id(std::string* vaccine_id);
+  private:
+  const std::string& _internal_vaccine_id() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_vaccine_id(const std::string& value);
+  std::string* _internal_mutable_vaccine_id();
+  public:
+
+  // string origin_site_id = 2;
+  void clear_origin_site_id();
+  const std::string& origin_site_id() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_origin_site_id(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_origin_site_id();
+  PROTOBUF_NODISCARD std::string* release_origin_site_id();
+  void set_allocated_origin_site_id(std::string* origin_site_id);
+  private:
+  const std::string& _internal_origin_site_id() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_origin_site_id(const std::string& value);
+  std::string* _internal_mutable_origin_site_id();
+  public:
+
+  // string threat_category = 6;
+  void clear_threat_category();
+  const std::string& threat_category() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_threat_category(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_threat_category();
+  PROTOBUF_NODISCARD std::string* release_threat_category();
+  void set_allocated_threat_category(std::string* threat_category);
+  private:
+  const std::string& _internal_threat_category() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_threat_category(const std::string& value);
+  std::string* _internal_mutable_threat_category();
+  public:
+
+  // string ota_model_slot = 8;
+  void clear_ota_model_slot();
+  const std::string& ota_model_slot() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_ota_model_slot(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_ota_model_slot();
+  PROTOBUF_NODISCARD std::string* release_ota_model_slot();
+  void set_allocated_ota_model_slot(std::string* ota_model_slot);
+  private:
+  const std::string& _internal_ota_model_slot() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_ota_model_slot(const std::string& value);
+  std::string* _internal_mutable_ota_model_slot();
+  public:
+
+  // string ota_model_version = 9;
+  void clear_ota_model_version();
+  const std::string& ota_model_version() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_ota_model_version(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_ota_model_version();
+  PROTOBUF_NODISCARD std::string* release_ota_model_version();
+  void set_allocated_ota_model_version(std::string* ota_model_version);
+  private:
+  const std::string& _internal_ota_model_version() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_ota_model_version(const std::string& value);
+  std::string* _internal_mutable_ota_model_version();
+  public:
+
+  // string ota_model_sha256 = 10;
+  void clear_ota_model_sha256();
+  const std::string& ota_model_sha256() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_ota_model_sha256(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_ota_model_sha256();
+  PROTOBUF_NODISCARD std::string* release_ota_model_sha256();
+  void set_allocated_ota_model_sha256(std::string* ota_model_sha256);
+  private:
+  const std::string& _internal_ota_model_sha256() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_ota_model_sha256(const std::string& value);
+  std::string* _internal_mutable_ota_model_sha256();
+  public:
+
+  // bytes pqc_kem_ciphertext = 11;
+  void clear_pqc_kem_ciphertext();
+  const std::string& pqc_kem_ciphertext() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_pqc_kem_ciphertext(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_pqc_kem_ciphertext();
+  PROTOBUF_NODISCARD std::string* release_pqc_kem_ciphertext();
+  void set_allocated_pqc_kem_ciphertext(std::string* pqc_kem_ciphertext);
+  private:
+  const std::string& _internal_pqc_kem_ciphertext() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_pqc_kem_ciphertext(const std::string& value);
+  std::string* _internal_mutable_pqc_kem_ciphertext();
+  public:
+
+  // bytes ed25519_signature = 12;
+  void clear_ed25519_signature();
+  const std::string& ed25519_signature() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_ed25519_signature(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_ed25519_signature();
+  PROTOBUF_NODISCARD std::string* release_ed25519_signature();
+  void set_allocated_ed25519_signature(std::string* ed25519_signature);
+  private:
+  const std::string& _internal_ed25519_signature() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_ed25519_signature(const std::string& value);
+  std::string* _internal_mutable_ed25519_signature();
+  public:
+
+  // uint64 timestamp_ns = 3;
+  void clear_timestamp_ns();
+  uint64_t timestamp_ns() const;
+  void set_timestamp_ns(uint64_t value);
+  private:
+  uint64_t _internal_timestamp_ns() const;
+  void _internal_set_timestamp_ns(uint64_t value);
+  public:
+
+  // float confidence = 7;
+  void clear_confidence();
+  float confidence() const;
+  void set_confidence(float value);
+  private:
+  float _internal_confidence() const;
+  void _internal_set_confidence(float value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:sentinel.nexus.FederatedVaccinePacket)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string> blocked_ips_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string> mitre_technique_ids_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr vaccine_id_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr origin_site_id_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr threat_category_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr ota_model_slot_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr ota_model_version_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr ota_model_sha256_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr pqc_kem_ciphertext_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr ed25519_signature_;
+    uint64_t timestamp_ns_;
+    float confidence_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_intelligence_2eproto;
+};
+// -------------------------------------------------------------------
+
+class FederationSyncRequest final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:sentinel.nexus.FederationSyncRequest) */ {
+ public:
+  inline FederationSyncRequest() : FederationSyncRequest(nullptr) {}
+  ~FederationSyncRequest() override;
+  explicit PROTOBUF_CONSTEXPR FederationSyncRequest(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  FederationSyncRequest(const FederationSyncRequest& from);
+  FederationSyncRequest(FederationSyncRequest&& from) noexcept
+    : FederationSyncRequest() {
+    *this = ::std::move(from);
+  }
+
+  inline FederationSyncRequest& operator=(const FederationSyncRequest& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline FederationSyncRequest& operator=(FederationSyncRequest&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const FederationSyncRequest& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const FederationSyncRequest* internal_default_instance() {
+    return reinterpret_cast<const FederationSyncRequest*>(
+               &_FederationSyncRequest_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    11;
+
+  friend void swap(FederationSyncRequest& a, FederationSyncRequest& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(FederationSyncRequest* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(FederationSyncRequest* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  FederationSyncRequest* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<FederationSyncRequest>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const FederationSyncRequest& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const FederationSyncRequest& from) {
+    FederationSyncRequest::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(FederationSyncRequest* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "sentinel.nexus.FederationSyncRequest";
+  }
+  protected:
+  explicit FederationSyncRequest(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kVaccinesFieldNumber = 6,
+    kSiteIdFieldNumber = 1,
+    kSiteRoleFieldNumber = 2,
+    kPqcKemCiphertextFieldNumber = 4,
+    kPeerEd25519PubPemFieldNumber = 5,
+    kSinceTimestampNsFieldNumber = 3,
+  };
+  // repeated .sentinel.nexus.FederatedVaccinePacket vaccines = 6;
+  int vaccines_size() const;
+  private:
+  int _internal_vaccines_size() const;
+  public:
+  void clear_vaccines();
+  ::sentinel::nexus::FederatedVaccinePacket* mutable_vaccines(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::sentinel::nexus::FederatedVaccinePacket >*
+      mutable_vaccines();
+  private:
+  const ::sentinel::nexus::FederatedVaccinePacket& _internal_vaccines(int index) const;
+  ::sentinel::nexus::FederatedVaccinePacket* _internal_add_vaccines();
+  public:
+  const ::sentinel::nexus::FederatedVaccinePacket& vaccines(int index) const;
+  ::sentinel::nexus::FederatedVaccinePacket* add_vaccines();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::sentinel::nexus::FederatedVaccinePacket >&
+      vaccines() const;
+
+  // string site_id = 1;
+  void clear_site_id();
+  const std::string& site_id() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_site_id(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_site_id();
+  PROTOBUF_NODISCARD std::string* release_site_id();
+  void set_allocated_site_id(std::string* site_id);
+  private:
+  const std::string& _internal_site_id() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_site_id(const std::string& value);
+  std::string* _internal_mutable_site_id();
+  public:
+
+  // string site_role = 2;
+  void clear_site_role();
+  const std::string& site_role() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_site_role(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_site_role();
+  PROTOBUF_NODISCARD std::string* release_site_role();
+  void set_allocated_site_role(std::string* site_role);
+  private:
+  const std::string& _internal_site_role() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_site_role(const std::string& value);
+  std::string* _internal_mutable_site_role();
+  public:
+
+  // bytes pqc_kem_ciphertext = 4;
+  void clear_pqc_kem_ciphertext();
+  const std::string& pqc_kem_ciphertext() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_pqc_kem_ciphertext(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_pqc_kem_ciphertext();
+  PROTOBUF_NODISCARD std::string* release_pqc_kem_ciphertext();
+  void set_allocated_pqc_kem_ciphertext(std::string* pqc_kem_ciphertext);
+  private:
+  const std::string& _internal_pqc_kem_ciphertext() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_pqc_kem_ciphertext(const std::string& value);
+  std::string* _internal_mutable_pqc_kem_ciphertext();
+  public:
+
+  // string peer_ed25519_pub_pem = 5;
+  void clear_peer_ed25519_pub_pem();
+  const std::string& peer_ed25519_pub_pem() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_peer_ed25519_pub_pem(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_peer_ed25519_pub_pem();
+  PROTOBUF_NODISCARD std::string* release_peer_ed25519_pub_pem();
+  void set_allocated_peer_ed25519_pub_pem(std::string* peer_ed25519_pub_pem);
+  private:
+  const std::string& _internal_peer_ed25519_pub_pem() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_peer_ed25519_pub_pem(const std::string& value);
+  std::string* _internal_mutable_peer_ed25519_pub_pem();
+  public:
+
+  // uint64 since_timestamp_ns = 3;
+  void clear_since_timestamp_ns();
+  uint64_t since_timestamp_ns() const;
+  void set_since_timestamp_ns(uint64_t value);
+  private:
+  uint64_t _internal_since_timestamp_ns() const;
+  void _internal_set_since_timestamp_ns(uint64_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:sentinel.nexus.FederationSyncRequest)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::sentinel::nexus::FederatedVaccinePacket > vaccines_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr site_id_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr site_role_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr pqc_kem_ciphertext_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr peer_ed25519_pub_pem_;
+    uint64_t since_timestamp_ns_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_intelligence_2eproto;
+};
+// -------------------------------------------------------------------
+
+class FederationSyncResponse final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:sentinel.nexus.FederationSyncResponse) */ {
+ public:
+  inline FederationSyncResponse() : FederationSyncResponse(nullptr) {}
+  ~FederationSyncResponse() override;
+  explicit PROTOBUF_CONSTEXPR FederationSyncResponse(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  FederationSyncResponse(const FederationSyncResponse& from);
+  FederationSyncResponse(FederationSyncResponse&& from) noexcept
+    : FederationSyncResponse() {
+    *this = ::std::move(from);
+  }
+
+  inline FederationSyncResponse& operator=(const FederationSyncResponse& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline FederationSyncResponse& operator=(FederationSyncResponse&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const FederationSyncResponse& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const FederationSyncResponse* internal_default_instance() {
+    return reinterpret_cast<const FederationSyncResponse*>(
+               &_FederationSyncResponse_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    12;
+
+  friend void swap(FederationSyncResponse& a, FederationSyncResponse& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(FederationSyncResponse* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(FederationSyncResponse* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  FederationSyncResponse* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<FederationSyncResponse>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const FederationSyncResponse& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const FederationSyncResponse& from) {
+    FederationSyncResponse::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(FederationSyncResponse* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "sentinel.nexus.FederationSyncResponse";
+  }
+  protected:
+  explicit FederationSyncResponse(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kVaccinesFieldNumber = 5,
+    kParentSiteIdFieldNumber = 2,
+    kPqcKemSharedDigestFieldNumber = 3,
+    kParentEd25519PubPemFieldNumber = 4,
+    kAcceptedFieldNumber = 1,
+  };
+  // repeated .sentinel.nexus.FederatedVaccinePacket vaccines = 5;
+  int vaccines_size() const;
+  private:
+  int _internal_vaccines_size() const;
+  public:
+  void clear_vaccines();
+  ::sentinel::nexus::FederatedVaccinePacket* mutable_vaccines(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::sentinel::nexus::FederatedVaccinePacket >*
+      mutable_vaccines();
+  private:
+  const ::sentinel::nexus::FederatedVaccinePacket& _internal_vaccines(int index) const;
+  ::sentinel::nexus::FederatedVaccinePacket* _internal_add_vaccines();
+  public:
+  const ::sentinel::nexus::FederatedVaccinePacket& vaccines(int index) const;
+  ::sentinel::nexus::FederatedVaccinePacket* add_vaccines();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::sentinel::nexus::FederatedVaccinePacket >&
+      vaccines() const;
+
+  // string parent_site_id = 2;
+  void clear_parent_site_id();
+  const std::string& parent_site_id() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_parent_site_id(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_parent_site_id();
+  PROTOBUF_NODISCARD std::string* release_parent_site_id();
+  void set_allocated_parent_site_id(std::string* parent_site_id);
+  private:
+  const std::string& _internal_parent_site_id() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_parent_site_id(const std::string& value);
+  std::string* _internal_mutable_parent_site_id();
+  public:
+
+  // string pqc_kem_shared_digest = 3;
+  void clear_pqc_kem_shared_digest();
+  const std::string& pqc_kem_shared_digest() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_pqc_kem_shared_digest(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_pqc_kem_shared_digest();
+  PROTOBUF_NODISCARD std::string* release_pqc_kem_shared_digest();
+  void set_allocated_pqc_kem_shared_digest(std::string* pqc_kem_shared_digest);
+  private:
+  const std::string& _internal_pqc_kem_shared_digest() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_pqc_kem_shared_digest(const std::string& value);
+  std::string* _internal_mutable_pqc_kem_shared_digest();
+  public:
+
+  // string parent_ed25519_pub_pem = 4;
+  void clear_parent_ed25519_pub_pem();
+  const std::string& parent_ed25519_pub_pem() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_parent_ed25519_pub_pem(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_parent_ed25519_pub_pem();
+  PROTOBUF_NODISCARD std::string* release_parent_ed25519_pub_pem();
+  void set_allocated_parent_ed25519_pub_pem(std::string* parent_ed25519_pub_pem);
+  private:
+  const std::string& _internal_parent_ed25519_pub_pem() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_parent_ed25519_pub_pem(const std::string& value);
+  std::string* _internal_mutable_parent_ed25519_pub_pem();
+  public:
+
+  // bool accepted = 1;
+  void clear_accepted();
+  bool accepted() const;
+  void set_accepted(bool value);
+  private:
+  bool _internal_accepted() const;
+  void _internal_set_accepted(bool value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:sentinel.nexus.FederationSyncResponse)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::sentinel::nexus::FederatedVaccinePacket > vaccines_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr parent_site_id_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr pqc_kem_shared_digest_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr parent_ed25519_pub_pem_;
+    bool accepted_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -4647,9 +5732,1503 @@ inline void KillChainIncident::set_allocated_case_status(std::string* case_statu
   // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.KillChainIncident.case_status)
 }
 
+// -------------------------------------------------------------------
+
+// FederatedPeerInfo
+
+// string site_id = 1;
+inline void FederatedPeerInfo::clear_site_id() {
+  _impl_.site_id_.ClearToEmpty();
+}
+inline const std::string& FederatedPeerInfo::site_id() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedPeerInfo.site_id)
+  return _internal_site_id();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederatedPeerInfo::set_site_id(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.site_id_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedPeerInfo.site_id)
+}
+inline std::string* FederatedPeerInfo::mutable_site_id() {
+  std::string* _s = _internal_mutable_site_id();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederatedPeerInfo.site_id)
+  return _s;
+}
+inline const std::string& FederatedPeerInfo::_internal_site_id() const {
+  return _impl_.site_id_.Get();
+}
+inline void FederatedPeerInfo::_internal_set_site_id(const std::string& value) {
+  
+  _impl_.site_id_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederatedPeerInfo::_internal_mutable_site_id() {
+  
+  return _impl_.site_id_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederatedPeerInfo::release_site_id() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederatedPeerInfo.site_id)
+  return _impl_.site_id_.Release();
+}
+inline void FederatedPeerInfo::set_allocated_site_id(std::string* site_id) {
+  if (site_id != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.site_id_.SetAllocated(site_id, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.site_id_.IsDefault()) {
+    _impl_.site_id_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederatedPeerInfo.site_id)
+}
+
+// string role = 2;
+inline void FederatedPeerInfo::clear_role() {
+  _impl_.role_.ClearToEmpty();
+}
+inline const std::string& FederatedPeerInfo::role() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedPeerInfo.role)
+  return _internal_role();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederatedPeerInfo::set_role(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.role_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedPeerInfo.role)
+}
+inline std::string* FederatedPeerInfo::mutable_role() {
+  std::string* _s = _internal_mutable_role();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederatedPeerInfo.role)
+  return _s;
+}
+inline const std::string& FederatedPeerInfo::_internal_role() const {
+  return _impl_.role_.Get();
+}
+inline void FederatedPeerInfo::_internal_set_role(const std::string& value) {
+  
+  _impl_.role_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederatedPeerInfo::_internal_mutable_role() {
+  
+  return _impl_.role_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederatedPeerInfo::release_role() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederatedPeerInfo.role)
+  return _impl_.role_.Release();
+}
+inline void FederatedPeerInfo::set_allocated_role(std::string* role) {
+  if (role != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.role_.SetAllocated(role, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.role_.IsDefault()) {
+    _impl_.role_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederatedPeerInfo.role)
+}
+
+// string endpoint = 3;
+inline void FederatedPeerInfo::clear_endpoint() {
+  _impl_.endpoint_.ClearToEmpty();
+}
+inline const std::string& FederatedPeerInfo::endpoint() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedPeerInfo.endpoint)
+  return _internal_endpoint();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederatedPeerInfo::set_endpoint(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.endpoint_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedPeerInfo.endpoint)
+}
+inline std::string* FederatedPeerInfo::mutable_endpoint() {
+  std::string* _s = _internal_mutable_endpoint();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederatedPeerInfo.endpoint)
+  return _s;
+}
+inline const std::string& FederatedPeerInfo::_internal_endpoint() const {
+  return _impl_.endpoint_.Get();
+}
+inline void FederatedPeerInfo::_internal_set_endpoint(const std::string& value) {
+  
+  _impl_.endpoint_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederatedPeerInfo::_internal_mutable_endpoint() {
+  
+  return _impl_.endpoint_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederatedPeerInfo::release_endpoint() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederatedPeerInfo.endpoint)
+  return _impl_.endpoint_.Release();
+}
+inline void FederatedPeerInfo::set_allocated_endpoint(std::string* endpoint) {
+  if (endpoint != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.endpoint_.SetAllocated(endpoint, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.endpoint_.IsDefault()) {
+    _impl_.endpoint_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederatedPeerInfo.endpoint)
+}
+
+// string wg_tunnel_iface = 4;
+inline void FederatedPeerInfo::clear_wg_tunnel_iface() {
+  _impl_.wg_tunnel_iface_.ClearToEmpty();
+}
+inline const std::string& FederatedPeerInfo::wg_tunnel_iface() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedPeerInfo.wg_tunnel_iface)
+  return _internal_wg_tunnel_iface();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederatedPeerInfo::set_wg_tunnel_iface(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.wg_tunnel_iface_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedPeerInfo.wg_tunnel_iface)
+}
+inline std::string* FederatedPeerInfo::mutable_wg_tunnel_iface() {
+  std::string* _s = _internal_mutable_wg_tunnel_iface();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederatedPeerInfo.wg_tunnel_iface)
+  return _s;
+}
+inline const std::string& FederatedPeerInfo::_internal_wg_tunnel_iface() const {
+  return _impl_.wg_tunnel_iface_.Get();
+}
+inline void FederatedPeerInfo::_internal_set_wg_tunnel_iface(const std::string& value) {
+  
+  _impl_.wg_tunnel_iface_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederatedPeerInfo::_internal_mutable_wg_tunnel_iface() {
+  
+  return _impl_.wg_tunnel_iface_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederatedPeerInfo::release_wg_tunnel_iface() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederatedPeerInfo.wg_tunnel_iface)
+  return _impl_.wg_tunnel_iface_.Release();
+}
+inline void FederatedPeerInfo::set_allocated_wg_tunnel_iface(std::string* wg_tunnel_iface) {
+  if (wg_tunnel_iface != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.wg_tunnel_iface_.SetAllocated(wg_tunnel_iface, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.wg_tunnel_iface_.IsDefault()) {
+    _impl_.wg_tunnel_iface_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederatedPeerInfo.wg_tunnel_iface)
+}
+
+// string wg_endpoint_cidr = 5;
+inline void FederatedPeerInfo::clear_wg_endpoint_cidr() {
+  _impl_.wg_endpoint_cidr_.ClearToEmpty();
+}
+inline const std::string& FederatedPeerInfo::wg_endpoint_cidr() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedPeerInfo.wg_endpoint_cidr)
+  return _internal_wg_endpoint_cidr();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederatedPeerInfo::set_wg_endpoint_cidr(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.wg_endpoint_cidr_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedPeerInfo.wg_endpoint_cidr)
+}
+inline std::string* FederatedPeerInfo::mutable_wg_endpoint_cidr() {
+  std::string* _s = _internal_mutable_wg_endpoint_cidr();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederatedPeerInfo.wg_endpoint_cidr)
+  return _s;
+}
+inline const std::string& FederatedPeerInfo::_internal_wg_endpoint_cidr() const {
+  return _impl_.wg_endpoint_cidr_.Get();
+}
+inline void FederatedPeerInfo::_internal_set_wg_endpoint_cidr(const std::string& value) {
+  
+  _impl_.wg_endpoint_cidr_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederatedPeerInfo::_internal_mutable_wg_endpoint_cidr() {
+  
+  return _impl_.wg_endpoint_cidr_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederatedPeerInfo::release_wg_endpoint_cidr() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederatedPeerInfo.wg_endpoint_cidr)
+  return _impl_.wg_endpoint_cidr_.Release();
+}
+inline void FederatedPeerInfo::set_allocated_wg_endpoint_cidr(std::string* wg_endpoint_cidr) {
+  if (wg_endpoint_cidr != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.wg_endpoint_cidr_.SetAllocated(wg_endpoint_cidr, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.wg_endpoint_cidr_.IsDefault()) {
+    _impl_.wg_endpoint_cidr_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederatedPeerInfo.wg_endpoint_cidr)
+}
+
+// string pqc_kem_algorithm = 6;
+inline void FederatedPeerInfo::clear_pqc_kem_algorithm() {
+  _impl_.pqc_kem_algorithm_.ClearToEmpty();
+}
+inline const std::string& FederatedPeerInfo::pqc_kem_algorithm() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedPeerInfo.pqc_kem_algorithm)
+  return _internal_pqc_kem_algorithm();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederatedPeerInfo::set_pqc_kem_algorithm(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.pqc_kem_algorithm_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedPeerInfo.pqc_kem_algorithm)
+}
+inline std::string* FederatedPeerInfo::mutable_pqc_kem_algorithm() {
+  std::string* _s = _internal_mutable_pqc_kem_algorithm();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederatedPeerInfo.pqc_kem_algorithm)
+  return _s;
+}
+inline const std::string& FederatedPeerInfo::_internal_pqc_kem_algorithm() const {
+  return _impl_.pqc_kem_algorithm_.Get();
+}
+inline void FederatedPeerInfo::_internal_set_pqc_kem_algorithm(const std::string& value) {
+  
+  _impl_.pqc_kem_algorithm_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederatedPeerInfo::_internal_mutable_pqc_kem_algorithm() {
+  
+  return _impl_.pqc_kem_algorithm_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederatedPeerInfo::release_pqc_kem_algorithm() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederatedPeerInfo.pqc_kem_algorithm)
+  return _impl_.pqc_kem_algorithm_.Release();
+}
+inline void FederatedPeerInfo::set_allocated_pqc_kem_algorithm(std::string* pqc_kem_algorithm) {
+  if (pqc_kem_algorithm != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.pqc_kem_algorithm_.SetAllocated(pqc_kem_algorithm, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.pqc_kem_algorithm_.IsDefault()) {
+    _impl_.pqc_kem_algorithm_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederatedPeerInfo.pqc_kem_algorithm)
+}
+
+// string ed25519_public_key_pem = 7;
+inline void FederatedPeerInfo::clear_ed25519_public_key_pem() {
+  _impl_.ed25519_public_key_pem_.ClearToEmpty();
+}
+inline const std::string& FederatedPeerInfo::ed25519_public_key_pem() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedPeerInfo.ed25519_public_key_pem)
+  return _internal_ed25519_public_key_pem();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederatedPeerInfo::set_ed25519_public_key_pem(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.ed25519_public_key_pem_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedPeerInfo.ed25519_public_key_pem)
+}
+inline std::string* FederatedPeerInfo::mutable_ed25519_public_key_pem() {
+  std::string* _s = _internal_mutable_ed25519_public_key_pem();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederatedPeerInfo.ed25519_public_key_pem)
+  return _s;
+}
+inline const std::string& FederatedPeerInfo::_internal_ed25519_public_key_pem() const {
+  return _impl_.ed25519_public_key_pem_.Get();
+}
+inline void FederatedPeerInfo::_internal_set_ed25519_public_key_pem(const std::string& value) {
+  
+  _impl_.ed25519_public_key_pem_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederatedPeerInfo::_internal_mutable_ed25519_public_key_pem() {
+  
+  return _impl_.ed25519_public_key_pem_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederatedPeerInfo::release_ed25519_public_key_pem() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederatedPeerInfo.ed25519_public_key_pem)
+  return _impl_.ed25519_public_key_pem_.Release();
+}
+inline void FederatedPeerInfo::set_allocated_ed25519_public_key_pem(std::string* ed25519_public_key_pem) {
+  if (ed25519_public_key_pem != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.ed25519_public_key_pem_.SetAllocated(ed25519_public_key_pem, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.ed25519_public_key_pem_.IsDefault()) {
+    _impl_.ed25519_public_key_pem_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederatedPeerInfo.ed25519_public_key_pem)
+}
+
+// bool online = 8;
+inline void FederatedPeerInfo::clear_online() {
+  _impl_.online_ = false;
+}
+inline bool FederatedPeerInfo::_internal_online() const {
+  return _impl_.online_;
+}
+inline bool FederatedPeerInfo::online() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedPeerInfo.online)
+  return _internal_online();
+}
+inline void FederatedPeerInfo::_internal_set_online(bool value) {
+  
+  _impl_.online_ = value;
+}
+inline void FederatedPeerInfo::set_online(bool value) {
+  _internal_set_online(value);
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedPeerInfo.online)
+}
+
+// uint64 last_sync_ns = 9;
+inline void FederatedPeerInfo::clear_last_sync_ns() {
+  _impl_.last_sync_ns_ = uint64_t{0u};
+}
+inline uint64_t FederatedPeerInfo::_internal_last_sync_ns() const {
+  return _impl_.last_sync_ns_;
+}
+inline uint64_t FederatedPeerInfo::last_sync_ns() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedPeerInfo.last_sync_ns)
+  return _internal_last_sync_ns();
+}
+inline void FederatedPeerInfo::_internal_set_last_sync_ns(uint64_t value) {
+  
+  _impl_.last_sync_ns_ = value;
+}
+inline void FederatedPeerInfo::set_last_sync_ns(uint64_t value) {
+  _internal_set_last_sync_ns(value);
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedPeerInfo.last_sync_ns)
+}
+
+// uint64 vaccines_exchanged = 10;
+inline void FederatedPeerInfo::clear_vaccines_exchanged() {
+  _impl_.vaccines_exchanged_ = uint64_t{0u};
+}
+inline uint64_t FederatedPeerInfo::_internal_vaccines_exchanged() const {
+  return _impl_.vaccines_exchanged_;
+}
+inline uint64_t FederatedPeerInfo::vaccines_exchanged() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedPeerInfo.vaccines_exchanged)
+  return _internal_vaccines_exchanged();
+}
+inline void FederatedPeerInfo::_internal_set_vaccines_exchanged(uint64_t value) {
+  
+  _impl_.vaccines_exchanged_ = value;
+}
+inline void FederatedPeerInfo::set_vaccines_exchanged(uint64_t value) {
+  _internal_set_vaccines_exchanged(value);
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedPeerInfo.vaccines_exchanged)
+}
+
+// -------------------------------------------------------------------
+
+// FederatedVaccinePacket
+
+// string vaccine_id = 1;
+inline void FederatedVaccinePacket::clear_vaccine_id() {
+  _impl_.vaccine_id_.ClearToEmpty();
+}
+inline const std::string& FederatedVaccinePacket::vaccine_id() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedVaccinePacket.vaccine_id)
+  return _internal_vaccine_id();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederatedVaccinePacket::set_vaccine_id(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.vaccine_id_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedVaccinePacket.vaccine_id)
+}
+inline std::string* FederatedVaccinePacket::mutable_vaccine_id() {
+  std::string* _s = _internal_mutable_vaccine_id();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederatedVaccinePacket.vaccine_id)
+  return _s;
+}
+inline const std::string& FederatedVaccinePacket::_internal_vaccine_id() const {
+  return _impl_.vaccine_id_.Get();
+}
+inline void FederatedVaccinePacket::_internal_set_vaccine_id(const std::string& value) {
+  
+  _impl_.vaccine_id_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederatedVaccinePacket::_internal_mutable_vaccine_id() {
+  
+  return _impl_.vaccine_id_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederatedVaccinePacket::release_vaccine_id() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederatedVaccinePacket.vaccine_id)
+  return _impl_.vaccine_id_.Release();
+}
+inline void FederatedVaccinePacket::set_allocated_vaccine_id(std::string* vaccine_id) {
+  if (vaccine_id != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.vaccine_id_.SetAllocated(vaccine_id, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.vaccine_id_.IsDefault()) {
+    _impl_.vaccine_id_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederatedVaccinePacket.vaccine_id)
+}
+
+// string origin_site_id = 2;
+inline void FederatedVaccinePacket::clear_origin_site_id() {
+  _impl_.origin_site_id_.ClearToEmpty();
+}
+inline const std::string& FederatedVaccinePacket::origin_site_id() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedVaccinePacket.origin_site_id)
+  return _internal_origin_site_id();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederatedVaccinePacket::set_origin_site_id(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.origin_site_id_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedVaccinePacket.origin_site_id)
+}
+inline std::string* FederatedVaccinePacket::mutable_origin_site_id() {
+  std::string* _s = _internal_mutable_origin_site_id();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederatedVaccinePacket.origin_site_id)
+  return _s;
+}
+inline const std::string& FederatedVaccinePacket::_internal_origin_site_id() const {
+  return _impl_.origin_site_id_.Get();
+}
+inline void FederatedVaccinePacket::_internal_set_origin_site_id(const std::string& value) {
+  
+  _impl_.origin_site_id_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederatedVaccinePacket::_internal_mutable_origin_site_id() {
+  
+  return _impl_.origin_site_id_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederatedVaccinePacket::release_origin_site_id() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederatedVaccinePacket.origin_site_id)
+  return _impl_.origin_site_id_.Release();
+}
+inline void FederatedVaccinePacket::set_allocated_origin_site_id(std::string* origin_site_id) {
+  if (origin_site_id != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.origin_site_id_.SetAllocated(origin_site_id, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.origin_site_id_.IsDefault()) {
+    _impl_.origin_site_id_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederatedVaccinePacket.origin_site_id)
+}
+
+// uint64 timestamp_ns = 3;
+inline void FederatedVaccinePacket::clear_timestamp_ns() {
+  _impl_.timestamp_ns_ = uint64_t{0u};
+}
+inline uint64_t FederatedVaccinePacket::_internal_timestamp_ns() const {
+  return _impl_.timestamp_ns_;
+}
+inline uint64_t FederatedVaccinePacket::timestamp_ns() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedVaccinePacket.timestamp_ns)
+  return _internal_timestamp_ns();
+}
+inline void FederatedVaccinePacket::_internal_set_timestamp_ns(uint64_t value) {
+  
+  _impl_.timestamp_ns_ = value;
+}
+inline void FederatedVaccinePacket::set_timestamp_ns(uint64_t value) {
+  _internal_set_timestamp_ns(value);
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedVaccinePacket.timestamp_ns)
+}
+
+// repeated string blocked_ips = 4;
+inline int FederatedVaccinePacket::_internal_blocked_ips_size() const {
+  return _impl_.blocked_ips_.size();
+}
+inline int FederatedVaccinePacket::blocked_ips_size() const {
+  return _internal_blocked_ips_size();
+}
+inline void FederatedVaccinePacket::clear_blocked_ips() {
+  _impl_.blocked_ips_.Clear();
+}
+inline std::string* FederatedVaccinePacket::add_blocked_ips() {
+  std::string* _s = _internal_add_blocked_ips();
+  // @@protoc_insertion_point(field_add_mutable:sentinel.nexus.FederatedVaccinePacket.blocked_ips)
+  return _s;
+}
+inline const std::string& FederatedVaccinePacket::_internal_blocked_ips(int index) const {
+  return _impl_.blocked_ips_.Get(index);
+}
+inline const std::string& FederatedVaccinePacket::blocked_ips(int index) const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedVaccinePacket.blocked_ips)
+  return _internal_blocked_ips(index);
+}
+inline std::string* FederatedVaccinePacket::mutable_blocked_ips(int index) {
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederatedVaccinePacket.blocked_ips)
+  return _impl_.blocked_ips_.Mutable(index);
+}
+inline void FederatedVaccinePacket::set_blocked_ips(int index, const std::string& value) {
+  _impl_.blocked_ips_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedVaccinePacket.blocked_ips)
+}
+inline void FederatedVaccinePacket::set_blocked_ips(int index, std::string&& value) {
+  _impl_.blocked_ips_.Mutable(index)->assign(std::move(value));
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedVaccinePacket.blocked_ips)
+}
+inline void FederatedVaccinePacket::set_blocked_ips(int index, const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _impl_.blocked_ips_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:sentinel.nexus.FederatedVaccinePacket.blocked_ips)
+}
+inline void FederatedVaccinePacket::set_blocked_ips(int index, const char* value, size_t size) {
+  _impl_.blocked_ips_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:sentinel.nexus.FederatedVaccinePacket.blocked_ips)
+}
+inline std::string* FederatedVaccinePacket::_internal_add_blocked_ips() {
+  return _impl_.blocked_ips_.Add();
+}
+inline void FederatedVaccinePacket::add_blocked_ips(const std::string& value) {
+  _impl_.blocked_ips_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:sentinel.nexus.FederatedVaccinePacket.blocked_ips)
+}
+inline void FederatedVaccinePacket::add_blocked_ips(std::string&& value) {
+  _impl_.blocked_ips_.Add(std::move(value));
+  // @@protoc_insertion_point(field_add:sentinel.nexus.FederatedVaccinePacket.blocked_ips)
+}
+inline void FederatedVaccinePacket::add_blocked_ips(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _impl_.blocked_ips_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:sentinel.nexus.FederatedVaccinePacket.blocked_ips)
+}
+inline void FederatedVaccinePacket::add_blocked_ips(const char* value, size_t size) {
+  _impl_.blocked_ips_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:sentinel.nexus.FederatedVaccinePacket.blocked_ips)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>&
+FederatedVaccinePacket::blocked_ips() const {
+  // @@protoc_insertion_point(field_list:sentinel.nexus.FederatedVaccinePacket.blocked_ips)
+  return _impl_.blocked_ips_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>*
+FederatedVaccinePacket::mutable_blocked_ips() {
+  // @@protoc_insertion_point(field_mutable_list:sentinel.nexus.FederatedVaccinePacket.blocked_ips)
+  return &_impl_.blocked_ips_;
+}
+
+// repeated string mitre_technique_ids = 5;
+inline int FederatedVaccinePacket::_internal_mitre_technique_ids_size() const {
+  return _impl_.mitre_technique_ids_.size();
+}
+inline int FederatedVaccinePacket::mitre_technique_ids_size() const {
+  return _internal_mitre_technique_ids_size();
+}
+inline void FederatedVaccinePacket::clear_mitre_technique_ids() {
+  _impl_.mitre_technique_ids_.Clear();
+}
+inline std::string* FederatedVaccinePacket::add_mitre_technique_ids() {
+  std::string* _s = _internal_add_mitre_technique_ids();
+  // @@protoc_insertion_point(field_add_mutable:sentinel.nexus.FederatedVaccinePacket.mitre_technique_ids)
+  return _s;
+}
+inline const std::string& FederatedVaccinePacket::_internal_mitre_technique_ids(int index) const {
+  return _impl_.mitre_technique_ids_.Get(index);
+}
+inline const std::string& FederatedVaccinePacket::mitre_technique_ids(int index) const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedVaccinePacket.mitre_technique_ids)
+  return _internal_mitre_technique_ids(index);
+}
+inline std::string* FederatedVaccinePacket::mutable_mitre_technique_ids(int index) {
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederatedVaccinePacket.mitre_technique_ids)
+  return _impl_.mitre_technique_ids_.Mutable(index);
+}
+inline void FederatedVaccinePacket::set_mitre_technique_ids(int index, const std::string& value) {
+  _impl_.mitre_technique_ids_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedVaccinePacket.mitre_technique_ids)
+}
+inline void FederatedVaccinePacket::set_mitre_technique_ids(int index, std::string&& value) {
+  _impl_.mitre_technique_ids_.Mutable(index)->assign(std::move(value));
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedVaccinePacket.mitre_technique_ids)
+}
+inline void FederatedVaccinePacket::set_mitre_technique_ids(int index, const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _impl_.mitre_technique_ids_.Mutable(index)->assign(value);
+  // @@protoc_insertion_point(field_set_char:sentinel.nexus.FederatedVaccinePacket.mitre_technique_ids)
+}
+inline void FederatedVaccinePacket::set_mitre_technique_ids(int index, const char* value, size_t size) {
+  _impl_.mitre_technique_ids_.Mutable(index)->assign(
+    reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_set_pointer:sentinel.nexus.FederatedVaccinePacket.mitre_technique_ids)
+}
+inline std::string* FederatedVaccinePacket::_internal_add_mitre_technique_ids() {
+  return _impl_.mitre_technique_ids_.Add();
+}
+inline void FederatedVaccinePacket::add_mitre_technique_ids(const std::string& value) {
+  _impl_.mitre_technique_ids_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add:sentinel.nexus.FederatedVaccinePacket.mitre_technique_ids)
+}
+inline void FederatedVaccinePacket::add_mitre_technique_ids(std::string&& value) {
+  _impl_.mitre_technique_ids_.Add(std::move(value));
+  // @@protoc_insertion_point(field_add:sentinel.nexus.FederatedVaccinePacket.mitre_technique_ids)
+}
+inline void FederatedVaccinePacket::add_mitre_technique_ids(const char* value) {
+  GOOGLE_DCHECK(value != nullptr);
+  _impl_.mitre_technique_ids_.Add()->assign(value);
+  // @@protoc_insertion_point(field_add_char:sentinel.nexus.FederatedVaccinePacket.mitre_technique_ids)
+}
+inline void FederatedVaccinePacket::add_mitre_technique_ids(const char* value, size_t size) {
+  _impl_.mitre_technique_ids_.Add()->assign(reinterpret_cast<const char*>(value), size);
+  // @@protoc_insertion_point(field_add_pointer:sentinel.nexus.FederatedVaccinePacket.mitre_technique_ids)
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>&
+FederatedVaccinePacket::mitre_technique_ids() const {
+  // @@protoc_insertion_point(field_list:sentinel.nexus.FederatedVaccinePacket.mitre_technique_ids)
+  return _impl_.mitre_technique_ids_;
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>*
+FederatedVaccinePacket::mutable_mitre_technique_ids() {
+  // @@protoc_insertion_point(field_mutable_list:sentinel.nexus.FederatedVaccinePacket.mitre_technique_ids)
+  return &_impl_.mitre_technique_ids_;
+}
+
+// string threat_category = 6;
+inline void FederatedVaccinePacket::clear_threat_category() {
+  _impl_.threat_category_.ClearToEmpty();
+}
+inline const std::string& FederatedVaccinePacket::threat_category() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedVaccinePacket.threat_category)
+  return _internal_threat_category();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederatedVaccinePacket::set_threat_category(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.threat_category_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedVaccinePacket.threat_category)
+}
+inline std::string* FederatedVaccinePacket::mutable_threat_category() {
+  std::string* _s = _internal_mutable_threat_category();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederatedVaccinePacket.threat_category)
+  return _s;
+}
+inline const std::string& FederatedVaccinePacket::_internal_threat_category() const {
+  return _impl_.threat_category_.Get();
+}
+inline void FederatedVaccinePacket::_internal_set_threat_category(const std::string& value) {
+  
+  _impl_.threat_category_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederatedVaccinePacket::_internal_mutable_threat_category() {
+  
+  return _impl_.threat_category_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederatedVaccinePacket::release_threat_category() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederatedVaccinePacket.threat_category)
+  return _impl_.threat_category_.Release();
+}
+inline void FederatedVaccinePacket::set_allocated_threat_category(std::string* threat_category) {
+  if (threat_category != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.threat_category_.SetAllocated(threat_category, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.threat_category_.IsDefault()) {
+    _impl_.threat_category_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederatedVaccinePacket.threat_category)
+}
+
+// float confidence = 7;
+inline void FederatedVaccinePacket::clear_confidence() {
+  _impl_.confidence_ = 0;
+}
+inline float FederatedVaccinePacket::_internal_confidence() const {
+  return _impl_.confidence_;
+}
+inline float FederatedVaccinePacket::confidence() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedVaccinePacket.confidence)
+  return _internal_confidence();
+}
+inline void FederatedVaccinePacket::_internal_set_confidence(float value) {
+  
+  _impl_.confidence_ = value;
+}
+inline void FederatedVaccinePacket::set_confidence(float value) {
+  _internal_set_confidence(value);
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedVaccinePacket.confidence)
+}
+
+// string ota_model_slot = 8;
+inline void FederatedVaccinePacket::clear_ota_model_slot() {
+  _impl_.ota_model_slot_.ClearToEmpty();
+}
+inline const std::string& FederatedVaccinePacket::ota_model_slot() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedVaccinePacket.ota_model_slot)
+  return _internal_ota_model_slot();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederatedVaccinePacket::set_ota_model_slot(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.ota_model_slot_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedVaccinePacket.ota_model_slot)
+}
+inline std::string* FederatedVaccinePacket::mutable_ota_model_slot() {
+  std::string* _s = _internal_mutable_ota_model_slot();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederatedVaccinePacket.ota_model_slot)
+  return _s;
+}
+inline const std::string& FederatedVaccinePacket::_internal_ota_model_slot() const {
+  return _impl_.ota_model_slot_.Get();
+}
+inline void FederatedVaccinePacket::_internal_set_ota_model_slot(const std::string& value) {
+  
+  _impl_.ota_model_slot_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederatedVaccinePacket::_internal_mutable_ota_model_slot() {
+  
+  return _impl_.ota_model_slot_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederatedVaccinePacket::release_ota_model_slot() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederatedVaccinePacket.ota_model_slot)
+  return _impl_.ota_model_slot_.Release();
+}
+inline void FederatedVaccinePacket::set_allocated_ota_model_slot(std::string* ota_model_slot) {
+  if (ota_model_slot != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.ota_model_slot_.SetAllocated(ota_model_slot, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.ota_model_slot_.IsDefault()) {
+    _impl_.ota_model_slot_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederatedVaccinePacket.ota_model_slot)
+}
+
+// string ota_model_version = 9;
+inline void FederatedVaccinePacket::clear_ota_model_version() {
+  _impl_.ota_model_version_.ClearToEmpty();
+}
+inline const std::string& FederatedVaccinePacket::ota_model_version() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedVaccinePacket.ota_model_version)
+  return _internal_ota_model_version();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederatedVaccinePacket::set_ota_model_version(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.ota_model_version_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedVaccinePacket.ota_model_version)
+}
+inline std::string* FederatedVaccinePacket::mutable_ota_model_version() {
+  std::string* _s = _internal_mutable_ota_model_version();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederatedVaccinePacket.ota_model_version)
+  return _s;
+}
+inline const std::string& FederatedVaccinePacket::_internal_ota_model_version() const {
+  return _impl_.ota_model_version_.Get();
+}
+inline void FederatedVaccinePacket::_internal_set_ota_model_version(const std::string& value) {
+  
+  _impl_.ota_model_version_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederatedVaccinePacket::_internal_mutable_ota_model_version() {
+  
+  return _impl_.ota_model_version_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederatedVaccinePacket::release_ota_model_version() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederatedVaccinePacket.ota_model_version)
+  return _impl_.ota_model_version_.Release();
+}
+inline void FederatedVaccinePacket::set_allocated_ota_model_version(std::string* ota_model_version) {
+  if (ota_model_version != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.ota_model_version_.SetAllocated(ota_model_version, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.ota_model_version_.IsDefault()) {
+    _impl_.ota_model_version_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederatedVaccinePacket.ota_model_version)
+}
+
+// string ota_model_sha256 = 10;
+inline void FederatedVaccinePacket::clear_ota_model_sha256() {
+  _impl_.ota_model_sha256_.ClearToEmpty();
+}
+inline const std::string& FederatedVaccinePacket::ota_model_sha256() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedVaccinePacket.ota_model_sha256)
+  return _internal_ota_model_sha256();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederatedVaccinePacket::set_ota_model_sha256(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.ota_model_sha256_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedVaccinePacket.ota_model_sha256)
+}
+inline std::string* FederatedVaccinePacket::mutable_ota_model_sha256() {
+  std::string* _s = _internal_mutable_ota_model_sha256();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederatedVaccinePacket.ota_model_sha256)
+  return _s;
+}
+inline const std::string& FederatedVaccinePacket::_internal_ota_model_sha256() const {
+  return _impl_.ota_model_sha256_.Get();
+}
+inline void FederatedVaccinePacket::_internal_set_ota_model_sha256(const std::string& value) {
+  
+  _impl_.ota_model_sha256_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederatedVaccinePacket::_internal_mutable_ota_model_sha256() {
+  
+  return _impl_.ota_model_sha256_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederatedVaccinePacket::release_ota_model_sha256() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederatedVaccinePacket.ota_model_sha256)
+  return _impl_.ota_model_sha256_.Release();
+}
+inline void FederatedVaccinePacket::set_allocated_ota_model_sha256(std::string* ota_model_sha256) {
+  if (ota_model_sha256 != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.ota_model_sha256_.SetAllocated(ota_model_sha256, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.ota_model_sha256_.IsDefault()) {
+    _impl_.ota_model_sha256_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederatedVaccinePacket.ota_model_sha256)
+}
+
+// bytes pqc_kem_ciphertext = 11;
+inline void FederatedVaccinePacket::clear_pqc_kem_ciphertext() {
+  _impl_.pqc_kem_ciphertext_.ClearToEmpty();
+}
+inline const std::string& FederatedVaccinePacket::pqc_kem_ciphertext() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedVaccinePacket.pqc_kem_ciphertext)
+  return _internal_pqc_kem_ciphertext();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederatedVaccinePacket::set_pqc_kem_ciphertext(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.pqc_kem_ciphertext_.SetBytes(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedVaccinePacket.pqc_kem_ciphertext)
+}
+inline std::string* FederatedVaccinePacket::mutable_pqc_kem_ciphertext() {
+  std::string* _s = _internal_mutable_pqc_kem_ciphertext();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederatedVaccinePacket.pqc_kem_ciphertext)
+  return _s;
+}
+inline const std::string& FederatedVaccinePacket::_internal_pqc_kem_ciphertext() const {
+  return _impl_.pqc_kem_ciphertext_.Get();
+}
+inline void FederatedVaccinePacket::_internal_set_pqc_kem_ciphertext(const std::string& value) {
+  
+  _impl_.pqc_kem_ciphertext_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederatedVaccinePacket::_internal_mutable_pqc_kem_ciphertext() {
+  
+  return _impl_.pqc_kem_ciphertext_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederatedVaccinePacket::release_pqc_kem_ciphertext() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederatedVaccinePacket.pqc_kem_ciphertext)
+  return _impl_.pqc_kem_ciphertext_.Release();
+}
+inline void FederatedVaccinePacket::set_allocated_pqc_kem_ciphertext(std::string* pqc_kem_ciphertext) {
+  if (pqc_kem_ciphertext != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.pqc_kem_ciphertext_.SetAllocated(pqc_kem_ciphertext, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.pqc_kem_ciphertext_.IsDefault()) {
+    _impl_.pqc_kem_ciphertext_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederatedVaccinePacket.pqc_kem_ciphertext)
+}
+
+// bytes ed25519_signature = 12;
+inline void FederatedVaccinePacket::clear_ed25519_signature() {
+  _impl_.ed25519_signature_.ClearToEmpty();
+}
+inline const std::string& FederatedVaccinePacket::ed25519_signature() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederatedVaccinePacket.ed25519_signature)
+  return _internal_ed25519_signature();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederatedVaccinePacket::set_ed25519_signature(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.ed25519_signature_.SetBytes(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederatedVaccinePacket.ed25519_signature)
+}
+inline std::string* FederatedVaccinePacket::mutable_ed25519_signature() {
+  std::string* _s = _internal_mutable_ed25519_signature();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederatedVaccinePacket.ed25519_signature)
+  return _s;
+}
+inline const std::string& FederatedVaccinePacket::_internal_ed25519_signature() const {
+  return _impl_.ed25519_signature_.Get();
+}
+inline void FederatedVaccinePacket::_internal_set_ed25519_signature(const std::string& value) {
+  
+  _impl_.ed25519_signature_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederatedVaccinePacket::_internal_mutable_ed25519_signature() {
+  
+  return _impl_.ed25519_signature_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederatedVaccinePacket::release_ed25519_signature() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederatedVaccinePacket.ed25519_signature)
+  return _impl_.ed25519_signature_.Release();
+}
+inline void FederatedVaccinePacket::set_allocated_ed25519_signature(std::string* ed25519_signature) {
+  if (ed25519_signature != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.ed25519_signature_.SetAllocated(ed25519_signature, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.ed25519_signature_.IsDefault()) {
+    _impl_.ed25519_signature_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederatedVaccinePacket.ed25519_signature)
+}
+
+// -------------------------------------------------------------------
+
+// FederationSyncRequest
+
+// string site_id = 1;
+inline void FederationSyncRequest::clear_site_id() {
+  _impl_.site_id_.ClearToEmpty();
+}
+inline const std::string& FederationSyncRequest::site_id() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederationSyncRequest.site_id)
+  return _internal_site_id();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederationSyncRequest::set_site_id(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.site_id_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederationSyncRequest.site_id)
+}
+inline std::string* FederationSyncRequest::mutable_site_id() {
+  std::string* _s = _internal_mutable_site_id();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederationSyncRequest.site_id)
+  return _s;
+}
+inline const std::string& FederationSyncRequest::_internal_site_id() const {
+  return _impl_.site_id_.Get();
+}
+inline void FederationSyncRequest::_internal_set_site_id(const std::string& value) {
+  
+  _impl_.site_id_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederationSyncRequest::_internal_mutable_site_id() {
+  
+  return _impl_.site_id_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederationSyncRequest::release_site_id() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederationSyncRequest.site_id)
+  return _impl_.site_id_.Release();
+}
+inline void FederationSyncRequest::set_allocated_site_id(std::string* site_id) {
+  if (site_id != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.site_id_.SetAllocated(site_id, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.site_id_.IsDefault()) {
+    _impl_.site_id_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederationSyncRequest.site_id)
+}
+
+// string site_role = 2;
+inline void FederationSyncRequest::clear_site_role() {
+  _impl_.site_role_.ClearToEmpty();
+}
+inline const std::string& FederationSyncRequest::site_role() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederationSyncRequest.site_role)
+  return _internal_site_role();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederationSyncRequest::set_site_role(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.site_role_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederationSyncRequest.site_role)
+}
+inline std::string* FederationSyncRequest::mutable_site_role() {
+  std::string* _s = _internal_mutable_site_role();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederationSyncRequest.site_role)
+  return _s;
+}
+inline const std::string& FederationSyncRequest::_internal_site_role() const {
+  return _impl_.site_role_.Get();
+}
+inline void FederationSyncRequest::_internal_set_site_role(const std::string& value) {
+  
+  _impl_.site_role_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederationSyncRequest::_internal_mutable_site_role() {
+  
+  return _impl_.site_role_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederationSyncRequest::release_site_role() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederationSyncRequest.site_role)
+  return _impl_.site_role_.Release();
+}
+inline void FederationSyncRequest::set_allocated_site_role(std::string* site_role) {
+  if (site_role != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.site_role_.SetAllocated(site_role, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.site_role_.IsDefault()) {
+    _impl_.site_role_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederationSyncRequest.site_role)
+}
+
+// uint64 since_timestamp_ns = 3;
+inline void FederationSyncRequest::clear_since_timestamp_ns() {
+  _impl_.since_timestamp_ns_ = uint64_t{0u};
+}
+inline uint64_t FederationSyncRequest::_internal_since_timestamp_ns() const {
+  return _impl_.since_timestamp_ns_;
+}
+inline uint64_t FederationSyncRequest::since_timestamp_ns() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederationSyncRequest.since_timestamp_ns)
+  return _internal_since_timestamp_ns();
+}
+inline void FederationSyncRequest::_internal_set_since_timestamp_ns(uint64_t value) {
+  
+  _impl_.since_timestamp_ns_ = value;
+}
+inline void FederationSyncRequest::set_since_timestamp_ns(uint64_t value) {
+  _internal_set_since_timestamp_ns(value);
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederationSyncRequest.since_timestamp_ns)
+}
+
+// bytes pqc_kem_ciphertext = 4;
+inline void FederationSyncRequest::clear_pqc_kem_ciphertext() {
+  _impl_.pqc_kem_ciphertext_.ClearToEmpty();
+}
+inline const std::string& FederationSyncRequest::pqc_kem_ciphertext() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederationSyncRequest.pqc_kem_ciphertext)
+  return _internal_pqc_kem_ciphertext();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederationSyncRequest::set_pqc_kem_ciphertext(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.pqc_kem_ciphertext_.SetBytes(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederationSyncRequest.pqc_kem_ciphertext)
+}
+inline std::string* FederationSyncRequest::mutable_pqc_kem_ciphertext() {
+  std::string* _s = _internal_mutable_pqc_kem_ciphertext();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederationSyncRequest.pqc_kem_ciphertext)
+  return _s;
+}
+inline const std::string& FederationSyncRequest::_internal_pqc_kem_ciphertext() const {
+  return _impl_.pqc_kem_ciphertext_.Get();
+}
+inline void FederationSyncRequest::_internal_set_pqc_kem_ciphertext(const std::string& value) {
+  
+  _impl_.pqc_kem_ciphertext_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederationSyncRequest::_internal_mutable_pqc_kem_ciphertext() {
+  
+  return _impl_.pqc_kem_ciphertext_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederationSyncRequest::release_pqc_kem_ciphertext() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederationSyncRequest.pqc_kem_ciphertext)
+  return _impl_.pqc_kem_ciphertext_.Release();
+}
+inline void FederationSyncRequest::set_allocated_pqc_kem_ciphertext(std::string* pqc_kem_ciphertext) {
+  if (pqc_kem_ciphertext != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.pqc_kem_ciphertext_.SetAllocated(pqc_kem_ciphertext, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.pqc_kem_ciphertext_.IsDefault()) {
+    _impl_.pqc_kem_ciphertext_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederationSyncRequest.pqc_kem_ciphertext)
+}
+
+// string peer_ed25519_pub_pem = 5;
+inline void FederationSyncRequest::clear_peer_ed25519_pub_pem() {
+  _impl_.peer_ed25519_pub_pem_.ClearToEmpty();
+}
+inline const std::string& FederationSyncRequest::peer_ed25519_pub_pem() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederationSyncRequest.peer_ed25519_pub_pem)
+  return _internal_peer_ed25519_pub_pem();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederationSyncRequest::set_peer_ed25519_pub_pem(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.peer_ed25519_pub_pem_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederationSyncRequest.peer_ed25519_pub_pem)
+}
+inline std::string* FederationSyncRequest::mutable_peer_ed25519_pub_pem() {
+  std::string* _s = _internal_mutable_peer_ed25519_pub_pem();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederationSyncRequest.peer_ed25519_pub_pem)
+  return _s;
+}
+inline const std::string& FederationSyncRequest::_internal_peer_ed25519_pub_pem() const {
+  return _impl_.peer_ed25519_pub_pem_.Get();
+}
+inline void FederationSyncRequest::_internal_set_peer_ed25519_pub_pem(const std::string& value) {
+  
+  _impl_.peer_ed25519_pub_pem_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederationSyncRequest::_internal_mutable_peer_ed25519_pub_pem() {
+  
+  return _impl_.peer_ed25519_pub_pem_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederationSyncRequest::release_peer_ed25519_pub_pem() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederationSyncRequest.peer_ed25519_pub_pem)
+  return _impl_.peer_ed25519_pub_pem_.Release();
+}
+inline void FederationSyncRequest::set_allocated_peer_ed25519_pub_pem(std::string* peer_ed25519_pub_pem) {
+  if (peer_ed25519_pub_pem != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.peer_ed25519_pub_pem_.SetAllocated(peer_ed25519_pub_pem, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.peer_ed25519_pub_pem_.IsDefault()) {
+    _impl_.peer_ed25519_pub_pem_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederationSyncRequest.peer_ed25519_pub_pem)
+}
+
+// repeated .sentinel.nexus.FederatedVaccinePacket vaccines = 6;
+inline int FederationSyncRequest::_internal_vaccines_size() const {
+  return _impl_.vaccines_.size();
+}
+inline int FederationSyncRequest::vaccines_size() const {
+  return _internal_vaccines_size();
+}
+inline void FederationSyncRequest::clear_vaccines() {
+  _impl_.vaccines_.Clear();
+}
+inline ::sentinel::nexus::FederatedVaccinePacket* FederationSyncRequest::mutable_vaccines(int index) {
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederationSyncRequest.vaccines)
+  return _impl_.vaccines_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::sentinel::nexus::FederatedVaccinePacket >*
+FederationSyncRequest::mutable_vaccines() {
+  // @@protoc_insertion_point(field_mutable_list:sentinel.nexus.FederationSyncRequest.vaccines)
+  return &_impl_.vaccines_;
+}
+inline const ::sentinel::nexus::FederatedVaccinePacket& FederationSyncRequest::_internal_vaccines(int index) const {
+  return _impl_.vaccines_.Get(index);
+}
+inline const ::sentinel::nexus::FederatedVaccinePacket& FederationSyncRequest::vaccines(int index) const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederationSyncRequest.vaccines)
+  return _internal_vaccines(index);
+}
+inline ::sentinel::nexus::FederatedVaccinePacket* FederationSyncRequest::_internal_add_vaccines() {
+  return _impl_.vaccines_.Add();
+}
+inline ::sentinel::nexus::FederatedVaccinePacket* FederationSyncRequest::add_vaccines() {
+  ::sentinel::nexus::FederatedVaccinePacket* _add = _internal_add_vaccines();
+  // @@protoc_insertion_point(field_add:sentinel.nexus.FederationSyncRequest.vaccines)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::sentinel::nexus::FederatedVaccinePacket >&
+FederationSyncRequest::vaccines() const {
+  // @@protoc_insertion_point(field_list:sentinel.nexus.FederationSyncRequest.vaccines)
+  return _impl_.vaccines_;
+}
+
+// -------------------------------------------------------------------
+
+// FederationSyncResponse
+
+// bool accepted = 1;
+inline void FederationSyncResponse::clear_accepted() {
+  _impl_.accepted_ = false;
+}
+inline bool FederationSyncResponse::_internal_accepted() const {
+  return _impl_.accepted_;
+}
+inline bool FederationSyncResponse::accepted() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederationSyncResponse.accepted)
+  return _internal_accepted();
+}
+inline void FederationSyncResponse::_internal_set_accepted(bool value) {
+  
+  _impl_.accepted_ = value;
+}
+inline void FederationSyncResponse::set_accepted(bool value) {
+  _internal_set_accepted(value);
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederationSyncResponse.accepted)
+}
+
+// string parent_site_id = 2;
+inline void FederationSyncResponse::clear_parent_site_id() {
+  _impl_.parent_site_id_.ClearToEmpty();
+}
+inline const std::string& FederationSyncResponse::parent_site_id() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederationSyncResponse.parent_site_id)
+  return _internal_parent_site_id();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederationSyncResponse::set_parent_site_id(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.parent_site_id_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederationSyncResponse.parent_site_id)
+}
+inline std::string* FederationSyncResponse::mutable_parent_site_id() {
+  std::string* _s = _internal_mutable_parent_site_id();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederationSyncResponse.parent_site_id)
+  return _s;
+}
+inline const std::string& FederationSyncResponse::_internal_parent_site_id() const {
+  return _impl_.parent_site_id_.Get();
+}
+inline void FederationSyncResponse::_internal_set_parent_site_id(const std::string& value) {
+  
+  _impl_.parent_site_id_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederationSyncResponse::_internal_mutable_parent_site_id() {
+  
+  return _impl_.parent_site_id_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederationSyncResponse::release_parent_site_id() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederationSyncResponse.parent_site_id)
+  return _impl_.parent_site_id_.Release();
+}
+inline void FederationSyncResponse::set_allocated_parent_site_id(std::string* parent_site_id) {
+  if (parent_site_id != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.parent_site_id_.SetAllocated(parent_site_id, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.parent_site_id_.IsDefault()) {
+    _impl_.parent_site_id_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederationSyncResponse.parent_site_id)
+}
+
+// string pqc_kem_shared_digest = 3;
+inline void FederationSyncResponse::clear_pqc_kem_shared_digest() {
+  _impl_.pqc_kem_shared_digest_.ClearToEmpty();
+}
+inline const std::string& FederationSyncResponse::pqc_kem_shared_digest() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederationSyncResponse.pqc_kem_shared_digest)
+  return _internal_pqc_kem_shared_digest();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederationSyncResponse::set_pqc_kem_shared_digest(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.pqc_kem_shared_digest_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederationSyncResponse.pqc_kem_shared_digest)
+}
+inline std::string* FederationSyncResponse::mutable_pqc_kem_shared_digest() {
+  std::string* _s = _internal_mutable_pqc_kem_shared_digest();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederationSyncResponse.pqc_kem_shared_digest)
+  return _s;
+}
+inline const std::string& FederationSyncResponse::_internal_pqc_kem_shared_digest() const {
+  return _impl_.pqc_kem_shared_digest_.Get();
+}
+inline void FederationSyncResponse::_internal_set_pqc_kem_shared_digest(const std::string& value) {
+  
+  _impl_.pqc_kem_shared_digest_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederationSyncResponse::_internal_mutable_pqc_kem_shared_digest() {
+  
+  return _impl_.pqc_kem_shared_digest_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederationSyncResponse::release_pqc_kem_shared_digest() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederationSyncResponse.pqc_kem_shared_digest)
+  return _impl_.pqc_kem_shared_digest_.Release();
+}
+inline void FederationSyncResponse::set_allocated_pqc_kem_shared_digest(std::string* pqc_kem_shared_digest) {
+  if (pqc_kem_shared_digest != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.pqc_kem_shared_digest_.SetAllocated(pqc_kem_shared_digest, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.pqc_kem_shared_digest_.IsDefault()) {
+    _impl_.pqc_kem_shared_digest_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederationSyncResponse.pqc_kem_shared_digest)
+}
+
+// string parent_ed25519_pub_pem = 4;
+inline void FederationSyncResponse::clear_parent_ed25519_pub_pem() {
+  _impl_.parent_ed25519_pub_pem_.ClearToEmpty();
+}
+inline const std::string& FederationSyncResponse::parent_ed25519_pub_pem() const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederationSyncResponse.parent_ed25519_pub_pem)
+  return _internal_parent_ed25519_pub_pem();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void FederationSyncResponse::set_parent_ed25519_pub_pem(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.parent_ed25519_pub_pem_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:sentinel.nexus.FederationSyncResponse.parent_ed25519_pub_pem)
+}
+inline std::string* FederationSyncResponse::mutable_parent_ed25519_pub_pem() {
+  std::string* _s = _internal_mutable_parent_ed25519_pub_pem();
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederationSyncResponse.parent_ed25519_pub_pem)
+  return _s;
+}
+inline const std::string& FederationSyncResponse::_internal_parent_ed25519_pub_pem() const {
+  return _impl_.parent_ed25519_pub_pem_.Get();
+}
+inline void FederationSyncResponse::_internal_set_parent_ed25519_pub_pem(const std::string& value) {
+  
+  _impl_.parent_ed25519_pub_pem_.Set(value, GetArenaForAllocation());
+}
+inline std::string* FederationSyncResponse::_internal_mutable_parent_ed25519_pub_pem() {
+  
+  return _impl_.parent_ed25519_pub_pem_.Mutable(GetArenaForAllocation());
+}
+inline std::string* FederationSyncResponse::release_parent_ed25519_pub_pem() {
+  // @@protoc_insertion_point(field_release:sentinel.nexus.FederationSyncResponse.parent_ed25519_pub_pem)
+  return _impl_.parent_ed25519_pub_pem_.Release();
+}
+inline void FederationSyncResponse::set_allocated_parent_ed25519_pub_pem(std::string* parent_ed25519_pub_pem) {
+  if (parent_ed25519_pub_pem != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.parent_ed25519_pub_pem_.SetAllocated(parent_ed25519_pub_pem, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.parent_ed25519_pub_pem_.IsDefault()) {
+    _impl_.parent_ed25519_pub_pem_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:sentinel.nexus.FederationSyncResponse.parent_ed25519_pub_pem)
+}
+
+// repeated .sentinel.nexus.FederatedVaccinePacket vaccines = 5;
+inline int FederationSyncResponse::_internal_vaccines_size() const {
+  return _impl_.vaccines_.size();
+}
+inline int FederationSyncResponse::vaccines_size() const {
+  return _internal_vaccines_size();
+}
+inline void FederationSyncResponse::clear_vaccines() {
+  _impl_.vaccines_.Clear();
+}
+inline ::sentinel::nexus::FederatedVaccinePacket* FederationSyncResponse::mutable_vaccines(int index) {
+  // @@protoc_insertion_point(field_mutable:sentinel.nexus.FederationSyncResponse.vaccines)
+  return _impl_.vaccines_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::sentinel::nexus::FederatedVaccinePacket >*
+FederationSyncResponse::mutable_vaccines() {
+  // @@protoc_insertion_point(field_mutable_list:sentinel.nexus.FederationSyncResponse.vaccines)
+  return &_impl_.vaccines_;
+}
+inline const ::sentinel::nexus::FederatedVaccinePacket& FederationSyncResponse::_internal_vaccines(int index) const {
+  return _impl_.vaccines_.Get(index);
+}
+inline const ::sentinel::nexus::FederatedVaccinePacket& FederationSyncResponse::vaccines(int index) const {
+  // @@protoc_insertion_point(field_get:sentinel.nexus.FederationSyncResponse.vaccines)
+  return _internal_vaccines(index);
+}
+inline ::sentinel::nexus::FederatedVaccinePacket* FederationSyncResponse::_internal_add_vaccines() {
+  return _impl_.vaccines_.Add();
+}
+inline ::sentinel::nexus::FederatedVaccinePacket* FederationSyncResponse::add_vaccines() {
+  ::sentinel::nexus::FederatedVaccinePacket* _add = _internal_add_vaccines();
+  // @@protoc_insertion_point(field_add:sentinel.nexus.FederationSyncResponse.vaccines)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::sentinel::nexus::FederatedVaccinePacket >&
+FederationSyncResponse::vaccines() const {
+  // @@protoc_insertion_point(field_list:sentinel.nexus.FederationSyncResponse.vaccines)
+  return _impl_.vaccines_;
+}
+
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

@@ -260,6 +260,30 @@ src/compliance_audit_engine.cpp.s:
 	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/src/compliance_audit_engine.cpp.s
 .PHONY : src/compliance_audit_engine.cpp.s
 
+src/federated_mesh_controller.o: src/federated_mesh_controller.cpp.o
+.PHONY : src/federated_mesh_controller.o
+
+# target to build an object file
+src/federated_mesh_controller.cpp.o:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/src/federated_mesh_controller.cpp.o
+.PHONY : src/federated_mesh_controller.cpp.o
+
+src/federated_mesh_controller.i: src/federated_mesh_controller.cpp.i
+.PHONY : src/federated_mesh_controller.i
+
+# target to preprocess a source file
+src/federated_mesh_controller.cpp.i:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/src/federated_mesh_controller.cpp.i
+.PHONY : src/federated_mesh_controller.cpp.i
+
+src/federated_mesh_controller.s: src/federated_mesh_controller.cpp.s
+.PHONY : src/federated_mesh_controller.s
+
+# target to generate assembly for a file
+src/federated_mesh_controller.cpp.s:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f manager/CMakeFiles/sentinel_manager_core.dir/build.make manager/CMakeFiles/sentinel_manager_core.dir/src/federated_mesh_controller.cpp.s
+.PHONY : src/federated_mesh_controller.cpp.s
+
 src/fleet_pki_authority.o: src/fleet_pki_authority.cpp.o
 .PHONY : src/fleet_pki_authority.o
 
@@ -451,6 +475,9 @@ help:
 	@echo "... src/compliance_audit_engine.o"
 	@echo "... src/compliance_audit_engine.i"
 	@echo "... src/compliance_audit_engine.s"
+	@echo "... src/federated_mesh_controller.o"
+	@echo "... src/federated_mesh_controller.i"
+	@echo "... src/federated_mesh_controller.s"
 	@echo "... src/fleet_pki_authority.o"
 	@echo "... src/fleet_pki_authority.i"
 	@echo "... src/fleet_pki_authority.s"

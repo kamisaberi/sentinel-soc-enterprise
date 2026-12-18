@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = -DIE_THREAD=IE_THREAD_TBB -DOV_THREAD=OV_THREAD_TBB -DTBB_PREVIEW_WAITING_FOR_WORKERS=1
 
-CXX_INCLUDES = -I/home/kami/sentinel-soc-enterprise/manager/include -I/home/kami/sentinel-soc-enterprise/shared/include -I/home/kami/sentinel-soc-enterprise/build/generated_proto
+CXX_INCLUDES = -I/home/kami/sentinel-soc-enterprise/manager/include -I/home/kami/net-guard/include -I/home/kami/sentinel-soc-enterprise/shared/include -I/home/kami/sentinel-soc-enterprise/build/generated_proto
 
 CXX_FLAGS = -O3 -DNDEBUG -std=gnu++20 -DNOMINMAX -Wno-error=deprecated-declarations
 
