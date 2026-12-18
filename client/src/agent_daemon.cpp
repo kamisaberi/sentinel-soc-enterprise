@@ -98,6 +98,7 @@ AgentConfig AgentDaemon::load_config(const std::string& yaml_path) {
     if (y["decoy_ssh_port"]) cfg.decoy_ssh_port = y["decoy_ssh_port"].as<uint16_t>();
     if (y["decoy_modbus_port"]) cfg.decoy_modbus_port = y["decoy_modbus_port"].as<uint16_t>();
     if (y["local_ipc_udp_port"]) cfg.local_ipc_udp_port = y["local_ipc_udp_port"].as<uint16_t>();
+    if (y["xdp_prefer_hw_tcam"]) cfg.xdp_prefer_hw_tcam = y["xdp_prefer_hw_tcam"].as<bool>();
     if (y["wx_lsm_global_enforce"]) cfg.wx_lsm_global_enforce = y["wx_lsm_global_enforce"].as<bool>();
     if (y["wx_lsm_block_w_to_x"]) cfg.wx_lsm_block_w_to_x = y["wx_lsm_block_w_to_x"].as<bool>();
     if (y["wx_watched_prefixes"] && y["wx_watched_prefixes"].IsSequence()) {
@@ -106,7 +107,6 @@ AgentConfig AgentDaemon::load_config(const std::string& yaml_path) {
             cfg.wx_watched_prefixes.push_back(item.as<std::string>());
         }
     }
-    if (y["xdp_prefer_hw_tcam"]) cfg.xdp_prefer_hw_tcam = y["xdp_prefer_hw_tcam"].as<bool>();
     return cfg;
 }
 
@@ -259,7 +259,7 @@ void AgentDaemon::start() {
 
     const bool xdp_ok = xdp_->attach(cfg_.nic_interface, cfg_.bpf_object_path, cfg_.xdp_prefer_hw_tcam);
     const auto xsnap = xdp_->read_stats();
-    
+
     std::string lsm_path = cfg_.lsm_bpf_object_path;
     if (lsm_path.empty()) {
         lsm_path = (std::filesystem::path(cfg_.bpf_object_path).parent_path() / "sentinel_lsm_wx.bpf.o").string();
@@ -271,7 +271,8 @@ void AgentDaemon::start() {
     std::cout << "[sentinel-agentd] node=" << cfg_.node_id
               << " role=" << cfg_.role
               << " cohort=" << cfg_.cohort
-              << " xdp=" << xsnap.mode << (xdp_ok ? " (ACTIVE)" : " (FALLBACK)")
+              << " xdp=" << xsnap.mode << "[" << xsnap.driver_name
+              << (xsnap.hw_offload_active ? ",TCAM-ASIC" : "") << "]" << (xdp_ok ? " (ACTIVE)" : " (FALLBACK)")
               << " wx_edr=" << lsnap.mode << (lsm_ok ? " (ACTIVE)" : " (FALLBACK)")
               << " openvino_model=" << ai_->anomaly_version()
               << " criteria_rules=" << criteria_->rule_count() << "\n";
@@ -302,6 +303,9 @@ void AgentDaemon::start() {
         vault_->append(cfg_.node_id, "AGENT_BOOT",
                        nlohmann::json({{"role", cfg_.role},
                                        {"xdp_mode", xsnap.mode},
+                                       {"xdp_driver", xsnap.driver_name},
+                                       {"hw_tc_offload", xsnap.hw_tc_offload_capable},
+                                       {"hw_offload_active", xsnap.hw_offload_active},
                                        {"wx_edr_mode", lsnap.mode},
                                        {"cohort", cfg_.cohort}}).dump());
     }
