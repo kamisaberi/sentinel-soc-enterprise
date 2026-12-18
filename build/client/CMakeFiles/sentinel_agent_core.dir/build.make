@@ -114,10 +114,24 @@ client/CMakeFiles/sentinel_agent_core.dir/src/syscall_provenance_mgr.cpp.s: cmak
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sentinel_agent_core.dir/src/syscall_provenance_mgr.cpp.s"
 	cd /home/kami/sentinel-soc-enterprise/build/client && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/kami/sentinel-soc-enterprise/client/src/syscall_provenance_mgr.cpp -o CMakeFiles/sentinel_agent_core.dir/src/syscall_provenance_mgr.cpp.s
 
+client/CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.o: client/CMakeFiles/sentinel_agent_core.dir/flags.make
+client/CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.o: /home/kami/sentinel-soc-enterprise/client/src/adaptive_cbf_estimator.cpp
+client/CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.o: client/CMakeFiles/sentinel_agent_core.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object client/CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.o"
+	cd /home/kami/sentinel-soc-enterprise/build/client && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT client/CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.o -MF CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.o.d -o CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.o -c /home/kami/sentinel-soc-enterprise/client/src/adaptive_cbf_estimator.cpp
+
+client/CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.i"
+	cd /home/kami/sentinel-soc-enterprise/build/client && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/kami/sentinel-soc-enterprise/client/src/adaptive_cbf_estimator.cpp > CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.i
+
+client/CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.s"
+	cd /home/kami/sentinel-soc-enterprise/build/client && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/kami/sentinel-soc-enterprise/client/src/adaptive_cbf_estimator.cpp -o CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.s
+
 client/CMakeFiles/sentinel_agent_core.dir/src/cps_guard_hub.cpp.o: client/CMakeFiles/sentinel_agent_core.dir/flags.make
 client/CMakeFiles/sentinel_agent_core.dir/src/cps_guard_hub.cpp.o: /home/kami/sentinel-soc-enterprise/client/src/cps_guard_hub.cpp
 client/CMakeFiles/sentinel_agent_core.dir/src/cps_guard_hub.cpp.o: client/CMakeFiles/sentinel_agent_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object client/CMakeFiles/sentinel_agent_core.dir/src/cps_guard_hub.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object client/CMakeFiles/sentinel_agent_core.dir/src/cps_guard_hub.cpp.o"
 	cd /home/kami/sentinel-soc-enterprise/build/client && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT client/CMakeFiles/sentinel_agent_core.dir/src/cps_guard_hub.cpp.o -MF CMakeFiles/sentinel_agent_core.dir/src/cps_guard_hub.cpp.o.d -o CMakeFiles/sentinel_agent_core.dir/src/cps_guard_hub.cpp.o -c /home/kami/sentinel-soc-enterprise/client/src/cps_guard_hub.cpp
 
 client/CMakeFiles/sentinel_agent_core.dir/src/cps_guard_hub.cpp.i: cmake_force
@@ -131,7 +145,7 @@ client/CMakeFiles/sentinel_agent_core.dir/src/cps_guard_hub.cpp.s: cmake_force
 client/CMakeFiles/sentinel_agent_core.dir/src/openvino_ai_pipeline.cpp.o: client/CMakeFiles/sentinel_agent_core.dir/flags.make
 client/CMakeFiles/sentinel_agent_core.dir/src/openvino_ai_pipeline.cpp.o: /home/kami/sentinel-soc-enterprise/client/src/openvino_ai_pipeline.cpp
 client/CMakeFiles/sentinel_agent_core.dir/src/openvino_ai_pipeline.cpp.o: client/CMakeFiles/sentinel_agent_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object client/CMakeFiles/sentinel_agent_core.dir/src/openvino_ai_pipeline.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object client/CMakeFiles/sentinel_agent_core.dir/src/openvino_ai_pipeline.cpp.o"
 	cd /home/kami/sentinel-soc-enterprise/build/client && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT client/CMakeFiles/sentinel_agent_core.dir/src/openvino_ai_pipeline.cpp.o -MF CMakeFiles/sentinel_agent_core.dir/src/openvino_ai_pipeline.cpp.o.d -o CMakeFiles/sentinel_agent_core.dir/src/openvino_ai_pipeline.cpp.o -c /home/kami/sentinel-soc-enterprise/client/src/openvino_ai_pipeline.cpp
 
 client/CMakeFiles/sentinel_agent_core.dir/src/openvino_ai_pipeline.cpp.i: cmake_force
@@ -145,7 +159,7 @@ client/CMakeFiles/sentinel_agent_core.dir/src/openvino_ai_pipeline.cpp.s: cmake_
 client/CMakeFiles/sentinel_agent_core.dir/src/honeynet_decoy_mgr.cpp.o: client/CMakeFiles/sentinel_agent_core.dir/flags.make
 client/CMakeFiles/sentinel_agent_core.dir/src/honeynet_decoy_mgr.cpp.o: /home/kami/sentinel-soc-enterprise/client/src/honeynet_decoy_mgr.cpp
 client/CMakeFiles/sentinel_agent_core.dir/src/honeynet_decoy_mgr.cpp.o: client/CMakeFiles/sentinel_agent_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object client/CMakeFiles/sentinel_agent_core.dir/src/honeynet_decoy_mgr.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object client/CMakeFiles/sentinel_agent_core.dir/src/honeynet_decoy_mgr.cpp.o"
 	cd /home/kami/sentinel-soc-enterprise/build/client && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT client/CMakeFiles/sentinel_agent_core.dir/src/honeynet_decoy_mgr.cpp.o -MF CMakeFiles/sentinel_agent_core.dir/src/honeynet_decoy_mgr.cpp.o.d -o CMakeFiles/sentinel_agent_core.dir/src/honeynet_decoy_mgr.cpp.o -c /home/kami/sentinel-soc-enterprise/client/src/honeynet_decoy_mgr.cpp
 
 client/CMakeFiles/sentinel_agent_core.dir/src/honeynet_decoy_mgr.cpp.i: cmake_force
@@ -159,7 +173,7 @@ client/CMakeFiles/sentinel_agent_core.dir/src/honeynet_decoy_mgr.cpp.s: cmake_fo
 client/CMakeFiles/sentinel_agent_core.dir/src/sync_soar_executor.cpp.o: client/CMakeFiles/sentinel_agent_core.dir/flags.make
 client/CMakeFiles/sentinel_agent_core.dir/src/sync_soar_executor.cpp.o: /home/kami/sentinel-soc-enterprise/client/src/sync_soar_executor.cpp
 client/CMakeFiles/sentinel_agent_core.dir/src/sync_soar_executor.cpp.o: client/CMakeFiles/sentinel_agent_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object client/CMakeFiles/sentinel_agent_core.dir/src/sync_soar_executor.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object client/CMakeFiles/sentinel_agent_core.dir/src/sync_soar_executor.cpp.o"
 	cd /home/kami/sentinel-soc-enterprise/build/client && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT client/CMakeFiles/sentinel_agent_core.dir/src/sync_soar_executor.cpp.o -MF CMakeFiles/sentinel_agent_core.dir/src/sync_soar_executor.cpp.o.d -o CMakeFiles/sentinel_agent_core.dir/src/sync_soar_executor.cpp.o -c /home/kami/sentinel-soc-enterprise/client/src/sync_soar_executor.cpp
 
 client/CMakeFiles/sentinel_agent_core.dir/src/sync_soar_executor.cpp.i: cmake_force
@@ -173,7 +187,7 @@ client/CMakeFiles/sentinel_agent_core.dir/src/sync_soar_executor.cpp.s: cmake_fo
 client/CMakeFiles/sentinel_agent_core.dir/src/agent_daemon.cpp.o: client/CMakeFiles/sentinel_agent_core.dir/flags.make
 client/CMakeFiles/sentinel_agent_core.dir/src/agent_daemon.cpp.o: /home/kami/sentinel-soc-enterprise/client/src/agent_daemon.cpp
 client/CMakeFiles/sentinel_agent_core.dir/src/agent_daemon.cpp.o: client/CMakeFiles/sentinel_agent_core.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object client/CMakeFiles/sentinel_agent_core.dir/src/agent_daemon.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object client/CMakeFiles/sentinel_agent_core.dir/src/agent_daemon.cpp.o"
 	cd /home/kami/sentinel-soc-enterprise/build/client && /usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT client/CMakeFiles/sentinel_agent_core.dir/src/agent_daemon.cpp.o -MF CMakeFiles/sentinel_agent_core.dir/src/agent_daemon.cpp.o.d -o CMakeFiles/sentinel_agent_core.dir/src/agent_daemon.cpp.o -c /home/kami/sentinel-soc-enterprise/client/src/agent_daemon.cpp
 
 client/CMakeFiles/sentinel_agent_core.dir/src/agent_daemon.cpp.i: cmake_force
@@ -189,6 +203,7 @@ sentinel_agent_core_OBJECTS = \
 "CMakeFiles/sentinel_agent_core.dir/src/ebpf_xdp_controller.cpp.o" \
 "CMakeFiles/sentinel_agent_core.dir/src/wx_edr_monitor.cpp.o" \
 "CMakeFiles/sentinel_agent_core.dir/src/syscall_provenance_mgr.cpp.o" \
+"CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.o" \
 "CMakeFiles/sentinel_agent_core.dir/src/cps_guard_hub.cpp.o" \
 "CMakeFiles/sentinel_agent_core.dir/src/openvino_ai_pipeline.cpp.o" \
 "CMakeFiles/sentinel_agent_core.dir/src/honeynet_decoy_mgr.cpp.o" \
@@ -201,6 +216,7 @@ sentinel_agent_core_EXTERNAL_OBJECTS =
 client/libsentinel_agent_core.a: client/CMakeFiles/sentinel_agent_core.dir/src/ebpf_xdp_controller.cpp.o
 client/libsentinel_agent_core.a: client/CMakeFiles/sentinel_agent_core.dir/src/wx_edr_monitor.cpp.o
 client/libsentinel_agent_core.a: client/CMakeFiles/sentinel_agent_core.dir/src/syscall_provenance_mgr.cpp.o
+client/libsentinel_agent_core.a: client/CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.o
 client/libsentinel_agent_core.a: client/CMakeFiles/sentinel_agent_core.dir/src/cps_guard_hub.cpp.o
 client/libsentinel_agent_core.a: client/CMakeFiles/sentinel_agent_core.dir/src/openvino_ai_pipeline.cpp.o
 client/libsentinel_agent_core.a: client/CMakeFiles/sentinel_agent_core.dir/src/honeynet_decoy_mgr.cpp.o
@@ -208,7 +224,7 @@ client/libsentinel_agent_core.a: client/CMakeFiles/sentinel_agent_core.dir/src/s
 client/libsentinel_agent_core.a: client/CMakeFiles/sentinel_agent_core.dir/src/agent_daemon.cpp.o
 client/libsentinel_agent_core.a: client/CMakeFiles/sentinel_agent_core.dir/build.make
 client/libsentinel_agent_core.a: client/CMakeFiles/sentinel_agent_core.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX static library libsentinel_agent_core.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/kami/sentinel-soc-enterprise/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX static library libsentinel_agent_core.a"
 	cd /home/kami/sentinel-soc-enterprise/build/client && $(CMAKE_COMMAND) -P CMakeFiles/sentinel_agent_core.dir/cmake_clean_target.cmake
 	cd /home/kami/sentinel-soc-enterprise/build/client && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/sentinel_agent_core.dir/link.txt --verbose=$(VERBOSE)
 

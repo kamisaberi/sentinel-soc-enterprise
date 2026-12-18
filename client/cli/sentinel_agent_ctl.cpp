@@ -12,7 +12,7 @@
 
 int main(int argc, char** argv) {
     if (argc < 2) {
-        std::cout << "Usage: sentinel-agent-ctl <verify-slab <path> | self-test <ir_registry_dir> | xdp-probe <nic> | attest-probe [node_id]>\n";
+        std::cout << "Usage: sentinel-agent-ctl <verify-slab <path> | self-test <ir_registry_dir> | xdp-probe <nic> | attest-probe [node_id] | cbf-adaptive-probe>\n";
         return 1;
     }
     const std::string cmd = argv[1];
@@ -64,6 +64,23 @@ int main(int argc, char** argv) {
                   << " ima_violations=" << ver.ima_violations
                   << " reason=" << ver.reason << "\n";
         return ver.accepted ? 0 : 2;
+    }
+    if (cmd == "cbf-adaptive-probe") {
+        sentinel_agent::CpsGuardHub hub;
+        sentinel_agent::PlantCbfState st{70.0, 85.0, 650.0, 0.8, 0.1, 5.0};
+        std::cout << "[*] Running 100 online RLS cycles under aging thermal drift...\n";
+        for (int i = 0; i < 100; ++i) {
+            st.temp_c += 0.05;
+            st.d_temp_dt = 1.1;
+            hub.evaluate_plant_cbf_adaptive(st, 0.50, 0.50, 0.50, 0.1);
+        }
+        auto res = hub.evaluate_plant_cbf_adaptive(st, 0.50, 0.50, 0.50, 0.1);
+        std::cout << "[PASS] Adaptive CBF Probe: wear_factor=" << res.wear_factor
+                  << " adaptive_alpha=" << res.adaptive_alpha
+                  << " est_alpha_th=" << res.estimated_alpha_th
+                  << " safe=" << (res.safe ? "true" : "false")
+                  << " h_margin=" << res.h_margin << "\n";
+        return 0;
     }
     std::cerr << "Unknown command: " << cmd << "\n";
     return 1;

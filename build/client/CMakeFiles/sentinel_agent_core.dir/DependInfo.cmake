@@ -8,6 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/home/kami/sentinel-soc-enterprise/client/src/adaptive_cbf_estimator.cpp" "client/CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.o" "gcc" "client/CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.o.d"
   "/home/kami/sentinel-soc-enterprise/client/src/agent_daemon.cpp" "client/CMakeFiles/sentinel_agent_core.dir/src/agent_daemon.cpp.o" "gcc" "client/CMakeFiles/sentinel_agent_core.dir/src/agent_daemon.cpp.o.d"
   "/home/kami/sentinel-soc-enterprise/client/src/cps_guard_hub.cpp" "client/CMakeFiles/sentinel_agent_core.dir/src/cps_guard_hub.cpp.o" "gcc" "client/CMakeFiles/sentinel_agent_core.dir/src/cps_guard_hub.cpp.o.d"
   "/home/kami/sentinel-soc-enterprise/client/src/ebpf_xdp_controller.cpp" "client/CMakeFiles/sentinel_agent_core.dir/src/ebpf_xdp_controller.cpp.o" "gcc" "client/CMakeFiles/sentinel_agent_core.dir/src/ebpf_xdp_controller.cpp.o.d"

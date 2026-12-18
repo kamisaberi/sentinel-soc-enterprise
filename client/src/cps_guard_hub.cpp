@@ -22,24 +22,10 @@ inline int extract_status_code(const S& s) noexcept {
         return 0;
     }
 }
-
-template <typename Fn>
-GuardVerdict run_timed_guard(const char* domain, Fn&& fn, bool airgap_after) {
-    const auto t0 = std::chrono::steady_clock::now();
-    const auto st = fn();
-    const auto t1 = std::chrono::steady_clock::now();
-    const int code = extract_status_code(st);
-
-    GuardVerdict v;
-    v.raw_status_code = code;
-    v.airgap_tripped = airgap_after;
-    v.allowed = (code == 0) && !airgap_after;
-    v.latency_us = std::chrono::duration<double, std::micro>(t1 - t0).count();
-    v.guard_domain = domain;
-    v.detail = v.allowed ? "PASS" : ("BLOCKED(status=" + std::to_string(code) + ")");
-    return v;
-}
 } // namespace
+
+CpsGuardHub::CpsGuardHub()
+    : estimator_(std::make_unique<AdaptiveCbfEstimator>()) {}
 
 GuardVerdict CpsGuardHub::inspect_modbus(std::span<const uint8_t> frame) {
     const auto t0 = std::chrono::steady_clock::now();
@@ -175,6 +161,64 @@ CbfVerdict CpsGuardHub::evaluate_plant_cbf(
         if (h_t <= 0.0 || nag_t < 0.0) out.violated_bound = "THERMAL_LIMIT_120C";
         else if (h_p <= 0.0 || nag_p < 0.0) out.violated_bound = "PRESSURE_LIMIT_150PSI";
         else out.violated_bound = "VIBRATION_LIMIT_2800RPM";
+    }
+    out.latency_us = std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - t0).count();
+    return out;
+}
+
+CbfVerdict CpsGuardHub::evaluate_plant_cbf_adaptive(
+    const PlantCbfState& state,
+    double heater_u,
+    double pump_u,
+    double valve_u,
+    double dt_sec) noexcept {
+    const auto t0 = std::chrono::steady_clock::now();
+    CbfVerdict out;
+
+    if (!std::isfinite(state.temp_c) || !std::isfinite(state.pressure_psi) || !std::isfinite(state.vibration)) {
+        out.safe = false;
+        out.h_margin = -1.0;
+        out.lie_constraint = -1.0;
+        out.violated_bound = "NON_FINITE_SENSOR_IEEE754";
+        out.latency_us = std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - t0).count();
+        return out;
+    }
+
+    // 1. Recursive Least Squares parameter update
+    estimator_->update_observation(state.temp_c, state.d_temp_dt,
+                                   state.pressure_psi, state.d_pressure_dt,
+                                   state.vibration, state.d_vibration_dt,
+                                   heater_u, pump_u, valve_u, dt_sec);
+
+    const auto ad_lim = estimator_->compute_adaptive_limits();
+    const auto p_snap = estimator_->snapshot();
+
+    // 2. Evaluates wear-attenuated barrier function: h_t(x) = h(x) * psi(wear)
+    const double h_t = ((ad_lim.max_temp_c - state.temp_c) / ad_lim.max_temp_c) * ad_lim.wear_factor;
+    const double h_p = ((ad_lim.max_pressure_psi - state.pressure_psi) / ad_lim.max_pressure_psi) * ad_lim.wear_factor;
+    const double h_v = ((ad_lim.max_vibration - state.vibration) / ad_lim.max_vibration) * ad_lim.wear_factor;
+
+    const double dh_t = (-state.d_temp_dt / ad_lim.max_temp_c) * ad_lim.wear_factor;
+    const double dh_p = (-state.d_pressure_dt / ad_lim.max_pressure_psi) * ad_lim.wear_factor;
+    const double dh_v = (-state.d_vibration_dt / ad_lim.max_vibration) * ad_lim.wear_factor;
+
+    const double nag_t = dh_t + ad_lim.nagumo_alpha * h_t;
+    const double nag_p = dh_p + ad_lim.nagumo_alpha * h_p;
+    const double nag_v = dh_v + ad_lim.nagumo_alpha * h_v;
+
+    out.adaptive = true;
+    out.wear_factor = ad_lim.wear_factor;
+    out.adaptive_alpha = ad_lim.nagumo_alpha;
+    out.estimated_alpha_th = p_snap.alpha_thermal;
+
+    out.h_margin = std::min({h_t, h_p, h_v});
+    out.lie_constraint = std::min({nag_t, nag_p, nag_v});
+    out.safe = (out.h_margin > 0.0) && (out.lie_constraint >= 0.0);
+
+    if (!out.safe) {
+        if (h_t <= 0.0 || nag_t < 0.0) out.violated_bound = "ADAPTIVE_THERMAL_LIMIT";
+        else if (h_p <= 0.0 || nag_p < 0.0) out.violated_bound = "ADAPTIVE_PRESSURE_LIMIT";
+        else out.violated_bound = "ADAPTIVE_VIBRATION_LIMIT";
     }
     out.latency_us = std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - t0).count();
     return out;

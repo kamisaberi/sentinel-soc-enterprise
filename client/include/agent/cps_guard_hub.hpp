@@ -1,9 +1,11 @@
 #pragma once
 
 #include <cstdint>
+#include <memory>
 #include <span>
 #include <string>
 
+#include "agent/adaptive_cbf_estimator.hpp"
 #include "ics_guard/ics_guard.hpp"
 #include "ccsds_guard/ccsds_guard.hpp"
 #include "net_guard/net_guard.hpp"
@@ -36,11 +38,17 @@ struct CbfVerdict {
     double lie_constraint = 1.0;
     double latency_us = 0.0;
     std::string violated_bound;
+
+    // Feature 3.2: Online parameter identification & adaptive tracking metrics
+    bool adaptive = false;
+    double wear_factor = 1.0;
+    double adaptive_alpha = 0.50;
+    double estimated_alpha_th = 0.15;
 };
 
 class CpsGuardHub {
 public:
-    CpsGuardHub() = default;
+    CpsGuardHub();
 
     [[nodiscard]] GuardVerdict inspect_modbus(std::span<const uint8_t> frame);
     [[nodiscard]] GuardVerdict inspect_iec104(std::span<const uint8_t> frame);
@@ -52,11 +60,20 @@ public:
     [[nodiscard]] GuardVerdict inspect_rtsp_onvif(std::span<const uint8_t> payload);
     [[nodiscard]] GuardVerdict inspect_shm_vision(std::span<const uint8_t> shm_payload);
 
-    // Deterministic Nagumo CBF gate aligned with ics_guard::defense::CbfSafetyLimits
+    // Static baseline Nagumo CBF gate aligned with ics_guard::defense::CbfSafetyLimits
     [[nodiscard]] CbfVerdict evaluate_plant_cbf(
         const PlantCbfState& state,
         const ics_guard::defense::CbfSafetyLimits& limits = {}) const noexcept;
 
+    // Feature 3.2: Online Recursive Plant Parameter Identification & Adaptive Barrier Boundaries
+    [[nodiscard]] CbfVerdict evaluate_plant_cbf_adaptive(
+        const PlantCbfState& state,
+        double heater_u = 0.45,
+        double pump_u = 0.55,
+        double valve_u = 0.50,
+        double dt_sec = 0.1) noexcept;
+
+    [[nodiscard]] AdaptiveCbfEstimator& adaptive_estimator() noexcept { return *estimator_; }
     void reset_all_airgaps() noexcept;
 
 private:
@@ -65,6 +82,8 @@ private:
     net_guard::pipeline::GuardEngine net_engine_;
     motion_guard::pipeline::GuardEngine motion_engine_;
     vision_guard::pipeline::GuardEngine vision_engine_;
+
+    std::unique_ptr<AdaptiveCbfEstimator> estimator_;
 };
 
 } // namespace sentinel_agent

@@ -243,7 +243,6 @@ int main() {
     {
         sentinel_agent::SyscallProvenanceMgr prov;
 
-        // Populate deterministic multi-stage lineage: curl download -> chmod -> payload execution -> socket connect
         prov.record_event_userspace(sentinel_agent::SyscallProvRecord{
             1000, 20101, 10001, 1000, 1, "curl", "/usr/bin/curl", 0
         });
@@ -267,6 +266,36 @@ int main() {
         REQUIRE(dag.root_cause_summary.find("curl") != std::string::npos);
         std::cout << "[PASS] Automated Causal Kill-Chain Backtracking | nodes=" << dag.nodes.size()
                   << " | " << dag.root_cause_summary << "\n";
+    }
+
+    // 10. Verify Feature 3.2: Online Recursive Plant Parameter Identification & Adaptive Barrier Boundaries
+    {
+        sentinel_agent::CpsGuardHub hub_ad;
+        sentinel_agent::PlantCbfState nominal{65.0, 80.0, 600.0, 0.0, 0.0, 0.0};
+        auto v_init = hub_ad.evaluate_plant_cbf_adaptive(nominal, 0.45, 0.55, 0.50, 0.1);
+        REQUIRE(v_init.safe && v_init.adaptive);
+        REQUIRE(v_init.wear_factor == 1.0);
+
+        // Simulate 60 operational cycles under progressive thermal dissipation loss (aging equipment)
+        sentinel_agent::PlantCbfState aging{85.0, 95.0, 850.0, 1.8, 0.4, 25.0};
+        for (int i = 0; i < 60; ++i) {
+            hub_ad.evaluate_plant_cbf_adaptive(aging, 0.55, 0.45, 0.40, 0.1);
+        }
+
+        auto v_aged = hub_ad.evaluate_plant_cbf_adaptive(aging, 0.55, 0.45, 0.40, 0.1);
+        REQUIRE(v_aged.adaptive);
+        REQUIRE(v_aged.wear_factor < 1.0); // Verifies wear attenuation of the Nagumo envelope
+        REQUIRE(v_aged.adaptive_alpha >= 0.22 && v_aged.adaptive_alpha <= 0.85);
+
+        // Verify breach detection under adaptive limits
+        sentinel_agent::PlantCbfState breach{118.0, 100.0, 1000.0, 5.0, 0.0, 0.0};
+        auto v_breach = hub_ad.evaluate_plant_cbf_adaptive(breach, 1.0, 0.1, 0.0, 0.1);
+        REQUIRE(!v_breach.safe);
+        std::cout << std::fixed << std::setprecision(3)
+                  << "[PASS] Adaptive Nagumo CBF Engine | wear_factor=" << v_aged.wear_factor
+                  << " | alpha_ad=" << v_aged.adaptive_alpha
+                  << " | est_alpha_th=" << v_aged.estimated_alpha_th
+                  << " | breach_contained=true\n";
     }
 
     return 0;

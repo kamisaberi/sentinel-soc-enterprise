@@ -302,6 +302,30 @@ services_sim/vm3_ot_cps_plant_service.cpp.s:
 	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel-vm3-ot-plant.dir/build.make client/CMakeFiles/sentinel-vm3-ot-plant.dir/services_sim/vm3_ot_cps_plant_service.cpp.s
 .PHONY : services_sim/vm3_ot_cps_plant_service.cpp.s
 
+src/adaptive_cbf_estimator.o: src/adaptive_cbf_estimator.cpp.o
+.PHONY : src/adaptive_cbf_estimator.o
+
+# target to build an object file
+src/adaptive_cbf_estimator.cpp.o:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_agent_core.dir/build.make client/CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.o
+.PHONY : src/adaptive_cbf_estimator.cpp.o
+
+src/adaptive_cbf_estimator.i: src/adaptive_cbf_estimator.cpp.i
+.PHONY : src/adaptive_cbf_estimator.i
+
+# target to preprocess a source file
+src/adaptive_cbf_estimator.cpp.i:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_agent_core.dir/build.make client/CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.i
+.PHONY : src/adaptive_cbf_estimator.cpp.i
+
+src/adaptive_cbf_estimator.s: src/adaptive_cbf_estimator.cpp.s
+.PHONY : src/adaptive_cbf_estimator.s
+
+# target to generate assembly for a file
+src/adaptive_cbf_estimator.cpp.s:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f client/CMakeFiles/sentinel_agent_core.dir/build.make client/CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.s
+.PHONY : src/adaptive_cbf_estimator.cpp.s
+
 src/agent_daemon.o: src/agent_daemon.cpp.o
 .PHONY : src/agent_daemon.o
 
@@ -544,6 +568,9 @@ help:
 	@echo "... services_sim/vm3_ot_cps_plant_service.o"
 	@echo "... services_sim/vm3_ot_cps_plant_service.i"
 	@echo "... services_sim/vm3_ot_cps_plant_service.s"
+	@echo "... src/adaptive_cbf_estimator.o"
+	@echo "... src/adaptive_cbf_estimator.i"
+	@echo "... src/adaptive_cbf_estimator.s"
 	@echo "... src/agent_daemon.o"
 	@echo "... src/agent_daemon.i"
 	@echo "... src/agent_daemon.s"

@@ -1,4 +1,6 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.o"
+  "CMakeFiles/sentinel_agent_core.dir/src/adaptive_cbf_estimator.cpp.o.d"
   "CMakeFiles/sentinel_agent_core.dir/src/agent_daemon.cpp.o"
   "CMakeFiles/sentinel_agent_core.dir/src/agent_daemon.cpp.o.d"
   "CMakeFiles/sentinel_agent_core.dir/src/cps_guard_hub.cpp.o"

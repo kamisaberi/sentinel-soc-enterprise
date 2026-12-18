@@ -51,6 +51,7 @@ add_library(sentinel_agent_core STATIC
     src/ebpf_xdp_controller.cpp
     src/wx_edr_monitor.cpp
     src/syscall_provenance_mgr.cpp
+    src/adaptive_cbf_estimator.cpp
     src/cps_guard_hub.cpp
     src/openvino_ai_pipeline.cpp
     src/honeynet_decoy_mgr.cpp
