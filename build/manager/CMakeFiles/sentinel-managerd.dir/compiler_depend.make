@@ -21,6 +21,7 @@ manager/CMakeFiles/sentinel-managerd.dir/src/main.cpp.o: /home/kami/sentinel-soc
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/crypto_mtls.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/openvino_session.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/slab_envelope.hpp \
+  /home/kami/sentinel-soc-enterprise/shared/include/soc_common/tpm_ima_attestation.hpp \
   /usr/include/absl/base/attributes.h \
   /usr/include/absl/base/config.h \
   /usr/include/absl/base/const_init.h \
@@ -1543,6 +1544,12 @@ guard_libs/libnet_guard.so:
 
 /usr/include/c++/15/bits/node_handle.h:
 
+/usr/include/c++/15/bits/ranges_base.h:
+
+/usr/include/absl/synchronization/internal/per_thread_sem.h:
+
+/usr/include/nlohmann/thirdparty/hedley/hedley.hpp:
+
 /usr/include/asm-generic/posix_types.h:
 
 /usr/include/c++/15/bits/allocator.h:
@@ -1607,6 +1614,10 @@ guard_libs/libnet_guard.so:
 
 /usr/include/openvino/core/partial_shape.hpp:
 
+/usr/include/c++/15/iomanip:
+
+/usr/include/c++/15/bits/shared_ptr.h:
+
 /usr/include/c++/15/bits/fs_path.h:
 
 /usr/include/x86_64-linux-gnu/asm/posix_types_64.h:
@@ -1634,14 +1645,6 @@ generated_proto/copilot_trism.pb.h:
 /usr/include/c++/15/stack:
 
 /usr/include/google/protobuf/io/zero_copy_stream_impl_lite.h:
-
-/usr/include/absl/synchronization/internal/per_thread_sem.h:
-
-/usr/include/c++/15/bits/ranges_base.h:
-
-/usr/include/c++/15/bits/shared_ptr.h:
-
-/usr/include/c++/15/iomanip:
 
 /home/kami/sentinel-soc-enterprise/manager/include/manager/federated_mesh_controller.hpp:
 
@@ -1757,13 +1760,11 @@ generated_proto/common.pb.h:
 
 /usr/include/x86_64-linux-gnu/bits/floatn-common.h:
 
+/usr/include/linux/sched/types.h:
+
 /home/kami/sentinel-soc-enterprise/shared/include/soc_common/openvino_session.hpp:
 
 /usr/include/google/protobuf/generated_message_util.h:
-
-/usr/include/linux/sched/types.h:
-
-/usr/include/nlohmann/thirdparty/hedley/hedley.hpp:
 
 /home/kami/sentinel-soc-enterprise/shared/include/soc_common/slab_envelope.hpp:
 
@@ -1829,9 +1830,23 @@ generated_proto/common.pb.h:
 
 /usr/include/absl/time/civil_time.h:
 
+/home/kami/sentinel-soc-enterprise/shared/include/soc_common/tpm_ima_attestation.hpp:
+
 /usr/include/nlohmann/detail/output/serializer.hpp:
 
 /usr/include/c++/15/bits/monostate.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
+
+/usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
+
+/usr/include/c++/15/ios:
+
+/usr/include/c++/15/bits/std_abs.h:
+
+/usr/include/c++/15/bits/requires_hosted.h:
+
+/usr/include/absl/base/log_severity.h:
 
 /usr/include/c++/15/any:
 
@@ -1845,10 +1860,6 @@ generated_proto/common.pb.h:
 
 /usr/include/openvino/core/node_input.hpp:
 
-/usr/include/c++/15/pstl/execution_defs.h:
-
-/home/kami/sentinel-soc-enterprise/shared/include/soc_common/crypto_mtls.hpp:
-
 /usr/include/c++/15/csignal:
 
 /usr/include/asm-generic/int-ll64.h:
@@ -1858,18 +1869,6 @@ generated_proto/common.pb.h:
 /usr/include/c++/15/bits/memoryfwd.h:
 
 /usr/include/google/protobuf/extension_set.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
-
-/usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
-
-/usr/include/c++/15/ios:
-
-/usr/include/c++/15/bits/std_abs.h:
-
-/usr/include/c++/15/bits/requires_hosted.h:
-
-/usr/include/absl/base/log_severity.h:
 
 /usr/include/x86_64-linux-gnu/bits/fp-logb.h:
 
@@ -2062,6 +2061,10 @@ generated_proto/fleet.pb.h:
 /usr/include/grpc/status.h:
 
 /usr/include/grpcpp/support/slice.h:
+
+/home/kami/sentinel-soc-enterprise/shared/include/soc_common/crypto_mtls.hpp:
+
+/usr/include/c++/15/pstl/execution_defs.h:
 
 /usr/include/c++/15/pstl/glue_memory_defs.h:
 

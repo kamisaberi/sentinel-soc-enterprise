@@ -23,6 +23,7 @@ tests/CMakeFiles/test_manager_soc_core.dir/unit/test_manager_soc_core.cpp.o: /ho
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/crypto_mtls.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/openvino_session.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/slab_envelope.hpp \
+  /home/kami/sentinel-soc-enterprise/shared/include/soc_common/tpm_ima_attestation.hpp \
   /usr/include/absl/base/attributes.h \
   /usr/include/absl/base/config.h \
   /usr/include/absl/base/const_init.h \
@@ -1488,9 +1489,7 @@ guard_libs/libnet_guard.so:
 
 /usr/include/openssl/asn1err.h:
 
-/usr/include/x86_64-linux-gnu/bits/wctype-wchar.h:
-
-/usr/include/nlohmann/detail/iterators/iteration_proxy.hpp:
+/usr/include/nlohmann/thirdparty/hedley/hedley.hpp:
 
 /usr/include/c++/15/new:
 
@@ -1774,8 +1773,6 @@ generated_proto/copilot_trism.grpc.pb.h:
 
 /usr/include/absl/synchronization/internal/per_thread_sem.h:
 
-/usr/include/nlohmann/thirdparty/hedley/hedley.hpp:
-
 /usr/include/c++/15/bits/monostate.h:
 
 /usr/include/asm-generic/posix_types.h:
@@ -1801,12 +1798,6 @@ generated_proto/copilot_trism.grpc.pb.h:
 /usr/include/netinet/in.h:
 
 /usr/include/absl/time/clock.h:
-
-/usr/include/c++/15/numbers:
-
-/usr/include/c++/15/backward/binders.h:
-
-/usr/include/c++/15/exception:
 
 /usr/include/c++/15/ext/numeric_traits.h:
 
@@ -1908,33 +1899,21 @@ generated_proto/fleet.grpc.pb.h:
 
 /usr/include/google/protobuf/generated_message_bases.h:
 
-/usr/include/c++/15/bits/stl_stack.h:
+/usr/include/openssl/core_dispatch.h:
 
-/usr/include/openvino/core/node_output.hpp:
+/usr/include/c++/15/bits/max_size_type.h:
 
-/usr/include/openssl/http.h:
+/usr/include/c++/15/pstl/glue_numeric_defs.h:
 
-/usr/include/c++/15/shared_mutex:
+/usr/include/grpcpp/impl/codegen/server_interface.h:
 
-/usr/lib/x86_64-linux-gnu/libabsl_statusor.so:
+/usr/include/google/protobuf/arena_impl.h:
 
-/usr/include/openvino/runtime/compiled_model.hpp:
+/usr/include/openvino/runtime/infer_request.hpp:
 
-/usr/include/grpcpp/support/client_callback.h:
+/usr/include/c++/15/bits/forward_list.h:
 
-/usr/include/google/protobuf/descriptor.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
-
-/usr/include/openvino/core/dimension.hpp:
-
-/usr/include/grpc/support/time.h:
-
-/usr/include/openvino/core/type/float16.hpp:
-
-/usr/include/grpcpp/impl/call.h:
-
-/usr/include/asm-generic/sockios.h:
+/usr/include/linux/posix_types.h:
 
 /usr/include/x86_64-linux-gnu/sys/time.h:
 
@@ -1963,6 +1942,8 @@ generated_proto/fleet.grpc.pb.h:
 /usr/include/c++/15/bits/locale_conv.h:
 
 /usr/include/absl/meta/type_traits.h:
+
+/usr/include/asm-generic/sockios.h:
 
 generated_proto/model_ota.pb.h:
 
@@ -2088,6 +2069,8 @@ generated_proto/common.pb.h:
 
 /usr/include/absl/time/civil_time.h:
 
+/home/kami/sentinel-soc-enterprise/shared/include/soc_common/tpm_ima_attestation.hpp:
+
 /usr/include/nlohmann/detail/output/serializer.hpp:
 
 /usr/include/absl/base/const_init.h:
@@ -2131,6 +2114,32 @@ generated_proto/common.pb.h:
 /usr/include/google/protobuf/message.h:
 
 /usr/include/google/protobuf/port_undef.inc:
+
+/usr/include/c++/15/bits/stl_stack.h:
+
+/usr/include/openvino/core/node_output.hpp:
+
+/usr/include/openssl/http.h:
+
+/usr/include/c++/15/shared_mutex:
+
+/usr/lib/x86_64-linux-gnu/libabsl_statusor.so:
+
+/usr/include/openvino/runtime/compiled_model.hpp:
+
+/usr/include/grpcpp/support/client_callback.h:
+
+/usr/include/google/protobuf/descriptor.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
+
+/usr/include/openvino/core/dimension.hpp:
+
+/usr/include/grpc/support/time.h:
+
+/usr/include/openvino/core/type/float16.hpp:
+
+/usr/include/grpcpp/impl/call.h:
 
 /usr/include/asm-generic/errno-base.h:
 
@@ -2298,21 +2307,15 @@ generated_proto/fleet.pb.h:
 
 /home/kami/sentinel-soc-enterprise/manager/include/manager/fleet_registry.hpp:
 
-/usr/include/openvino/runtime/infer_request.hpp:
+/usr/include/c++/15/backward/binders.h:
 
-/usr/include/c++/15/bits/forward_list.h:
+/usr/include/c++/15/exception:
 
-/usr/include/linux/posix_types.h:
+/usr/include/c++/15/numbers:
 
-/usr/include/openssl/core_dispatch.h:
+/usr/include/x86_64-linux-gnu/bits/wctype-wchar.h:
 
-/usr/include/c++/15/bits/max_size_type.h:
-
-/usr/include/c++/15/pstl/glue_numeric_defs.h:
-
-/usr/include/grpcpp/impl/codegen/server_interface.h:
-
-/usr/include/google/protobuf/arena_impl.h:
+/usr/include/nlohmann/detail/iterators/iteration_proxy.hpp:
 
 /usr/include/c++/15/numeric:
 

@@ -1575,6 +1575,7 @@ manager/CMakeFiles/sentinel_manager_core.dir/src/fleet_registry.cpp.o: /home/kam
   generated_proto/fleet.pb.h \
   /home/kami/sentinel-soc-enterprise/manager/include/manager/fleet_registry.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/crypto_mtls.hpp \
+  /home/kami/sentinel-soc-enterprise/shared/include/soc_common/tpm_ima_attestation.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \
@@ -2367,6 +2368,7 @@ manager/CMakeFiles/sentinel_manager_core.dir/src/manager_server.cpp.o: /home/kam
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/crypto_mtls.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/openvino_session.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/slab_envelope.hpp \
+  /home/kami/sentinel-soc-enterprise/shared/include/soc_common/tpm_ima_attestation.hpp \
   /usr/include/absl/base/attributes.h \
   /usr/include/absl/base/config.h \
   /usr/include/absl/base/const_init.h \
@@ -5962,6 +5964,8 @@ generated_proto/automation.grpc.pb.h:
 /usr/include/grpcpp/create_channel.h:
 
 /usr/include/nlohmann/detail/meta/void_t.hpp:
+
+/home/kami/sentinel-soc-enterprise/shared/include/soc_common/tpm_ima_attestation.hpp:
 
 /usr/include/nlohmann/detail/output/serializer.hpp:
 

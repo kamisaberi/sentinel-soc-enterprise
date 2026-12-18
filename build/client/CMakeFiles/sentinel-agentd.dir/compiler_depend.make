@@ -56,6 +56,7 @@ client/CMakeFiles/sentinel-agentd.dir/src/main.cpp.o: /home/kami/sentinel-soc-en
   /home/kami/sentinel-soc-enterprise/client/include/agent/sync_soar_executor.hpp \
   /home/kami/sentinel-soc-enterprise/client/include/agent/wx_edr_monitor.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/criteria_ast.hpp \
+  /home/kami/sentinel-soc-enterprise/shared/include/soc_common/crypto_mtls.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/openvino_session.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/slab_envelope.hpp \
   /home/kami/vision-guard/include/vision_guard/core/tsc_clock.hpp \
@@ -1198,8 +1199,6 @@ shared/libsentinel_soc_common.a:
 
 /usr/include/x86_64-linux-gnu/bits/types/FILE.h:
 
-/usr/include/c++/15/mutex:
-
 /usr/include/c++/15/locale:
 
 /usr/include/x86_64-linux-gnu/bits/sigevent-consts.h:
@@ -1458,6 +1457,18 @@ shared/libsentinel_soc_common.a:
 
 /usr/include/c++/15/bits/locale_facets.h:
 
+/usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_hwaes_impl.so:
+
+/usr/include/c++/15/bits/locale_conv.h:
+
+/usr/include/c++/15/bits/shared_ptr_atomic.h:
+
+/usr/lib/x86_64-linux-gnu/libabsl_random_distributions.so:
+
+/usr/include/google/protobuf/stubs/mutex.h:
+
+/home/kami/motion-guard/include/motion_guard/protocols/ethercat_l2.hpp:
+
 /usr/include/x86_64-linux-gnu/bits/types/struct_sigstack.h:
 
 /usr/include/c++/15/functional:
@@ -1547,14 +1558,6 @@ generated_proto/common.pb.h:
 /usr/lib/gcc/x86_64-linux-gnu/15/include/mwaitxintrin.h:
 
 /usr/include/errno.h:
-
-/usr/include/c++/15/bits/shared_ptr_atomic.h:
-
-/usr/lib/x86_64-linux-gnu/libabsl_random_distributions.so:
-
-/usr/include/google/protobuf/stubs/mutex.h:
-
-/home/kami/motion-guard/include/motion_guard/protocols/ethercat_l2.hpp:
 
 /usr/include/c++/15/bits/charconv.h:
 
@@ -1866,10 +1869,6 @@ generated_proto/intelligence.pb.h:
 
 /usr/include/openvino/core/type/bfloat16.hpp:
 
-/usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_hwaes_impl.so:
-
-/usr/include/c++/15/bits/locale_conv.h:
-
 client/CMakeFiles/sentinel-agentd.dir/src/main.cpp.o:
 
 /usr/include/c++/15/map:
@@ -2002,6 +2001,8 @@ guard_libs/libics_guard.so:
 
 /usr/include/c++/15/bits/locale_classes.tcc:
 
+/usr/include/c++/15/mutex:
+
 /usr/include/c++/15/new:
 
 /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h:
@@ -2015,6 +2016,8 @@ guard_libs/libics_guard.so:
 /usr/include/c++/15/numbers:
 
 /usr/include/c++/15/numeric:
+
+/home/kami/sentinel-soc-enterprise/shared/include/soc_common/crypto_mtls.hpp:
 
 /usr/include/c++/15/pstl/execution_defs.h:
 
@@ -2276,11 +2279,11 @@ guard_libs/libmotion_guard.so:
 
 /usr/include/openvino/core/preprocess/output_info.hpp:
 
-/usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
-
 /usr/include/c++/15/ios:
 
 /usr/include/c++/15/bits/std_abs.h:
+
+/usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
 
@@ -2305,6 +2308,10 @@ guard_libs/libmotion_guard.so:
 /usr/include/openvino/core/preprocess/preprocess_steps.hpp:
 
 /usr/include/openvino/core/rank.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/timex.h:
+
+/usr/include/openvino/core/runtime_attribute.hpp:
 
 client/libsentinel_agent_core.a:
 
@@ -2513,10 +2520,6 @@ guard_libs/libnet_guard.so:
 /usr/include/x86_64-linux-gnu/bits/stdio2.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdio_lim.h:
-
-/usr/include/openvino/core/runtime_attribute.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/timex.h:
 
 /usr/lib/x86_64-linux-gnu/libabsl_strerror.so:
 

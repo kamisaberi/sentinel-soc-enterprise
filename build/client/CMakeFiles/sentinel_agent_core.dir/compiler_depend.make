@@ -66,6 +66,7 @@ client/CMakeFiles/sentinel_agent_core.dir/src/agent_daemon.cpp.o: /home/kami/sen
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/crypto_mtls.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/openvino_session.hpp \
   /home/kami/sentinel-soc-enterprise/shared/include/soc_common/slab_envelope.hpp \
+  /home/kami/sentinel-soc-enterprise/shared/include/soc_common/tpm_ima_attestation.hpp \
   /home/kami/vision-guard/include/vision_guard/core/tsc_clock.hpp \
   /home/kami/vision-guard/include/vision_guard/core/types.hpp \
   /home/kami/vision-guard/include/vision_guard/defense/privacy_airgap.hpp \
@@ -3864,8 +3865,6 @@ client/CMakeFiles/sentinel_agent_core.dir/src/wx_edr_monitor.cpp.o: /home/kami/s
 
 /usr/include/nlohmann/detail/string_escape.hpp:
 
-/usr/include/nlohmann/detail/output/serializer.hpp:
-
 /usr/include/nlohmann/detail/output/output_adapters.hpp:
 
 /usr/include/nlohmann/detail/meta/type_traits.hpp:
@@ -3925,6 +3924,8 @@ client/CMakeFiles/sentinel_agent_core.dir/src/wx_edr_monitor.cpp.o: /home/kami/s
 /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h:
 
 /usr/include/linux/errno.h:
+
+/usr/include/linux/close_range.h:
 
 /usr/include/google/protobuf/io/coded_stream.h:
 
@@ -4370,6 +4371,14 @@ generated_proto/fleet.grpc.pb.h:
 
 generated_proto/intelligence.pb.h:
 
+/usr/include/c++/15/bits/atomic_base.h:
+
+/usr/include/absl/base/nullability.h:
+
+/usr/lib/gcc/x86_64-linux-gnu/15/include/avx10_2-512bf16intrin.h:
+
+/home/kami/ccsds-guard/include/ccsds_guard/defense/rover_slip_cbf.hpp:
+
 /usr/include/x86_64-linux-gnu/bits/sigstack.h:
 
 /usr/include/c++/15/bits/sstream.tcc:
@@ -4558,6 +4567,10 @@ generated_proto/model_ota.grpc.pb.h:
 
 /usr/include/google/protobuf/stubs/stl_util.h:
 
+/usr/include/nlohmann/detail/output/serializer.hpp:
+
+/home/kami/sentinel-soc-enterprise/shared/include/soc_common/tpm_ima_attestation.hpp:
+
 /usr/include/c++/15/bits/mask_array.h:
 
 /usr/include/grpcpp/health_check_service_interface.h:
@@ -4591,14 +4604,6 @@ generated_proto/model_ota.grpc.pb.h:
 /home/kami/ics-guard/include/ics_guard/core/tsc_clock.hpp:
 
 /usr/include/grpcpp/version_info.h:
-
-/usr/include/absl/base/nullability.h:
-
-/usr/include/c++/15/bits/atomic_base.h:
-
-/usr/include/openvino/core/rank.hpp:
-
-/usr/include/c++/15/bits/valarray_after.h:
 
 /usr/include/grpcpp/impl/codegen/create_auth_context.h:
 
@@ -4649,10 +4654,6 @@ generated_proto/model_ota.grpc.pb.h:
 /usr/include/c++/15/bits/uses_allocator.h:
 
 /usr/include/grpcpp/server.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/15/include/avx10_2-512bf16intrin.h:
-
-/home/kami/ccsds-guard/include/ccsds_guard/defense/rover_slip_cbf.hpp:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512bf16vlintrin.h:
 
@@ -4815,6 +4816,10 @@ generated_proto/fleet.pb.h:
 /usr/include/x86_64-linux-gnu/bits/semaphore.h:
 
 /usr/include/c++/15/bits/algorithmfwd.h:
+
+/usr/include/openvino/core/rank.hpp:
+
+/usr/include/c++/15/bits/valarray_after.h:
 
 /usr/include/c++/15/bits/valarray_array.tcc:
 
@@ -5219,8 +5224,6 @@ generated_proto/fleet.pb.h:
 /usr/include/nlohmann/detail/conversions/from_json.hpp:
 
 /usr/include/grpc/byte_buffer_reader.h:
-
-/usr/include/linux/close_range.h:
 
 /usr/include/grpc/compression.h:
 
