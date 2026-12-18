@@ -23,6 +23,9 @@ add_test(NAME test_agent_guards_pipeline COMMAND test_agent_guards_pipeline)
 
 add_executable(test_manager_soc_core unit/test_manager_soc_core.cpp)
 target_link_libraries(test_manager_soc_core PRIVATE sentinel_manager_core)
+set_target_properties(test_manager_soc_core PROPERTIES
+    BUILD_RPATH "${CMAKE_BINARY_DIR}/guard_libs"
+)
 add_test(NAME test_manager_soc_core COMMAND test_manager_soc_core)
 
 add_test(NAME test_qt6_studio_boot
@@ -32,4 +35,7 @@ add_test(NAME test_qt6_studio_boot
 
 add_executable(test_pki_rbac_automation unit/test_pki_rbac_automation.cpp)
 target_link_libraries(test_pki_rbac_automation PRIVATE sentinel_manager_core)
+set_target_properties(test_pki_rbac_automation PROPERTIES
+    BUILD_RPATH "${CMAKE_BINARY_DIR}/guard_libs"
+)
 add_test(NAME test_pki_rbac_automation COMMAND test_pki_rbac_automation)
