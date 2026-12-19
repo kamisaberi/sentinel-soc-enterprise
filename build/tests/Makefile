@@ -244,6 +244,20 @@ test_pki_rbac_automation/fast:
 	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_pki_rbac_automation.dir/build.make tests/CMakeFiles/test_pki_rbac_automation.dir/build
 .PHONY : test_pki_rbac_automation/fast
 
+# Convenience name for target.
+tests/CMakeFiles/test_century_sdk_integration.dir/rule:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 tests/CMakeFiles/test_century_sdk_integration.dir/rule
+.PHONY : tests/CMakeFiles/test_century_sdk_integration.dir/rule
+
+# Convenience name for target.
+test_century_sdk_integration: tests/CMakeFiles/test_century_sdk_integration.dir/rule
+.PHONY : test_century_sdk_integration
+
+# fast build rule for target.
+test_century_sdk_integration/fast:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_century_sdk_integration.dir/build.make tests/CMakeFiles/test_century_sdk_integration.dir/build
+.PHONY : test_century_sdk_integration/fast
+
 unit/test_agent_guards_pipeline.o: unit/test_agent_guards_pipeline.cpp.o
 .PHONY : unit/test_agent_guards_pipeline.o
 
@@ -267,6 +281,30 @@ unit/test_agent_guards_pipeline.s: unit/test_agent_guards_pipeline.cpp.s
 unit/test_agent_guards_pipeline.cpp.s:
 	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_agent_guards_pipeline.dir/build.make tests/CMakeFiles/test_agent_guards_pipeline.dir/unit/test_agent_guards_pipeline.cpp.s
 .PHONY : unit/test_agent_guards_pipeline.cpp.s
+
+unit/test_century_sdk_integration.o: unit/test_century_sdk_integration.cpp.o
+.PHONY : unit/test_century_sdk_integration.o
+
+# target to build an object file
+unit/test_century_sdk_integration.cpp.o:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_century_sdk_integration.dir/build.make tests/CMakeFiles/test_century_sdk_integration.dir/unit/test_century_sdk_integration.cpp.o
+.PHONY : unit/test_century_sdk_integration.cpp.o
+
+unit/test_century_sdk_integration.i: unit/test_century_sdk_integration.cpp.i
+.PHONY : unit/test_century_sdk_integration.i
+
+# target to preprocess a source file
+unit/test_century_sdk_integration.cpp.i:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_century_sdk_integration.dir/build.make tests/CMakeFiles/test_century_sdk_integration.dir/unit/test_century_sdk_integration.cpp.i
+.PHONY : unit/test_century_sdk_integration.cpp.i
+
+unit/test_century_sdk_integration.s: unit/test_century_sdk_integration.cpp.s
+.PHONY : unit/test_century_sdk_integration.s
+
+# target to generate assembly for a file
+unit/test_century_sdk_integration.cpp.s:
+	cd /home/kami/sentinel-soc-enterprise/build && $(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_century_sdk_integration.dir/build.make tests/CMakeFiles/test_century_sdk_integration.dir/unit/test_century_sdk_integration.cpp.s
+.PHONY : unit/test_century_sdk_integration.cpp.s
 
 unit/test_criteria_ast.o: unit/test_criteria_ast.cpp.o
 .PHONY : unit/test_criteria_ast.o
@@ -424,6 +462,7 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... test"
 	@echo "... test_agent_guards_pipeline"
+	@echo "... test_century_sdk_integration"
 	@echo "... test_criteria_ast"
 	@echo "... test_crypto_mtls"
 	@echo "... test_manager_soc_core"
@@ -433,6 +472,9 @@ help:
 	@echo "... unit/test_agent_guards_pipeline.o"
 	@echo "... unit/test_agent_guards_pipeline.i"
 	@echo "... unit/test_agent_guards_pipeline.s"
+	@echo "... unit/test_century_sdk_integration.o"
+	@echo "... unit/test_century_sdk_integration.i"
+	@echo "... unit/test_century_sdk_integration.s"
 	@echo "... unit/test_criteria_ast.o"
 	@echo "... unit/test_criteria_ast.i"
 	@echo "... unit/test_criteria_ast.s"

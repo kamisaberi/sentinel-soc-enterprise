@@ -72,6 +72,7 @@
 /home/kami/sentinel-soc-enterprise/build/tests/CMakeFiles/test_agent_guards_pipeline.dir
 /home/kami/sentinel-soc-enterprise/build/tests/CMakeFiles/test_manager_soc_core.dir
 /home/kami/sentinel-soc-enterprise/build/tests/CMakeFiles/test_pki_rbac_automation.dir
+/home/kami/sentinel-soc-enterprise/build/tests/CMakeFiles/test_century_sdk_integration.dir
 /home/kami/sentinel-soc-enterprise/build/tests/CMakeFiles/package.dir
 /home/kami/sentinel-soc-enterprise/build/tests/CMakeFiles/package_source.dir
 /home/kami/sentinel-soc-enterprise/build/tests/CMakeFiles/test.dir

@@ -783,6 +783,19 @@ test_pki_rbac_automation/fast:
 	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_pki_rbac_automation.dir/build.make tests/CMakeFiles/test_pki_rbac_automation.dir/build
 .PHONY : test_pki_rbac_automation/fast
 
+#=============================================================================
+# Target rules for targets named test_century_sdk_integration
+
+# Build rule for target.
+test_century_sdk_integration: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_century_sdk_integration
+.PHONY : test_century_sdk_integration
+
+# fast build rule for target.
+test_century_sdk_integration/fast:
+	$(MAKE) $(MAKESILENT) -f tests/CMakeFiles/test_century_sdk_integration.dir/build.make tests/CMakeFiles/test_century_sdk_integration.dir/build
+.PHONY : test_century_sdk_integration/fast
+
 generated_proto/automation.grpc.pb.o: generated_proto/automation.grpc.pb.cc.o
 .PHONY : generated_proto/automation.grpc.pb.o
 
@@ -1221,6 +1234,7 @@ help:
 	@echo "... sentinel_soc_common"
 	@echo "... sentinel_soc_proto"
 	@echo "... test_agent_guards_pipeline"
+	@echo "... test_century_sdk_integration"
 	@echo "... test_criteria_ast"
 	@echo "... test_crypto_mtls"
 	@echo "... test_manager_soc_core"

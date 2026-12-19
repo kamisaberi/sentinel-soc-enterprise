@@ -32,5 +32,7 @@ set(__QT_DEPLOY_TARGET_test_manager_soc_core_FILE /home/kami/sentinel-soc-enterp
 set(__QT_DEPLOY_TARGET_test_manager_soc_core_TYPE EXECUTABLE)
 set(__QT_DEPLOY_TARGET_test_pki_rbac_automation_FILE /home/kami/sentinel-soc-enterprise/build/tests/test_pki_rbac_automation)
 set(__QT_DEPLOY_TARGET_test_pki_rbac_automation_TYPE EXECUTABLE)
+set(__QT_DEPLOY_TARGET_test_century_sdk_integration_FILE /home/kami/sentinel-soc-enterprise/build/tests/test_century_sdk_integration)
+set(__QT_DEPLOY_TARGET_test_century_sdk_integration_TYPE EXECUTABLE)
 set(__QT_DEPLOY_TARGET_sentinel_soc_proto_FILE /home/kami/sentinel-soc-enterprise/build/libsentinel_soc_proto.a)
 set(__QT_DEPLOY_TARGET_sentinel_soc_proto_TYPE STATIC_LIBRARY)

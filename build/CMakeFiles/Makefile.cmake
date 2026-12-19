@@ -428,4 +428,5 @@ set(CMAKE_DEPEND_INFO_FILES
   "tests/CMakeFiles/test_agent_guards_pipeline.dir/DependInfo.cmake"
   "tests/CMakeFiles/test_manager_soc_core.dir/DependInfo.cmake"
   "tests/CMakeFiles/test_pki_rbac_automation.dir/DependInfo.cmake"
+  "tests/CMakeFiles/test_century_sdk_integration.dir/DependInfo.cmake"
   )

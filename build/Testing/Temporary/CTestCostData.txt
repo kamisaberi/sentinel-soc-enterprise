@@ -6,4 +6,5 @@ test_agent_guards_pipeline 36 0.00320537
 test_manager_soc_core 35 0.0581111
 test_qt6_studio_boot 31 0.0146365
 test_pki_rbac_automation 21 0.0311489
+test_century_sdk_integration 1 0.00292362
 ---
