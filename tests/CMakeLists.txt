@@ -39,3 +39,9 @@ set_target_properties(test_pki_rbac_automation PROPERTIES
     BUILD_RPATH "${CMAKE_BINARY_DIR}/guard_libs"
 )
 add_test(NAME test_pki_rbac_automation COMMAND test_pki_rbac_automation)
+
+if(SENTINEL_CENTURY_PILLARS_TARGET)
+    add_executable(test_century_sdk_integration unit/test_century_sdk_integration.cpp)
+    target_link_libraries(test_century_sdk_integration PRIVATE ${SENTINEL_CENTURY_PILLARS_TARGET})
+    add_test(NAME test_century_sdk_integration COMMAND test_century_sdk_integration)
+endif()
