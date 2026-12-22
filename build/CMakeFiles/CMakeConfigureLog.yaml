@@ -27993,3 +27993,127 @@ events:
         - "/usr/pkg"
         - "/opt"
 ...
+
+---
+events:
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "cmake/FindSentinelEcosystem.cmake:64 (find_package)"
+      - "CMakeLists.txt:6 (include)"
+    name: "SentinelCenturyPillars"
+    configs:
+      -
+        filename: "SentinelCenturyPillarsConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "sentinelcenturypillars-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "optional"
+      quiet: true
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "SentinelCenturyPillars"
+      search_paths:
+        - "/usr/local/lib/cmake/SentinelCenturyPillars"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/kami/sentinel-soc-enterprise/build/CMakeFiles/pkgRedirects/SentinelCenturyPillarsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/kami/sentinel-soc-enterprise/build/CMakeFiles/pkgRedirects/sentinelcenturypillars-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/kami/.opencode/SentinelCenturyPillarsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/kami/.opencode/sentinelcenturypillars-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/kami/.local/SentinelCenturyPillarsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/kami/.local/sentinelcenturypillars-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/kami/.cargo/SentinelCenturyPillarsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/kami/.cargo/sentinelcenturypillars-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/SentinelCenturyPillarsConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/sentinelcenturypillars-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+    found:
+      path: "/usr/local/lib/cmake/SentinelCenturyPillars/SentinelCenturyPillarsConfig.cmake"
+      mode: "config"
+      version: "1.0.0"
+    search_context:
+      ENV{PATH}:
+        - "/home/kami/.opencode/bin"
+        - "/home/kami/.local/bin"
+        - "/home/kami/.local/bin"
+        - "/home/kami/.local/bin"
+        - "/home/kami/.local/bin"
+        - "/home/kami/.opencode/bin"
+        - "/home/kami/.local/bin"
+        - "/home/kami/.local/bin"
+        - "/home/kami/.local/bin"
+        - "/home/kami/.cargo/bin"
+        - "/home/kami/.local/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/usr/games"
+        - "/usr/local/games"
+        - "/snap/bin"
+        - "/snap/bin"
+        - "/home/kami/.local/share/JetBrains/Toolbox/scripts"
+        - "/home/kami/.local/share/JetBrains/Toolbox/scripts"
+        - "/home/kami/.vscode/extensions/ms-python.debugpy-2026.6.0-linux-x64/bundled/scripts/noConfigScripts"
+        - "/home/kami/.config/Code/User/globalStorage/github.copilot-chat/debugCommand"
+        - "/snap/code/286/usr/share/code/bin/copilot-shim"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+...

@@ -506,6 +506,9 @@ SENTINEL_LIB_XINFER:FILEPATH=/usr/local/lib/libxinfer.so
 //Name of the computer/site where compile is being run
 SITE:STRING=kami-VMware-Virtual-Platform
 
+//The directory containing a CMake configuration file for SentinelCenturyPillars.
+SentinelCenturyPillars_DIR:PATH=/usr/local/lib/cmake/SentinelCenturyPillars
+
 //Value Computed by CMake
 SentinelSocEnterprise_BINARY_DIR:STATIC=/home/kami/sentinel-soc-enterprise/build
 
