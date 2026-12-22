@@ -59,3 +59,13 @@ foreach(guard_lib IN ITEMS ics_guard ccsds_guard net_guard motion_guard vision_g
         message(FATAL_ERROR "[SentinelEcosystem] Required guard library lib${guard_lib} not found")
     endif()
 endforeach()
+
+# Century Architecture SDK (100 Strategic Pillars + 15 Frontier Contracts)
+find_package(SentinelCenturyPillars QUIET PATHS /usr/local/lib/cmake/SentinelCenturyPillars)
+if(SentinelCenturyPillars_FOUND)
+    set(SENTINEL_CENTURY_PILLARS_TARGET SentinelCenturyPillars::sentinel_century_pillars)
+    message(STATUS "[SentinelEcosystem] Found SentinelCenturyPillars SDK (100 Pillars + 15 Frontier Contracts)")
+else()
+    set(SENTINEL_CENTURY_PILLARS_TARGET "")
+    message(STATUS "[SentinelEcosystem] SentinelCenturyPillars SDK not found; continuing without Century headers")
+endif()
