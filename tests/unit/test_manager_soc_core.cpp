@@ -36,7 +36,7 @@ int main() {
     cfg.https_port = 18443;
     cfg.global_slab_path = slab_path.string();
     cfg.policy_yaml_path = "/home/kami/sentinel-soc-enterprise/manager/configs/automation_policies.yaml";
-    cfg.trism_model_xml = "/home/kami/sentinel-soc-enterprise/models/ir_registry/trism_guardrail_ov/model.xml";
+    cfg.trism_model_xml = "/home/kami/.sentinel/models/ir_registry/trism_guardrail_ov/model.xml";
 
     sentinel_manager::ManagerServer mgr(cfg);
     mgr.start_async();

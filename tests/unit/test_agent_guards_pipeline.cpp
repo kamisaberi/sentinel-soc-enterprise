@@ -76,7 +76,7 @@ int main() {
               << ") | lat=" << cbf_bad.latency_us << " us\n";
 
     // 4. Verify Local OpenVINO Anomaly -> Neural Shapley XAI -> Counterfactual CBF Chain + Sync SOAR
-    sentinel_agent::OpenVinoAiPipeline ai("/home/kami/sentinel-soc-enterprise/models/ir_registry", "CPU");
+    sentinel_agent::OpenVinoAiPipeline ai("/home/kami/.sentinel/models/ir_registry", "CPU");
     std::vector<float> atk_vec(32, 1.85f);
     std::vector<float> plant_vec(8, 0.85f);
     auto dec = ai.analyze(atk_vec, plant_vec, 0.30f);

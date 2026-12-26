@@ -28,7 +28,7 @@ int main(int argc, char** argv) {
         return res.intact ? 0 : 2;
     }
     if (cmd == "self-test") {
-        const std::string dir = (argc >= 3) ? argv[2] : "/home/kami/sentinel-soc-enterprise/models/ir_registry";
+        const std::string dir = (argc >= 3) ? argv[2] : "/home/kami/.sentinel/models/ir_registry";
         sentinel_agent::OpenVinoAiPipeline ai(dir, "CPU");
         std::vector<float> atk(32, 1.8f);
         std::vector<float> st(8, 0.9f);

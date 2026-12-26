@@ -45,11 +45,11 @@ struct ManagerConfig {
     std::string server_san_ip = "10.50.0.10";
     std::string global_slab_path = "/tmp/sentinel_manager_global.slab";
     std::string policy_yaml_path = "/home/kami/sentinel-soc-enterprise/manager/configs/automation_policies.yaml";
-    std::string trism_model_xml = "/home/kami/sentinel-soc-enterprise/models/ir_registry/trism_guardrail_ov/model.xml";
+    std::string trism_model_xml = "/home/kami/.sentinel/models/ir_registry/trism_guardrail_ov/model.xml";
     std::string web_root_dir = "/home/kami/sentinel-soc-enterprise/ui/web_console";
     std::string forge_python_bin = "/home/kami/sentinel-soc-enterprise/.venv/bin/python3";
     std::string forge_script_path = "/home/kami/sentinel-soc-enterprise/forge_worker/sentinel_forge_worker/endurance_finetuner.py";
-    std::string adapted_models_dir = "/home/kami/sentinel-soc-enterprise/models/ir_registry/adapted";
+    std::string adapted_models_dir = "/home/kami/.sentinel/models/ir_registry/adapted";
     std::string copilot_python_bin;
     std::string copilot_bridge_script;
     std::string copilot_slm_dir;

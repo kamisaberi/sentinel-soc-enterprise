@@ -32,7 +32,7 @@ struct AgentConfig {
     std::string bpf_object_path = "/home/kami/sentinel-soc-enterprise/build/client/sentinel_xdp_guard.bpf.o";
     std::string lsm_bpf_object_path;
     std::string prov_bpf_object_path;
-    std::string ir_registry_dir = "/home/kami/sentinel-soc-enterprise/models/ir_registry";
+    std::string ir_registry_dir = "/home/kami/.sentinel/models/ir_registry";
     std::string slab_vault_path = "/tmp/sentinel_agent_spool.slab";
     std::string criteria_yaml_path = "/home/kami/sentinel-soc-enterprise/client/configs/local_criteria_defaults.yaml";
     std::string ota_cache_dir = "/tmp/sentinel_ota_cache";

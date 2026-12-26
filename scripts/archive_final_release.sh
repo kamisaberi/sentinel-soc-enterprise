@@ -34,7 +34,7 @@ cp "$ROOT/build/ui/qt6_command_center/sentinel-studio-qt" "$STAGE_DIR/binaries/"
 cp "$ROOT/build/client/sentinel_xdp_guard.bpf.o" "$STAGE_DIR/binaries/"
 
 echo "[+] Harvesting OpenVINO baseline and adapted IR models..."
-cp -r "$ROOT/models/ir_registry" "$STAGE_DIR/models/"
+cp -r "${SENTINEL_FS_IR:-$HOME/.sentinel/models/ir_registry}" "$STAGE_DIR/models/"
 cp "$ROOT/models/manifest.json" "$STAGE_DIR/models/"
 
 echo "[+] Harvesting production configs and systemd units..."

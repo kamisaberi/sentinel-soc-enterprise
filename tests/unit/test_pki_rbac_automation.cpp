@@ -54,7 +54,7 @@ int main() {
     cfg.certs_dir = (tmp_dir / "mgr_certs").string();
     cfg.global_slab_path = (tmp_dir / "mgr.slab").string();
     cfg.policy_yaml_path = policy_copy.string();
-    cfg.trism_model_xml = "/home/kami/sentinel-soc-enterprise/models/ir_registry/trism_guardrail_ov/model.xml";
+    cfg.trism_model_xml = "/home/kami/.sentinel/models/ir_registry/trism_guardrail_ov/model.xml";
 
     sentinel_manager::ManagerServer mgr(cfg);
     mgr.start_async();

@@ -25,8 +25,8 @@ import torch.optim as optim
 from sklearn.metrics import f1_score, recall_score
 
 
-ADAPTED_DIR = Path("/home/kami/sentinel-soc-enterprise/models/ir_registry/adapted")
-TELEMETRY_LOG = Path("/home/kami/sentinel-soc-enterprise/models/ir_registry/adapted/live_forge_telemetry.jsonl")
+ADAPTED_DIR = Path.home() / ".sentinel" / "models" / "ir_registry" / "adapted"
+TELEMETRY_LOG = ADAPTED_DIR / "live_forge_telemetry.jsonl"
 
 
 class DriftAdaptiveBetaVaeClassifier(nn.Module):

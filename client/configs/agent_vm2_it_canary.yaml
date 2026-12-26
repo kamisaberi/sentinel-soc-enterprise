@@ -4,7 +4,7 @@ cohort: "canary"
 manager_grpc_addr: "10.50.0.10:50051"
 nic_interface: "ens33"
 bpf_object_path: "/home/kami/sentinel-soc-enterprise/build/client/sentinel_xdp_guard.bpf.o"
-ir_registry_dir: "/home/kami/sentinel-soc-enterprise/models/ir_registry"
+ir_registry_dir: "/home/kami/.sentinel/models/ir_registry"
 slab_vault_path: "/tmp/sentinel_vm2_canary.slab"
 criteria_yaml_path: "/home/kami/sentinel-soc-enterprise/client/configs/local_criteria_defaults.yaml"
 decoy_ssh_port: 2222

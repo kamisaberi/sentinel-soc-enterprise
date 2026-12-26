@@ -22,7 +22,7 @@ import torch.nn as nn
 import torch.optim as optim
 
 
-REGISTRY_DIR = Path("/home/kami/sentinel-soc-enterprise/models/ir_registry")
+REGISTRY_DIR = Path.home() / ".sentinel" / "models" / "ir_registry"
 MANIFEST_PATH = Path("/home/kami/sentinel-soc-enterprise/models/manifest.json")
 
 

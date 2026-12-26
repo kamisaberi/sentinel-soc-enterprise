@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path("/home/kami/sentinel-soc-enterprise")
 BUILD = ROOT / "build"
+SENTINEL_FS_IR = Path.home() / ".sentinel/models/ir_registry"
 
 
 def main() -> int:
@@ -26,7 +27,7 @@ https_port: 8443
 licensed_seats: 64
 global_slab_path: "{tmp_path / 'global.slab'}"
 policy_yaml_path: "{ROOT / 'manager/configs/automation_policies.yaml'}"
-trism_model_xml: "{ROOT / 'models/ir_registry/trism_guardrail_ov/model.xml'}"
+trism_model_xml: "{SENTINEL_FS_IR / 'trism_guardrail_ov/model.xml'}"
 web_root_dir: "{ROOT / 'ui/web_console'}"
 """, encoding="utf-8")
 
@@ -38,7 +39,7 @@ cohort: "canary"
 manager_grpc_addr: "127.0.0.1:50051"
 nic_interface: "lo"
 bpf_object_path: "{BUILD / 'client/sentinel_xdp_guard.bpf.o'}"
-ir_registry_dir: "{ROOT / 'models/ir_registry'}"
+ir_registry_dir: "{SENTINEL_FS_IR}"
 slab_vault_path: "{tmp_path / 'vm2.slab'}"
 criteria_yaml_path: "{ROOT / 'client/configs/local_criteria_defaults.yaml'}"
 decoy_ssh_port: 2222
@@ -54,7 +55,7 @@ cohort: "production"
 manager_grpc_addr: "127.0.0.1:50051"
 nic_interface: "lo"
 bpf_object_path: "{BUILD / 'client/sentinel_xdp_guard.bpf.o'}"
-ir_registry_dir: "{ROOT / 'models/ir_registry'}"
+ir_registry_dir: "{SENTINEL_FS_IR}"
 slab_vault_path: "{tmp_path / 'vm3.slab'}"
 criteria_yaml_path: "{ROOT / 'client/configs/local_criteria_defaults.yaml'}"
 decoy_ssh_port: 2223

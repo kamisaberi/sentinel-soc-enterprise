@@ -11,7 +11,7 @@
 #include <vector>
 
 int main() {
-    const std::filesystem::path reg = "/home/kami/sentinel-soc-enterprise/models/ir_registry";
+    const std::filesystem::path reg = "/home/kami/.sentinel/models/ir_registry";
     const std::vector<std::pair<std::string, std::size_t>> models = {
         {"anomaly_bvae_ov/model.xml", 32},
         {"neural_shapley_xai_ov/model.xml", 32},
