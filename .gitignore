@@ -2,3 +2,4 @@
 packaging
 build
 !packaging/appliance/sentinel-enterprise-bootstrap.sh
+models
